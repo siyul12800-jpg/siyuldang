@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예시헤어 예약 플래너</title>
+<style>
+:root{--main:#b9a6e8;--deep:#6d55b8;--soft:#f0eafb;--line:#ddd3f3;--ink:#2b2438;--mute:#6f677f;--per:#2f8f83;--perbg:#e3f4f1;--red:#d6303a;--redbg:#fde8ea}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;padding-bottom:90px}
+header{background:var(--soft);padding:14px 16px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:22px}
+.sub{color:var(--mute);font-size:15px}
+.tabs{display:flex;gap:8px;padding:12px 16px 0}
+.tabs button{flex:1;padding:8px 4px}
+button{font:inherit;min-height:56px;border-radius:14px;border:2px solid var(--main);background:#fff;color:var(--ink);padding:8px 14px;cursor:pointer}
+button.on,button.main{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+button.danger{border-color:var(--red);color:var(--red)}
+button.small{min-height:48px;font-size:16px}
+.nav{display:flex;align-items:center;gap:8px;padding:12px 16px}
+.nav .t{flex:1;text-align:center;font-weight:700}
+main{padding:0 16px 16px}
+.item{border:2px solid var(--line);border-left:10px solid var(--main);border-radius:14px;padding:10px 12px;margin:10px 0;background:#fff}
+.item.per{border-left-color:var(--per);background:var(--perbg)}
+.item.clash{border-color:var(--red);background:var(--redbg)}
+.item.st-노쇼,.item.st-취소{opacity:.6}
+.item .top{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.badge{display:inline-block;font-size:14px;border-radius:999px;padding:0 10px;background:var(--soft);color:var(--deep);margin-right:4px}
+.badge.red{background:var(--red);color:#fff}
+.badge.per{background:var(--per);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.week .day{border-top:2px solid var(--line);padding:8px 0}
+.week .day h3{margin:0 0 4px;font-size:18px}
+.closed{color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .h{font-size:15px;color:var(--mute)}
+.cal button{min-height:58px;padding:2px;font-size:16px;border-width:1px;border-color:var(--line);line-height:1.2}
+.cal button.today{border:3px solid var(--deep)}
+.cal button.off{background:#f4f2f7;color:#a7a0b5}
+.cal .n{display:block;font-size:13px;color:var(--deep);font-weight:700}
+.empty{color:var(--mute);padding:20px 0;text-align:center}
+.fab{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
+.fab button{flex:1;font-size:16px;padding:8px 6px;white-space:nowrap}
+dialog{width:min(560px,100%);max-height:92vh;border:0;border-radius:18px 18px 0 0;padding:16px;margin:auto auto 0}
+dialog::backdrop{background:rgba(30,20,50,.45)}
+label{display:block;font-weight:700;margin-top:10px}
+input,select,textarea{width:100%;font:inherit;min-height:52px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:90px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.todo li{display:flex;align-items:center;gap:8px;list-style:none;margin:6px 0}
+.todo ul{padding:0;margin:0}
+.todo input[type=checkbox]{width:32px;min-height:32px;height:32px}
+.todo .done span{text-decoration:line-through;color:var(--mute)}
+.note{font-size:15px;color:var(--mute)}
+.menuopen{padding:0 16px}
+.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.two input{min-width:0;padding:8px 4px;font-size:16px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days button{padding:0}
+.menurow{border:2px solid var(--line);border-radius:14px;padding:8px;margin:8px 0}
+.menurow .cols{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px;align-items:end}
+.menurow label{margin:0;font-size:15px}
+.menurow .cols{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,.8fr) auto}
+.menurow input{min-width:0;padding:8px 6px}
+.sum{display:flex;gap:8px;margin:4px 0 6px}
+.sum div{flex:1;background:var(--soft);border-radius:14px;padding:10px 12px}
+.sum b{display:block;font-size:22px;color:var(--deep)}
+.sum span{font-size:14px;color:var(--mute)}
+.quick{display:flex;gap:6px;margin-top:8px}
+.quick button{flex:1;min-height:44px;font-size:16px}
+.ex{background:#fff7e0;border:1px dashed #e3b84f;border-radius:12px;padding:8px 12px;font-size:15px;margin:8px 0}
+.call{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.call .late{color:var(--red);font-weight:700}
+#hInfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hName">예시헤어 예약 플래너</h1>
+  <div class="sub" id="hInfo"></div>
+  <div class="note" id="firstHint" hidden>처음이면 <b>더보기 → 매장 설정</b>부터 해 주세요.</div>
+</header>
+<div class="tabs">
+  <button id="tDay" class="on">오늘</button>
+  <button id="tWeek">주간</button>
+  <button id="tMonth">월간</button>
+  <button id="tCall">연락</button>
+</div>
+<div class="nav">
+  <button id="prev" class="small">◀</button>
+  <div class="t" id="title"></div>
+  <button id="next" class="small">▶</button>
+  <button id="goToday" class="small">오늘</button>
+</div>
+<main id="view"></main>
+<div class="fab">
+  <button class="main" id="addRes">＋ 예약</button>
+  <button id="addPer">＋ 개인 일정</button>
+  <button id="openMore">더보기</button>
+</div>
+
+<!-- 예약 입력 -->
+<dialog id="dRes">
+  <h2 id="dResTitle">예약 등록</h2>
+  <label>예약 알림 붙여넣기 <span class="note">(문자·톡 내용을 통째로)</span></label>
+  <textarea id="paste" placeholder="예약 알림 문자나 톡 내용을 여기에 붙여넣으세요"></textarea>
+  <button id="parseBtn" class="small" style="margin-top:6px">붙여넣은 내용으로 채우기</button>
+  <div id="parseMsg" class="note"></div>
+  <label>손님 이름 (별칭 가능)</label><input id="rName">
+  <label>시술</label><select id="rSvc"></select>
+  <div class="two">
+    <div><label>날짜</label><input id="rDate" type="date"></div>
+    <div><label>시작 시간</label><input id="rTime" type="time" step="300"></div>
+  </div>
+  <div class="two">
+    <div><label>소요 시간(분)</label><input id="rDur" type="number" min="5" step="5"></div>
+    <div><label>금액(원)</label><input id="rPrice" type="number" min="0" step="1000"></div>
+  </div>
+  <label>상태</label>
+  <select id="rStatus"><option>예약</option><option>완료</option><option>노쇼</option><option>취소</option></select>
+  <label>메모</label><textarea id="rMemo"></textarea>
+  <div class="row">
+    <button class="main" id="saveRes">저장</button>
+    <button id="cancelRes">닫기</button>
+    <button class="danger" id="delRes">삭제</button>
+  </div>
+</dialog>
+
+<!-- 개인 일정 입력 -->
+<dialog id="dPer">
+  <h2 id="dPerTitle">개인 일정 등록</h2>
+  <label>제목</label><input id="pTitle">
+  <div class="two">
+    <div><label>날짜</label><input id="pDate" type="date"></div>
+    <div><label>시작 시간</label><input id="pTime" type="time" step="300"></div>
+  </div>
+  <label>소요 시간(분)</label><input id="pDur" type="number" min="5" step="5" value="60">
+  <label>메모</label><textarea id="pMemo"></textarea>
+  <div class="row">
+    <button class="main" id="savePer">저장</button>
+    <button id="cancelPer">닫기</button>
+    <button class="danger" id="delPer">삭제</button>
+  </div>
+</dialog>
+
+<!-- 더보기: 할 일, 백업·복원 -->
+<dialog id="dMore">
+  <button class="main" id="openSet" style="width:100%">매장 설정</button>
+  <h2>할 일 <span id="todoDate" class="sub"></span></h2>
+  <div class="todo"><ul id="todoList"></ul></div>
+  <div class="row"><input id="todoNew" placeholder="할 일 적기" style="flex:1"><button class="main small" id="todoAdd">추가</button></div>
+  <h2 style="margin-top:22px">백업 · 복원</h2>
+  <p class="note">백업 파일에는 손님 이름과 예약, 매장 설정이 들어 있어요. 공개된 곳에 올리지 마세요.</p>
+  <div class="row">
+    <button id="backup">백업 파일 저장</button>
+    <button id="restoreBtn">백업에서 복원</button>
+    <input id="restoreFile" type="file" accept=".json,application/json" hidden>
+  </div>
+  <div class="row"><button id="closeMore">닫기</button></div>
+</dialog>
+
+<!-- 매장 설정 -->
+<dialog id="dSet">
+  <h2>매장 설정</h2>
+  <label for="sName">가게 이름</label><input id="sName" maxlength="30">
+  <label for="sChannel">예약 받는 곳</label><input id="sChannel" maxlength="30" placeholder="예: 네이버 예약, 전화">
+  <div class="two">
+    <div><label for="sStart">여는 시간</label><input id="sStart" type="time" step="300"></div>
+    <div><label for="sEnd">닫는 시간</label><input id="sEnd" type="time" step="300"></div>
+  </div>
+  <label>휴무일 <span class="note">(쉬는 요일을 눌러 주세요)</span></label>
+  <div class="days" id="sDays"></div>
+  <label>시술 메뉴 <span class="note">(재방문 주기: 이 시술 후 몇 주 뒤에 다시 오면 좋은지)</span></label>
+  <div id="sMenus"></div>
+  <button id="addMenu" class="small">＋ 메뉴 추가</button>
+  <label for="sMsg">재방문 안내 문자 <span class="note">({이름} {시술} {주} 자리에 자동으로 들어가요)</span></label>
+  <textarea id="sMsg"></textarea>
+  <div id="setMsg" class="note" role="alert" style="color:var(--red)"></div>
+  <div class="row">
+    <button class="main" id="saveSet">저장</button>
+    <button id="cancelSet">닫기</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+var KEY='yesihair_planner_v1';
+var SKEY='yesihair_planner_set_v1';
+var MSG='{이름}님, 안녕하세요. 예시헤어예요. {시술} 하신 지 {주}주 됐어요. 이번 주나 다음 주에 편하실 때 예약 주시면 상태 봐 드릴게요.';
+var DEF={name:'예시헤어',channel:'네이버 예약, 전화, 카톡',start:'10:00',end:'19:00',off:[0],   // 일(0) 휴무
+  menus:[{n:'커트',m:40,p:15000,c:6},{n:'펌',m:120,p:60000,c:12},{n:'염색',m:90,p:50000,c:8}],msg:MSG};
+var set=loadSet(), MENUS=set.menus, OPEN=set;
+var DAYN=['일','월','화','수','목','금','토'];
+var db=load();
+if(!localStorage.getItem(SKEY)&&!localStorage.getItem(KEY)&&!db.res.length&&!db.per.length){
+  (function(){var t=new Date(),T=function(n){var d=new Date(t);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+(d.getMonth()<9?'0':'')+(d.getMonth()+1)+'-'+(d.getDate()<10?'0':'')+d.getDate();};
+  db.res=[{id:'ex1',ex:1,name:'예시 손님A',svc:'커트',date:T(0),time:'11:00',dur:40,price:15000,status:'예약',memo:''},
+    {id:'ex2',ex:1,name:'예시 손님B',svc:'염색',date:T(0),time:'14:00',dur:90,price:50000,status:'예약',memo:'뿌리 2cm'},
+    {id:'ex3',ex:1,name:'예시 손님C',svc:'커트',date:T(-45),time:'15:00',dur:40,price:15000,status:'완료',memo:''},
+    {id:'ex4',ex:1,name:'예시 손님D',svc:'염색',date:T(-60),time:'12:00',dur:90,price:50000,status:'완료',memo:''}];
+  db.per=[{id:'ex5',ex:1,title:'(예시) 재료 주문',date:T(0),time:'17:30',dur:30,memo:''}];})();
+}
+var view='day', cur=today(), editing=null;
+
+function okSet(d){return !!d&&typeof d.name==='string'&&typeof d.channel==='string'&&typeof d.start==='string'&&typeof d.end==='string'&&Array.isArray(d.off)&&Array.isArray(d.menus)&&d.menus.length>0&&d.menus.every(function(m){return m&&typeof m.n==='string';});}
+function fixSet(d){d.menus.forEach(function(m){if(!(m.c>0))m.c=0;});if(typeof d.msg!=='string')d.msg=MSG;return d;}
+function loadSet(){try{var d=JSON.parse(localStorage.getItem(SKEY));if(okSet(d))return fixSet(d);}catch(e){}return JSON.parse(JSON.stringify(DEF));}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.res&&d.per&&d.todo)return d;}catch(e){}return{res:[],per:[],todo:{}};}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+function pad(n){return(n<10?'0':'')+n;}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function today(){return ymd(new Date());}
+function toDate(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+function addDays(s,n){var d=toDate(s);d.setDate(d.getDate()+n);return ymd(d);}
+function mins(t){var a=(t||'0:0').split(':');return +a[0]*60+(+a[1]||0);}
+function won(n){return(+n||0).toLocaleString('ko-KR')+'원';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function hm(t){var m=mins(t),h=Math.floor(m/60)%24,mm=m%60;return(h<12?'오전 ':'오후 ')+((h%12)||12)+(mm?':'+pad(mm):'시');}
+function liveRes(r){return r.status!=='취소'&&r.status!=='노쇼';}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function $(id){return document.getElementById(id);}
+function isOff(s){return OPEN.off.indexOf(toDate(s).getDay())>=0;}
+
+/* 하루 항목 모으기 + 겹침 표시 */
+function dayItems(s){
+  var a=[];
+  db.res.forEach(function(r){if(r.date===s)a.push({k:'res',o:r});});
+  db.per.forEach(function(r){if(r.date===s)a.push({k:'per',o:r});});
+  a.sort(function(x,y){return mins(x.o.time)-mins(y.o.time);});
+  a.forEach(function(x){x.clash=false;});
+  for(var i=0;i<a.length;i++)for(var j=i+1;j<a.length;j++){
+    if(a[i].k==='res'&&(a[i].o.status==='취소'))continue;
+    if(a[j].k==='res'&&(a[j].o.status==='취소'))continue;
+    var s1=mins(a[i].o.time),e1=s1+(+a[i].o.dur||0),s2=mins(a[j].o.time),e2=s2+(+a[j].o.dur||0);
+    if(s1<e2&&s2<e1){a[i].clash=true;a[j].clash=true;}
+  }
+  return a;
+}
+function itemHtml(x){
+  var o=x.o,e=mins(o.time)+(+o.dur||0),end=pad(Math.floor(e/60)%24)+':'+pad(e%60);
+  var h='<div class="item '+(x.k==='per'?'per ':'')+(x.clash?'clash ':'')+(x.k==='res'?'st-'+o.status:'')+'" data-k="'+x.k+'" data-id="'+o.id+'">';
+  h+='<div class="top"><span>'+hm(o.time)+' ~ '+hm(end)+'</span><span>'+(x.k==='res'?'<span class="badge">'+esc(o.status)+'</span>':'<span class="badge per">개인</span>')+(x.clash?'<span class="badge red">겹침</span>':'')+'</span></div>';
+  if(x.k==='res')h+='<div>'+esc(o.name||'(이름 없음)')+' · '+esc(o.svc)+' · '+won(o.price)+'</div>';
+  else h+='<div>'+esc(o.title)+'</div>';
+  if(o.memo)h+='<div class="note">'+esc(o.memo)+'</div>';
+  if(x.k==='res'&&o.status==='예약')h+='<div class="quick"><button class="main" data-st="완료" data-rid="'+o.id+'">완료</button><button data-st="노쇼" data-rid="'+o.id+'">노쇼</button><button data-st="취소" data-rid="'+o.id+'">취소</button></div>';
+  return h+'</div>';
+}
+
+/* 재방문: 손님별 마지막 완료 시술 + 주기 */
+function callList(){
+  var last={},future={},t=today(),out=[];
+  db.res.forEach(function(r){var n=(r.name||'').trim();if(!n)return;
+    if(r.status==='완료'&&(!last[n]||r.date>last[n].date))last[n]=r;
+    if(r.status==='예약'&&r.date>=t)future[n]=1;});
+  Object.keys(last).forEach(function(n){
+    if(future[n])return;var r=last[n],m=menuOf(r.svc);if(!m||!(m.c>0))return;
+    var due=addDays(r.date,m.c*7),days=Math.round((toDate(t)-toDate(due))/864e5);
+    if(days>=-7)out.push({name:n,svc:r.svc,last:r.date,weeks:m.c,days:days});});
+  return out.sort(function(a,b){return b.days-a.days;});
+}
+function msgFor(c){return (set.msg||MSG).replace(/\{이름\}/g,c.name).replace(/\{시술\}/g,c.svc).replace(/\{주\}/g,Math.round((c.days+c.weeks*7)/7));}
+
+/* 화면 그리기 */
+function render(){
+  $('tCall').className=view==='call'?'on':'';document.querySelector('.nav').style.display=view==='call'?'none':'';$('tDay').className=view==='day'?'on':'';$('tWeek').className=view==='week'?'on':'';$('tMonth').className=view==='month'?'on':'';
+  var v=$('view'),h='';
+  var d=toDate(cur);
+  if(view==='day'){
+    $('title').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+DAYN[d.getDay()]+')'+(cur===today()?' · 오늘':'');
+    var it=dayItems(cur);
+    if(db.res.some(function(r){return r.ex;}))h+='<div class="ex">지금 보이는 건 <b>예시 일정</b>이에요. 매장 설정을 저장하면 사라져요.</div>';
+    var rs=it.filter(function(x){return x.k==='res'&&liveRes(x.o);});
+    var sum=rs.reduce(function(a,x){return a+(+x.o.price||0);},0);
+    h+='<div class="sum"><div><b>'+rs.length+'건</b><span>오늘 예약</span></div><div><b>'+won(sum)+'</b><span>예상 매출</span></div><div><b>'+callList().length+'명</b><span>연락할 손님</span></div></div>';
+    if(isOff(cur))h+='<div class="note closed">휴무일이에요.</div>';
+    h+=it.length?it.map(itemHtml).join(''):'<div class="empty">등록된 일정이 없어요.</div>';
+  }else if(view==='week'){
+    var st=addDays(cur,-((d.getDay()+6)%7)); // 월요일 시작
+    $('title').textContent=(toDate(st).getMonth()+1)+'월 '+toDate(st).getDate()+'일 주';
+    h+='<div class="week">';
+    for(var i=0;i<7;i++){
+      var s=addDays(st,i),dd=toDate(s),its=dayItems(s);
+      h+='<div class="day"><h3 class="'+(isOff(s)?'closed':'')+'">'+(dd.getMonth()+1)+'/'+dd.getDate()+' ('+DAYN[dd.getDay()]+')'+(isOff(s)?' 휴무':'')+(s===today()?' · 오늘':'')+'</h3>';
+      h+=its.length?its.map(itemHtml).join(''):'<div class="note">일정 없음</div>';
+      h+='</div>';
+    }
+    h+='</div>';
+  }else if(view==='call'){
+    $('title').textContent='연락할 손님';
+    var cl=callList();
+    h+='<p class="note">마지막 시술 후 재방문 주기가 지났거나 7일 안에 돌아오는 손님이에요. 다음 예약이 잡힌 손님은 빠져요.</p>';
+    h+=cl.length?cl.map(function(c){
+      var late=c.days>0;
+      return '<div class="call"><div class="top" style="display:flex;justify-content:space-between;font-weight:700"><span>'+esc(c.name)+'</span><span class="'+(late?'late':'')+'">'+(late?c.days+'일 지남':(-c.days)+'일 남음')+'</span></div><div class="note">마지막 '+esc(c.svc)+' · '+c.last.slice(5).replace('-','/')+' · '+c.weeks+'주 주기</div><div class="quick"><button class="main" data-copy="'+esc(c.name)+'">문자 복사</button><button data-book="'+esc(c.name)+'">예약 잡기</button></div></div>';
+    }).join(''):'<div class="empty">지금 연락할 손님이 없어요.</div>';
+  }else{
+    $('title').textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월';
+    var first=new Date(d.getFullYear(),d.getMonth(),1),lead=(first.getDay()+6)%7,days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+    h+='<div class="cal">';
+    ['월','화','수','목','금','토','일'].forEach(function(n){h+='<div class="h">'+n+'</div>';});
+    for(var k=0;k<lead;k++)h+='<div></div>';
+    for(var n=1;n<=days;n++){
+      var s2=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(n),c=dayItems(s2).length;
+      h+='<button data-day="'+s2+'" class="'+(s2===today()?'today ':'')+(isOff(s2)?'off':'')+'">'+n+(c?'<span class="n">'+c+'건</span>':'')+'</button>';
+    }
+    h+='</div><p class="note">날짜를 누르면 그날 일정이 열려요.</p>';
+  }
+  v.innerHTML=h;
+}
+
+/* 이동·탭 */
+function step(n){
+  var d=toDate(cur);
+  if(view==='call')return;
+  if(view==='day')cur=addDays(cur,n);
+  else if(view==='week')cur=addDays(cur,7*n);
+  else{d.setDate(1);d.setMonth(d.getMonth()+n);cur=ymd(d);}
+  render();
+}
+$('prev').onclick=function(){step(-1);};
+$('next').onclick=function(){step(1);};
+$('goToday').onclick=function(){cur=today();render();};
+$('tDay').onclick=function(){view='day';render();};
+$('tWeek').onclick=function(){view='week';render();};
+$('tMonth').onclick=function(){view='month';render();};
+$('tCall').onclick=function(){view='call';render();};
+$('view').onclick=function(e){
+  var q=e.target.closest('[data-st]');
+  if(q){db.res.forEach(function(r){if(r.id===q.dataset.rid)r.status=q.dataset.st;});save();render();return;}
+  var cp=e.target.closest('[data-copy]');
+  if(cp){var c=callList().filter(function(x){return x.name===cp.dataset.copy;})[0];if(c){var t=msgFor(c);
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){cp.textContent='복사됨';},function(){prompt('아래 문자를 길게 눌러 복사하세요',t);});}return;}
+  var bk=e.target.closest('[data-book]');
+  if(bk){var c2=callList().filter(function(x){return x.name===bk.dataset.book;})[0];openRes(null);$('rName').value=bk.dataset.book;if(c2){$('rSvc').value=c2.svc;$('rSvc').onchange();}$('rDate').value=today();return;}
+  var b=e.target.closest('[data-day]');
+  if(b){cur=b.dataset.day;view='day';render();return;}
+  var it=e.target.closest('.item');
+  if(!it)return;
+  if(it.dataset.k==='res')openRes(it.dataset.id);else openPer(it.dataset.id);
+};
+
+/* 예약 입력 */
+/* 매장 설정을 화면에 반영 */
+function addOption(v,text){var o=document.createElement('option');o.value=v;o.textContent=text;$('rSvc').appendChild(o);}
+function fillMenus(){$('rSvc').innerHTML='';MENUS.forEach(function(m){addOption(m.n,m.n+' ('+m.m+'분 · '+won(m.p)+')');});}
+function applySet(){
+  MENUS=set.menus;OPEN=set;
+  document.title=$('hName').textContent=set.name+' 예약 플래너';
+  var work=[1,2,3,4,5,6,0].filter(function(i){return set.off.indexOf(i)<0;}).map(function(i){return DAYN[i];}).join('·');
+  var off=[1,2,3,4,5,6,0].filter(function(i){return set.off.indexOf(i)>=0;}).map(function(i){return DAYN[i];}).join('·');
+  $('hInfo').textContent=hm(set.start)+'~'+hm(set.end)+' · 휴무 '+(off||'없음');
+  $('firstHint').hidden=!!localStorage.getItem(SKEY);
+  fillMenus();
+}
+function menuOf(n){for(var i=0;i<MENUS.length;i++)if(MENUS[i].n===n)return MENUS[i];return null;}
+$('rSvc').onchange=function(){var m=menuOf($('rSvc').value);if(m){$('rDur').value=m.m;$('rPrice').value=m.p;}};
+function openRes(id){
+  editing=id||null;
+  var r=id?db.res.filter(function(x){return x.id===id;})[0]:null;
+  $('dResTitle').textContent=r?'예약 고치기':'예약 등록';
+  $('paste').value='';$('parseMsg').textContent='';
+  $('rName').value=r?r.name:'';
+  fillMenus();
+  if(r&&!menuOf(r.svc))addOption(r.svc,r.svc+' (지운 메뉴)');
+  $('rSvc').value=r?r.svc:MENUS[0].n;
+  $('rDate').value=r?r.date:cur;
+  $('rTime').value=r?r.time:OPEN.start;
+  if(r){$('rDur').value=r.dur;$('rPrice').value=r.price;}else $('rSvc').onchange();
+  $('rStatus').value=r?r.status:'예약';
+  $('rMemo').value=r?r.memo:'';
+  $('delRes').style.display=r?'':'none';
+  $('dRes').showModal();
+}
+$('addRes').onclick=function(){openRes(null);};
+$('cancelRes').onclick=function(){$('dRes').close();};
+$('saveRes').onclick=function(){
+  if(!$('rDate').value||!$('rTime').value){$('parseMsg').textContent='날짜와 시작 시간을 넣어 주세요.';return;}
+  var o={id:editing||uid(),name:$('rName').value.trim(),svc:$('rSvc').value,date:$('rDate').value,time:$('rTime').value,
+    dur:+$('rDur').value||0,price:+$('rPrice').value||0,status:$('rStatus').value,memo:$('rMemo').value.trim()};
+  if(editing)db.res=db.res.map(function(x){return x.id===editing?o:x;});else db.res.push(o);
+  save();$('dRes').close();cur=o.date;view='day';render();
+};
+$('delRes').onclick=function(){if(editing&&confirm('이 예약을 지울까요?')){db.res=db.res.filter(function(x){return x.id!==editing;});save();$('dRes').close();render();}};
+
+/* 예약 알림 붙여넣기 → 초안 채우기. 못 뽑은 칸은 비워 둔다 */
+function parseNotice(t){
+  var out={},now=new Date(),m;
+  m=t.match(/(?:(\d{4})\s*[.\-\/년]\s*)?(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?/);
+  if(m){var y=m[1]?+m[1]:now.getFullYear(),mo=+m[2],da=+m[3];
+    if(mo>=1&&mo<=12&&da>=1&&da<=31)out.date=y+'-'+pad(mo)+'-'+pad(da);}
+  var rest=m?t.replace(m[0],' '):t;
+  m=rest.match(/(오전|오후)?\s*(\d{1,2})\s*(?:시\s*(?:(\d{1,2})\s*분?)?|:(\d{2}))/);
+  if(m){var hh=+m[2],mm=+(m[3]||m[4]||0);
+    if(m[1]==='오후'&&hh<12)hh+=12;if(m[1]==='오전'&&hh===12)hh=0;
+    if(hh<24&&mm<60)out.time=pad(hh)+':'+pad(mm);}
+  m=t.match(/(?:예약자|이름|성함|고객)\s*[:：]?\s*([가-힣A-Za-z]{2,10})/)||t.match(/([가-힣]{2,4})\s*(?:고객)?님/);
+  if(m)out.name=m[1];
+  for(var i=0;i<MENUS.length;i++)if(t.indexOf(MENUS[i].n)>=0){out.svc=MENUS[i].n;break;}
+  return out;
+}
+$('parseBtn').onclick=function(){
+  var t=$('paste').value;
+  if(!t.trim()){$('parseMsg').textContent='붙여넣은 내용이 없어요.';return;}
+  var p=parseNotice(t),miss=[];
+  if(p.date)$('rDate').value=p.date;else miss.push('날짜');
+  if(p.time)$('rTime').value=p.time;else miss.push('시간');
+  if(p.name)$('rName').value=p.name;else miss.push('이름');
+  if(p.svc){$('rSvc').value=p.svc;$('rSvc').onchange();}else miss.push('시술');
+  $('parseMsg').textContent=miss.length?'못 찾은 칸: '+miss.join(', ')+' — 직접 넣어 주세요.':'다 채웠어요. 맞는지 확인하고 저장하세요.';
+};
+
+/* 개인 일정 */
+function openPer(id){
+  editing=id||null;
+  var r=id?db.per.filter(function(x){return x.id===id;})[0]:null;
+  $('dPerTitle').textContent=r?'개인 일정 고치기':'개인 일정 등록';
+  $('pTitle').value=r?r.title:'';$('pDate').value=r?r.date:cur;$('pTime').value=r?r.time:OPEN.start;
+  $('pDur').value=r?r.dur:60;$('pMemo').value=r?r.memo:'';
+  $('delPer').style.display=r?'':'none';
+  $('dPer').showModal();
+}
+$('addPer').onclick=function(){openPer(null);};
+$('cancelPer').onclick=function(){$('dPer').close();};
+$('savePer').onclick=function(){
+  if(!$('pTitle').value.trim()||!$('pDate').value||!$('pTime').value){alert('제목, 날짜, 시작 시간을 넣어 주세요.');return;}
+  var o={id:editing||uid(),title:$('pTitle').value.trim(),date:$('pDate').value,time:$('pTime').value,dur:+$('pDur').value||0,memo:$('pMemo').value.trim()};
+  if(editing)db.per=db.per.map(function(x){return x.id===editing?o:x;});else db.per.push(o);
+  save();$('dPer').close();cur=o.date;view='day';render();
+};
+$('delPer').onclick=function(){if(editing&&confirm('이 일정을 지울까요?')){db.per=db.per.filter(function(x){return x.id!==editing;});save();$('dPer').close();render();}};
+
+/* 할 일 체크리스트 (날짜별) */
+function drawTodo(){
+  var l=db.todo[cur]||[];
+  $('todoDate').textContent=(toDate(cur).getMonth()+1)+'월 '+toDate(cur).getDate()+'일';
+  $('todoList').innerHTML=l.length?l.map(function(x,i){
+    return '<li class="'+(x.done?'done':'')+'"><input type="checkbox" data-i="'+i+'" '+(x.done?'checked':'')+'><span style="flex:1">'+esc(x.t)+'</span><button class="small danger" data-del="'+i+'">지움</button></li>';
+  }).join(''):'<li class="note">이 날의 할 일이 없어요.</li>';
+}
+$('openMore').onclick=function(){drawTodo();$('dMore').showModal();};
+$('closeMore').onclick=function(){$('dMore').close();};
+$('todoAdd').onclick=function(){
+  var t=$('todoNew').value.trim();if(!t)return;
+  (db.todo[cur]=db.todo[cur]||[]).push({t:t,done:false});$('todoNew').value='';save();drawTodo();
+};
+$('todoList').onclick=function(e){
+  var l=db.todo[cur]||[];
+  if(e.target.dataset.i!==undefined){l[+e.target.dataset.i].done=e.target.checked;save();drawTodo();}
+  if(e.target.dataset.del!==undefined){l.splice(+e.target.dataset.del,1);save();drawTodo();}
+};
+
+/* 매장 설정 */
+function menuRow(m){
+  var d=document.createElement('div');d.className='menurow';
+  d.innerHTML='<label>메뉴 이름<input class="mn" maxlength="20"></label><div class="cols"><label>시간(분)<input class="mm" type="number" min="5" step="5"></label><label>금액(원)<input class="mp" type="number" min="0" step="1000"></label><label>주기(주)<input class="mc" type="number" min="0" step="1"></label><button type="button" class="small danger">지움</button></div>';
+  d.querySelector('.mn').value=m.n;d.querySelector('.mm').value=m.m;d.querySelector('.mp').value=m.p;d.querySelector('.mc').value=m.c||0;
+  d.querySelector('button').onclick=function(){d.remove();};
+  $('sMenus').appendChild(d);
+}
+$('openSet').onclick=function(){
+  $('sName').value=set.name;$('sChannel').value=set.channel;$('sStart').value=set.start;$('sEnd').value=set.end;
+  $('sDays').innerHTML='';
+  [1,2,3,4,5,6,0].forEach(function(i){
+    var b=document.createElement('button');b.type='button';b.textContent=DAYN[i];b.dataset.d=i;
+    var on=set.off.indexOf(i)>=0;b.className=on?'on':'';b.setAttribute('aria-pressed',on);
+    b.onclick=function(){var v=b.className!=='on';b.className=v?'on':'';b.setAttribute('aria-pressed',v);};
+    $('sDays').appendChild(b);
+  });
+  $('sMenus').innerHTML='';set.menus.forEach(menuRow);$('sMsg').value=set.msg||MSG;
+  $('setMsg').textContent='';
+  $('dMore').close();$('dSet').showModal();
+};
+$('addMenu').onclick=function(){menuRow({n:'',m:60,p:0,c:0});};
+$('cancelSet').onclick=function(){$('dSet').close();};
+$('saveSet').onclick=function(){
+  var menus=[],names={},err='';
+  Array.prototype.forEach.call($('sMenus').children,function(d){
+    var n=d.querySelector('.mn').value.trim(),m=+d.querySelector('.mm').value,p=+d.querySelector('.mp').value,c=+d.querySelector('.mc').value||0;
+    if(!n)err=err||'메뉴 이름이 빈 칸이 있어요.';
+    else if(names['_'+n])err=err||'같은 메뉴 이름이 두 번 있어요: '+n;
+    else if(!(m>0))err=err||n+' 시간(분)을 넣어 주세요.';
+    else if(!(p>=0))err=err||n+' 금액을 확인해 주세요.';
+    names['_'+n]=1;menus.push({n:n,m:m,p:p,c:c});
+  });
+  var name=$('sName').value.trim(),start=$('sStart').value,end=$('sEnd').value;
+  if(!menus.length)err='메뉴를 하나 이상 넣어 주세요.';
+  if(!start||!end||mins(end)<=mins(start))err='닫는 시간은 여는 시간보다 뒤여야 해요.';
+  if(!name)err='가게 이름을 넣어 주세요.';
+  var off=Array.prototype.filter.call($('sDays').children,function(b){return b.className==='on';}).map(function(b){return +b.dataset.d;});
+  if(off.length===7)err='일하는 요일이 하나는 있어야 해요.';
+  if(err){$('setMsg').textContent=err;return;}
+  set={name:name,channel:$('sChannel').value.trim(),start:start,end:end,off:off,menus:menus,msg:$('sMsg').value.trim()||MSG};
+  localStorage.setItem(SKEY,JSON.stringify(set));
+  db.res=db.res.filter(function(r){return !r.ex;});db.per=db.per.filter(function(r){return !r.ex;});save();
+  $('dSet').close();applySet();render();
+};
+
+/* 백업·복원 */
+$('backup').onclick=function(){
+  var blob=new Blob([JSON.stringify({res:db.res,per:db.per,todo:db.todo,set:set},null,1)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=set.name.replace(/[\\/:*?"<>|]/g,'')+'_예약백업_'+today()+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+};
+$('restoreBtn').onclick=function(){$('restoreFile').click();};
+$('restoreFile').onchange=function(){
+  var f=this.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var d=JSON.parse(r.result);
+      if(!d||!Array.isArray(d.res)||!Array.isArray(d.per)||typeof d.todo!=='object')throw 0;
+      if(!confirm('지금 데이터를 이 백업으로 바꿀까요? 지금 데이터는 사라져요.'))return;
+      db={res:d.res,per:d.per,todo:d.todo};save();
+      if(okSet(d.set)){set=fixSet(d.set);localStorage.setItem(SKEY,JSON.stringify(set));applySet();}
+      $('dMore').close();render();alert('복원했어요.');
+    }catch(e){alert('백업 파일이 아니에요. 복원하지 않았어요.');}
+  };
+  r.readAsText(f);this.value='';
+};
+applySet();
+render();
+})();
+</script>
+</body>
+</html>
