@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매출계산기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#2E2650;--main:#5B4FA8;--lav:#B5A8EE;--soft:#EEEBFC;--bg:#FBF8F1;--mute:#655E82;--red:#B3343C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
+.app{max-width:480px;margin:0 auto;padding:0 16px 32px}
+h1{font-size:24px;font-weight:800;margin:20px 0 12px}
+h2{font-size:19px;margin:24px 0 8px}
+button,input,select{font:inherit;min-height:52px;border-radius:12px;border:1px solid var(--lav);background:#fff;color:var(--ink);padding:8px 10px;min-width:0}
+button{cursor:pointer}
+button.on,button.main{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+input,select{width:100%}
+label{display:block;font-weight:700;margin-top:10px}
+.grid{display:grid;gap:8px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g4 button{padding:4px;font-size:16px}
+.nav{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;margin-top:12px}
+.nav input{text-align:center}
+.card{background:#fff;border:1px solid var(--lav);border-radius:14px;padding:14px;margin-top:12px}
+.big{font-size:30px;font-weight:800;display:block}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0}
+.row b{white-space:nowrap}
+.entry{border-top:1px solid var(--soft);padding:8px 0}
+.entry button{min-height:48px;color:var(--red);border-color:var(--red);white-space:nowrap}
+.mute{color:var(--mute);font-size:16px}
+.check{display:flex;align-items:center;gap:10px;font-weight:400;min-height:52px}
+.check input{width:28px;min-height:28px;height:28px}
+#msg{color:var(--red);min-height:24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>매출계산기</h1>
+  <div class="grid g2">
+    <button id="tDay" class="on">하루</button>
+    <button id="tMonth">한 달</button>
+  </div>
+  <div class="nav">
+    <button id="prev" aria-label="이전">◀</button>
+    <input id="date" type="date" aria-label="날짜">
+    <input id="month" type="month" aria-label="달" hidden>
+    <button id="next" aria-label="다음">▶</button>
+  </div>
+
+  <section id="day">
+    <div class="card" id="daySum"></div>
+
+    <h2>적기</h2>
+    <div class="grid g2" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="kinds">
+      <button class="on" data-k="시술">시술</button>
+      <button data-k="제품">제품</button>
+      <button data-k="지출">지출</button>
+    </div>
+    <label for="amount">금액(원)</label>
+    <input id="amount" type="number" inputmode="numeric" min="0" step="1000">
+    <div id="payBox">
+      <label>결제 방법</label>
+      <div class="grid g4" id="pays">
+        <button class="on" data-p="카드">카드</button>
+        <button data-p="현금">현금</button>
+        <button data-p="계좌이체">계좌이체</button>
+        <button data-p="기타">기타</button>
+      </div>
+      <label class="check" id="receiptBox" hidden><input type="checkbox" id="receipt"> 현금영수증 발행했어요</label>
+    </div>
+    <label for="memo">메모 <span class="mute">(손님 이름·전화번호는 적지 마세요)</span></label>
+    <input id="memo" maxlength="40" placeholder="예: 커트, 염색약 구입">
+    <div id="msg" role="alert"></div>
+    <button class="main" id="add" style="width:100%">적기</button>
+
+    <h2>이 날 적은 것</h2>
+    <div class="card" id="list"></div>
+  </section>
+
+  <section id="monthView" hidden>
+    <div class="card" id="monthSum"></div>
+    <button id="csv" style="width:100%;margin-top:12px">이 달 내역 엑셀용 파일(CSV) 저장</button>
+  </section>
+
+  <h2>백업 · 복원</h2>
+  <p class="mute">기록은 이 기기의 브라우저에만 저장돼요. 자주 백업해 주세요.</p>
+  <div class="grid g2">
+    <button id="backup">백업 파일 저장</button>
+    <button id="restore">백업에서 복원</button>
+  </div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <p class="mute">남은 돈은 세금·수수료를 빼기 전 금액이에요. 세무 판단은 세무사 확인.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='yesihair_sales_v1',PAYS=['카드','현금','계좌이체','기타'],KINDS=['시술','제품','지출'];
+var $=function(i){return document.getElementById(i);};
+function pad(n){return(n<10?'0':'')+n;}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function won(n){return n.toLocaleString('ko-KR')+'원';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function ok(x){return !!x&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&KINDS.indexOf(x.kind)>=0&&typeof x.amount==='number'&&x.amount>=0&&typeof x.memo==='string'&&(x.kind==='지출'||PAYS.indexOf(x.pay)>=0);}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(d))return d.filter(ok);}catch(e){}return[];}
+function save(){localStorage.setItem(KEY,JSON.stringify(list));}
+var list=load(),view='day',date=ymd(new Date()),kind='시술',pay='카드';
+
+function total(a){
+  var t={sale:0,svc:0,prod:0,out:0,guests:0,noReceipt:0,pay:{}};
+  PAYS.forEach(function(p){t.pay[p]=0;});
+  a.forEach(function(x){
+    if(x.kind==='지출'){t.out+=x.amount;return;}
+    t.sale+=x.amount;t.pay[x.pay]+=x.amount;
+    if(x.kind==='시술'){t.svc+=x.amount;t.guests++;}else t.prod+=x.amount;
+    if(x.pay==='현금'&&!x.receipt)t.noReceipt+=x.amount;
+  });
+  return t;
+}
+function row(k,v){return '<div class="row"><span>'+k+'</span><b>'+v+'</b></div>';}
+function sumHtml(t){
+  var h='<span class="mute">총매출</span><span class="big">'+won(t.sale)+'</span>';
+  h+=row('시술',won(t.svc))+row('제품',won(t.prod));
+  PAYS.forEach(function(p){if(t.pay[p])h+=row(p+' 결제',won(t.pay[p]));});
+  h+=row('손님 수',t.guests+'명')+row('객단가',t.guests?won(Math.round(t.sale/t.guests)):'-');
+  h+=row('지출',won(t.out))+row('남은 돈',won(t.sale-t.out));
+  if(t.noReceipt)h+=row('현금영수증 안 한 현금',won(t.noReceipt));
+  return h;
+}
+function inMonth(m){return list.filter(function(x){return x.date.slice(0,7)===m;});}
+function prevMonth(m){var a=m.split('-'),d=new Date(+a[0],+a[1]-2,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
+
+function render(){
+  var m=date.slice(0,7);
+  $('date').value=date;$('month').value=m;
+  $('date').hidden=view!=='day';$('month').hidden=view!=='month';
+  $('day').hidden=view!=='day';$('monthView').hidden=view!=='month';
+  $('tDay').className=view==='day'?'on':'';$('tMonth').className=view==='month'?'on':'';
+  var today=list.filter(function(x){return x.date===date;});
+  $('daySum').innerHTML=sumHtml(total(today));
+  $('list').innerHTML=today.length?today.map(function(x){
+    return '<div class="entry row"><span><b>'+x.kind+' · '+won(x.amount)+'</b><br><span class="mute">'+(x.kind==='지출'?'':x.pay+(x.pay==='현금'?(x.receipt?' (영수증)':' (영수증 안 함)'):'')+' ')+esc(x.memo)+'</span></span><button data-del="'+esc(x.id)+'">지움</button></div>';
+  }).join(''):'<span class="mute">아직 적은 게 없어요.</span>';
+  var cur=inMonth(m),t=total(cur),last=total(inMonth(prevMonth(m)));
+  var days={};cur.forEach(function(x){if(x.kind!=='지출')days[x.date]=1;});
+  var n=Object.keys(days).length,diff=t.sale-last.sale;
+  $('monthSum').innerHTML=sumHtml(t)+row('영업일 수',n+'일')+row('하루 평균',n?won(Math.round(t.sale/n)):'-')+
+    row('지난달 총매출',inMonth(prevMonth(m)).length?won(last.sale):'기록 없음')+
+    (inMonth(prevMonth(m)).length?row('지난달보다',(diff>0?'+':'')+won(diff)):'');
+}
+function step(n){
+  var a=date.split('-'),d=view==='day'?new Date(+a[0],+a[1]-1,+a[2]+n):new Date(+a[0],+a[1]-1+n,1);
+  date=ymd(d);render();
+}
+function pick(box,attr,v){Array.prototype.forEach.call($(box).children,function(b){b.className=b.getAttribute(attr)===v?'on':'';});}
+function setKind(k){kind=k;pick('kinds','data-k',k);$('payBox').hidden=k==='지출';}
+function setPay(p){pay=p;pick('pays','data-p',p);$('receiptBox').hidden=p!=='현금';}
+
+$('prev').onclick=function(){step(-1);};
+$('next').onclick=function(){step(1);};
+$('tDay').onclick=function(){view='day';render();};
+$('tMonth').onclick=function(){view='month';render();};
+$('date').onchange=function(){if(this.value){date=this.value;render();}};
+$('month').onchange=function(){if(this.value){date=this.value+'-01';render();}};
+$('kinds').onclick=function(e){var k=e.target.getAttribute('data-k');if(k)setKind(k);};
+$('pays').onclick=function(e){var p=e.target.getAttribute('data-p');if(p)setPay(p);};
+$('add').onclick=function(){
+  var v=Number($('amount').value);
+  if(!$('amount').value||!(v>0)){$('msg').textContent='금액을 넣어 주세요.';return;}
+  list.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:date,kind:kind,amount:Math.round(v),
+    pay:kind==='지출'?'':pay,receipt:kind!=='지출'&&pay==='현금'&&$('receipt').checked,memo:$('memo').value.trim()});
+  save();$('amount').value='';$('memo').value='';$('receipt').checked=false;$('msg').textContent='';render();
+};
+$('list').onclick=function(e){
+  var id=e.target.getAttribute('data-del');
+  if(id&&confirm('이 기록을 지울까요?')){list=list.filter(function(x){return x.id!==id;});save();render();}
+};
+function download(name,text,type){
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+}
+$('backup').onclick=function(){download('매출백업_'+ymd(new Date())+'.json',JSON.stringify(list,null,1),'application/json');};
+$('csv').onclick=function(){
+  var m=date.slice(0,7);
+  var cell=function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
+  var rows=[['날짜','구분','금액','결제 방법','현금영수증','메모']].concat(inMonth(m).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;}).map(function(x){
+    return[x.date,x.kind,x.amount,x.pay||'',x.pay==='현금'?(x.receipt?'발행':'안 함'):'',x.memo];
+  }));
+  download('매출_'+m+'.csv','﻿'+rows.map(function(r){return r.map(cell).join(',');}).join('\r\n'),'text/csv;charset=utf-8');
+};
+$('restore').onclick=function(){$('file').click();};
+$('file').onchange=function(){
+  var f=this.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var d;
+    try{d=JSON.parse(r.result);}catch(e){}
+    if(!Array.isArray(d)||!d.every(ok)){alert('매출 백업 파일이 아니에요. 복원하지 않았어요.');return;}
+    if(!confirm('지금 기록을 이 백업으로 바꿀까요? 지금 기록은 사라져요.'))return;
+    list=d;save();render();alert('복원했어요.');
+  };
+  r.readAsText(f);this.value='';
+};
+render();
+})();
+</script>
+</body>
+</html>
