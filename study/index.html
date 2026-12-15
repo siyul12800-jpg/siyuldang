@@ -24,9 +24,9 @@ button.soft{background:var(--soft);border-color:#E6DEFF;color:#312173}
 button.danger{color:var(--red);border-color:#F1B8B0}
 button.small{min-height:42px;font-size:15px;padding:6px 12px}
 button.on{background:var(--deep);border-color:var(--deep);color:#fff}
-.nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;box-shadow:0 -4px 16px rgba(41,34,70,.08);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.nav button{border:0;min-height:56px;font-size:14px;padding:4px 2px;background:transparent;color:var(--mute);border-radius:10px}
-.nav button b{display:block;font-size:19px;line-height:1.2}
+.nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);background:#fff;box-shadow:0 -4px 16px rgba(41,34,70,.08);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{border:0;min-height:56px;font-size:12.5px;padding:4px 2px;background:transparent;color:var(--mute);border-radius:10px}
+.nav button b{display:block;font-size:17px;line-height:1.2}
 .nav button.on{background:var(--soft);color:var(--deep)}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
 .card.tone{background:var(--soft);border-color:#E6DEFF}
@@ -59,6 +59,18 @@ dialog::backdrop{background:rgba(29,25,40,.45)}
 .welcome{padding:22px 0}
 .welcome p{margin:6px 0}
 .hidden{display:none!important}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ph img{width:86px;height:86px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#eee;cursor:pointer}
+.ph .add{width:86px;height:86px;border:2px dashed var(--lav);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:13px;color:var(--main);background:#fff;padding:0;min-height:0}
+.ph .add b{font-size:26px;line-height:1}
+.ph .w{position:relative}
+.ph .x{position:absolute;top:-6px;right:-6px;width:26px;height:26px;min-height:0;border-radius:50%;padding:0;font-size:14px;background:var(--deep);color:#fff;border:0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cmp figure{margin:0}
+.cmp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#eee}
+.cmp figcaption{font-size:13px;color:var(--mute);text-align:center}
+#dView{background:#000;padding:10px;border-radius:16px;margin:auto;max-width:96vw}
+#dView img{max-width:100%;max-height:80vh;display:block;margin:auto}
 </style>
 </head>
 <body>
@@ -73,6 +85,7 @@ dialog::backdrop{background:rgba(29,25,40,.45)}
   <button data-tab="practice"><b>연습</b>기록</button>
   <button data-tab="ask"><b>질문</b>노트</button>
   <button data-tab="intern" id="navIntern"><b>인턴</b>일지</button>
+  <button data-tab="lib"><b>자료</b>교재</button>
   <button data-tab="more"><b>더보기</b>설정</button>
 </nav>
 
@@ -86,6 +99,9 @@ dialog::backdrop{background:rgba(29,25,40,.45)}
   </div>
   <label for="pGood">잘된 점 한 가지</label><input id="pGood" maxlength="80">
   <label for="pBad">틀린 점 · 고칠 점</label><textarea id="pBad" maxlength="300"></textarea>
+  <label>사진 <span class="note">(최대 3장 · 마네킹·결과물만, 얼굴 X)</span></label>
+  <div class="ph" id="pPh"></div>
+  <input type="file" id="pFile" accept="image/*" multiple hidden>
   <label for="pTeach">선생님 피드백 <span class="note">(들은 말 그대로)</span></label><textarea id="pTeach" maxlength="300"></textarea>
   <div class="row"><button class="main" id="pSave">저장</button><button id="pClose">닫기</button><button class="danger" id="pDel">삭제</button></div>
 </dialog>
@@ -111,10 +127,14 @@ dialog::backdrop{background:rgba(29,25,40,.45)}
   <label for="iLearn">새로 배운 것</label><textarea id="iLearn" maxlength="400"></textarea>
   <label for="iMiss">실수와 다음에 고칠 점</label><textarea id="iMiss" maxlength="400"></textarea>
   <label for="iWord">선배·원장님께 들은 말</label><textarea id="iWord" maxlength="400"></textarea>
+  <label>사진 <span class="note">(최대 3장 · 손님 얼굴 X)</span></label>
+  <div class="ph" id="iPh"></div>
+  <input type="file" id="iFile" accept="image/*" multiple hidden>
   <label for="iSay">손님 응대 표현 <span class="note">(좋았던 말투 따라 적기)</span></label><input id="iSay" maxlength="120">
   <div class="row"><button class="main" id="iSave">저장</button><button id="iClose">닫기</button><button class="danger" id="iDel">삭제</button></div>
 </dialog>
 
+<dialog id="dView"><img id="vImg" alt=""><div class="row"><button id="vClose">닫기</button></div></dialog>
 <!-- 과제 편집 -->
 <dialog id="dTask">
   <h2>내 과제 목록</h2>
@@ -138,6 +158,24 @@ var STARTER={
  '피부':[['클렌징',20],['매뉴얼 테크닉',30],['팩 · 마스크',20],['눈썹 정리',15],['위생 · 소독',10]],
  '이용':[['기본 커트',30],['면도',20],['샴푸',15],['드라이 · 정발',20],['위생 · 소독',10]]
 };
+var IDB=null;
+function idb(){return IDB||(IDB=new Promise(function(ok,no){var r=indexedDB.open('siyuldang_study_img',1);r.onupgradeneeded=function(){r.result.createObjectStore('img');};r.onsuccess=function(){ok(r.result);};r.onerror=function(){no(r.error);};}));}
+function imgPut(id,v){return idb().then(function(d){return new Promise(function(ok,no){var t=d.transaction('img','readwrite');t.objectStore('img').put(v,id);t.oncomplete=ok;t.onerror=function(){no(t.error);};});});}
+function imgGet(id){return idb().then(function(d){return new Promise(function(ok){var q=d.transaction('img').objectStore('img').get(id);q.onsuccess=function(){ok(q.result||'');};q.onerror=function(){ok('');};});});}
+function imgDel(ids){if(!ids||!ids.length)return Promise.resolve();return idb().then(function(d){var t=d.transaction('img','readwrite');ids.forEach(function(i){t.objectStore('img').delete(i);});});}
+function imgAll(){return idb().then(function(d){return new Promise(function(ok){var out={},c=d.transaction('img').objectStore('img').openCursor();c.onsuccess=function(){var k=c.result;if(k){out[k.key]=k.value;k.continue();}else ok(out);};c.onerror=function(){ok(out);};});});}
+function shrink(file){return new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var M=1280,w=im.width,h=im.height,r=Math.min(1,M/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.75));};im.onerror=no;im.src=fr.result;};fr.onerror=no;fr.readAsDataURL(file);});}
+function fillImgs(root){[].forEach.call((root||document).querySelectorAll('img[data-img]'),function(el){imgGet(el.dataset.img).then(function(v){if(v)el.src=v;});});}
+function thumbs(ids){return ids&&ids.length?'<div class="ph">'+ids.map(function(i){return '<img data-img="'+i+'" data-view="'+i+'" alt="연습 사진">';}).join('')+'</div>':'';}
+/* 대화창 사진 칸 */
+var draft={p:[],i:[],removed:[],added:[]};
+function drawPh(k){var box=$(k+'Ph'),l=draft[k];
+  box.innerHTML=l.map(function(i,n){return '<div class="w"><img data-img="'+i+'" alt=""><button type="button" class="x" data-rm="'+n+'" aria-label="사진 빼기">✕</button></div>';}).join('')+(l.length<3?'<button type="button" class="add" data-add="1"><b>＋</b>사진</button>':'');
+  fillImgs(box);
+  box.onclick=function(e){var r=e.target.closest('[data-rm]');if(r){var gone=l.splice(+r.dataset.rm,1)[0];if(draft.added.indexOf(gone)>=0){imgDel([gone]);draft.added.splice(draft.added.indexOf(gone),1);}else draft.removed.push(gone);drawPh(k);return;}if(e.target.closest('[data-add]'))$(k+'File').click();};
+}
+function pickPh(k){$(k+'File').onchange=function(){var fs=[].slice.call(this.files,0,3-draft[k].length);this.value='';
+  Promise.all(fs.map(function(f){return shrink(f).then(function(d){var id='img_'+uid();return imgPut(id,d).then(function(){draft.added.push(id);draft[k].push(id);return id;});});})).then(function(){drawPh(k);},function(){alert('사진을 넣지 못했어요. 폰 저장 공간을 확인해 주세요.');});};}
 var db=load();
 var tab='home',editing=null,timer={on:false,start:0,acc:0,task:null,int:null};
 
@@ -162,7 +200,7 @@ function renderWelcome(){
   h+='<label>이름 (별명도 돼요)</label><input id="wName" maxlength="12">';
   h+='<label>분야</label><div class="chips" id="wField">'+FIELDS.map(function(f){return '<button type="button" data-v="'+f+'">'+f+'</button>';}).join('')+'</div>';
   h+='<label>지금 과정</label><div class="chips" id="wCourse">'+Object.keys(COURSES).map(function(k){return '<button type="button" data-v="'+k+'">'+COURSES[k]+'</button>';}).join('')+'</div>';
-  h+='<p class="note" style="margin-top:16px">기록은 이 폰에만 저장돼요. 서버로 보내지 않아요. 모델·손님 얼굴 사진이나 전화번호는 적지 마세요.</p>';
+  h+='<p class="note" style="margin-top:16px">기록은 이 폰에만 저장돼요. 서버로 보내지 않아요. 사진은 마네킹·결과물만, 모델·손님 얼굴과 전화번호는 넣지 마세요.</p>';
   h+='<button class="main" id="wGo" style="width:100%;margin-top:12px">시작하기</button><p id="wMsg" class="note" style="color:var(--red)"></p></div>';
   $('view').innerHTML=h;
   function pick(box,key){box.onclick=function(e){var b=e.target.closest('button');if(!b)return;sel[key]=b.dataset.v;[].forEach.call(box.children,function(x){x.classList.toggle('on',x===b);});};}
@@ -191,6 +229,7 @@ function render(){
   else if(tab==='practice')h=practiceView();
   else if(tab==='ask')h=askView();
   else if(tab==='intern')h=isIntern()?internView():statusView();
+  else if(tab==='lib')h=libView();
   else h=moreView();
   $('view').innerHTML=h;
   bindView();
@@ -214,7 +253,7 @@ function practiceView(){
   var l=db.pr.slice().sort(function(a,b){return a.date<b.date?1:-1;});
   var h='<div class="row"><button class="main" id="addPr">＋ 연습 기록</button><button id="editTasks">과제 목록 고치기</button></div>';
   h+=l.length?l.map(function(p){var t=taskOf(p.task),over=t&&t.m&&+p.min>t.m;
-    return '<div class="card item" data-pr="'+p.id+'"><div class="top"><b>'+esc(p.task)+'</b><span class="badge'+(over?' red':'')+'">'+md(p.date)+(p.min?' · '+p.min+'분':'')+'</span></div>'+(p.good?'<div>👍 '+esc(p.good)+'</div>':'')+(p.bad?'<div class="note">고칠 점: '+esc(p.bad)+'</div>':'')+(p.teach?'<div class="note">선생님: '+esc(p.teach)+'</div>':'')+'</div>';}).join(''):'<div class="empty">아직 기록이 없어요. 오늘 연습한 것부터 하나 적어 보세요.</div>';
+    return '<div class="card item" data-pr="'+p.id+'"><div class="top"><b>'+esc(p.task)+'</b><span class="badge'+(over?' red':'')+'">'+md(p.date)+(p.min?' · '+p.min+'분':'')+'</span></div>'+(p.good?'<div>👍 '+esc(p.good)+'</div>':'')+(p.bad?'<div class="note">고칠 점: '+esc(p.bad)+'</div>':'')+(p.teach?'<div class="note">선생님: '+esc(p.teach)+'</div>':'')+thumbs(p.photos)+'</div>';}).join(''):'<div class="empty">아직 기록이 없어요. 오늘 연습한 것부터 하나 적어 보세요.</div>';
   return h;
 }
 function askView(){
@@ -227,15 +266,30 @@ function internView(){
   var l=db.intern.slice().sort(function(a,b){return a.date<b.date?1:-1;}),hrs=l.reduce(function(a,x){return a+(+x.hour||0);},0);
   var h='<div class="stat"><div><b>'+l.length+'일</b><span>기록한 날</span></div><div><b>'+hrs+'시간</b><span>근무</span></div><div><b>'+l.filter(function(x){return x.say;}).length+'개</b><span>응대 표현</span></div></div>';
   h+='<button class="main" id="addIn" style="width:100%;margin-top:12px">＋ 오늘 일지 쓰기</button>';
-  h+=l.length?l.map(function(x){return '<div class="card item" data-in="'+x.id+'"><div class="top"><b>'+md(x.date)+(x.hour?' · '+x.hour+'시간':'')+'</b></div>'+(x.did?'<div>'+esc(x.did)+'</div>':'')+(x.learn?'<div class="note">배운 것: '+esc(x.learn)+'</div>':'')+(x.miss?'<div class="note">고칠 점: '+esc(x.miss)+'</div>':'')+(x.say?'<div class="note">응대: "'+esc(x.say)+'"</div>':'')+'</div>';}).join(''):'<div class="empty">퇴근길 3분이면 써요. 한 달 모이면 내 성장 기록이 돼요.</div>';
+  h+=l.length?l.map(function(x){return '<div class="card item" data-in="'+x.id+'"><div class="top"><b>'+md(x.date)+(x.hour?' · '+x.hour+'시간':'')+'</b></div>'+(x.did?'<div>'+esc(x.did)+'</div>':'')+(x.learn?'<div class="note">배운 것: '+esc(x.learn)+'</div>':'')+(x.miss?'<div class="note">고칠 점: '+esc(x.miss)+'</div>':'')+(x.say?'<div class="note">응대: "'+esc(x.say)+'"</div>':'')+thumbs(x.photos)+'</div>';}).join(''):'<div class="empty">퇴근길 3분이면 써요. 한 달 모이면 내 성장 기록이 돼요.</div>';
   return h;
 }
 function statusView(){
-  var h='<h2>과제별 현황</h2><p class="note">덜 연습한 과제가 위에 보여요.</p>';
+  var h='<h2>과제별 현황</h2><p class="note">덜 연습한 과제가 위에 보여요. 사진이 2장 넘게 쌓이면 처음과 최근을 나란히 보여 줘요.</p>';
   var rows=db.tasks.map(function(t){var l=db.pr.filter(function(p){return p.task===t.n;}),avg=l.length?Math.round(l.reduce(function(a,p){return a+(+p.min||0);},0)/l.length):0;return{t:t,n:l.length,avg:avg};}).sort(function(a,b){return a.n-b.n;});
   var mx=Math.max.apply(null,rows.map(function(r){return r.n;}).concat([1]));
-  h+=rows.map(function(r){var over=r.t.m&&r.avg>r.t.m;return '<div class="card"><div class="item"><div class="top"><b>'+esc(r.t.n)+'</b><span class="badge'+(over?' red':'')+'">'+r.n+'회'+(r.avg?' · 평균 '+r.avg+'분':'')+(r.t.m?' / 목표 '+r.t.m+'분':'')+'</span></div></div><div class="bar"><i style="width:'+Math.round(r.n/mx*100)+'%"></i></div></div>';}).join('');
+  function cmp(name){var l=db.pr.filter(function(p){return p.task===name&&p.photos&&p.photos.length;}).sort(function(a,b){return a.date<b.date?-1:1;});if(l.length<2)return '';var a=l[0],b=l[l.length-1];return '<div class="cmp"><figure><img data-img="'+a.photos[0]+'" data-view="'+a.photos[0]+'" alt=""><figcaption>처음 '+md(a.date)+'</figcaption></figure><figure><img data-img="'+b.photos[0]+'" data-view="'+b.photos[0]+'" alt=""><figcaption>최근 '+md(b.date)+'</figcaption></figure></div>';}
+  h+=rows.map(function(r){var over=r.t.m&&r.avg>r.t.m;return '<div class="card"><div class="item"><div class="top"><b>'+esc(r.t.n)+'</b><span class="badge'+(over?' red':'')+'">'+r.n+'회'+(r.avg?' · 평균 '+r.avg+'분':'')+(r.t.m?' / 목표 '+r.t.m+'분':'')+'</span></div></div><div class="bar"><i style="width:'+Math.round(r.n/mx*100)+'%"></i></div>'+cmp(r.t.n)+'</div>';}).join('');
   return h;
+}
+var LIB=null,LIBERR=false;
+function loadLib(){fetch('materials.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){LIB=Array.isArray(d.items)?d.items:[];if(tab==='lib')render();},function(){LIBERR=true;if(tab==='lib')render();});}
+function libView(){
+  var h='<h2>교재 · 도해도</h2><p class="note">선생님이 올려 둔 자료예요. 내 분야('+db.me.field+')와 공통 자료만 보여요.</p>';
+  if(!LIB&&!LIBERR){loadLib();return h+'<div class="empty">불러오는 중…</div>';}
+  if(LIBERR)return h+'<div class="empty">자료를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</div>';
+  var mine=LIB.filter(function(x){return !x.field||x.field==='공통'||x.field===db.me.field;});
+  var groups={};mine.forEach(function(x){var g=x.group||'자료';(groups[g]=groups[g]||[]).push(x);});
+  var keys=Object.keys(groups);
+  if(!keys.length)return h+'<div class="empty">아직 올라온 자료가 없어요.</div>';
+  return h+keys.map(function(g){return '<h2 style="font-size:17px">'+esc(g)+'</h2>'+groups[g].map(function(x){
+    var img=/\.(png|jpe?g|webp|gif)$/i.test(x.url||'');
+    return '<div class="card"><div class="item"><div class="top"><b>'+esc(x.title)+'</b><span class="badge">'+esc(x.field||'공통')+'</span></div>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'</div>'+(img?'<img src="'+esc(x.url)+'" alt="'+esc(x.title)+'" style="width:100%;border-radius:12px;margin-top:10px;border:1px solid var(--line)" loading="lazy">':'')+'<div class="row"><a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;font-weight:600;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--deep);color:#fff">'+(img?'크게 보기':'열기')+'</a></div></div>';}).join('');}).join('');
 }
 function moreView(){
   var h='<h2>내 정보</h2><div class="card"><div>'+esc(db.me.name||'(이름 없음)')+' · '+db.me.field+' · '+COURSES[db.me.course]+'</div><div class="row"><button class="small" id="reset">분야·과정 다시 고르기</button></div></div>';
@@ -243,7 +297,7 @@ function moreView(){
     h+='<h2>시험 정보</h2><div class="card"><label for="exDate" style="margin-top:0">시험일</label><input id="exDate" type="date" value="'+esc(db.exam.date)+'"><label for="exItems">올해 시험 과제 <span class="note">(공개되면 선생님이 알려 준 대로 적기)</span></label><textarea id="exItems" placeholder="예: 컷 1 ○○ / 컷 2 ○○ / 펌 1 ○○">'+esc(db.exam.items)+'</textarea><div class="row"><button class="main small" id="exSave">저장</button></div></div>';
   }
   h+='<h2>과제 목록</h2><div class="card"><div class="note">'+db.tasks.map(function(t){return esc(t.n)+(t.m?'('+t.m+'분)':'');}).join(' · ')+'</div><div class="row"><button class="small" id="editTasks2">고치기</button></div></div>';
-  h+='<h2>백업 · 복원</h2><div class="card"><p class="note" style="margin-top:0">기록은 이 폰 브라우저에만 저장돼요. 인터넷 기록을 지우거나 폰을 바꾸면 사라지니 한 달에 한 번 백업하세요.</p><div class="row"><button class="small" id="bk">백업 파일 저장</button><button class="small" id="rs">백업에서 복원</button></div><input id="rsFile" type="file" accept=".json,application/json" hidden></div>';
+  h+='<h2>백업 · 복원</h2><div class="card"><p class="note" style="margin-top:0">기록과 사진은 이 폰 브라우저에만 저장돼요. 백업 파일에 사진도 같이 들어가요. 인터넷 기록을 지우거나 폰을 바꾸면 사라지니 한 달에 한 번 백업하세요.</p><div class="row"><button class="small" id="bk">백업 파일 저장</button><button class="small" id="rs">백업에서 복원</button></div><input id="rsFile" type="file" accept=".json,application/json" hidden></div>';
   h+='<p class="note" style="text-align:center;margin-top:24px">시율당 詩燏堂 헤어공방 · 미용 공부노트</p>';
   return h;
 }
@@ -251,7 +305,9 @@ function moreView(){
 /* 버튼 연결 */
 function bindView(){
   var v=$('view');
+  fillImgs(v);
   v.onclick=function(e){
+    var vw=e.target.closest('[data-view]');if(vw){e.stopPropagation();imgGet(vw.dataset.view).then(function(d){if(d){$('vImg').src=d;$('dView').showModal();}});return;}
     var it=e.target.closest('[data-pr]');if(it){openPr(it.dataset.pr);return;}
     it=e.target.closest('[data-ask]');if(it){openAsk(it.dataset.ask);return;}
     it=e.target.closest('[data-in]');if(it){openIn(it.dataset.in);return;}
@@ -303,15 +359,18 @@ function openPr(id){
   if(p&&!taskOf(p.task))$('pTask').insertAdjacentHTML('beforeend','<option>'+esc(p.task)+'</option>');
   $('pTask').value=p?p.task:db.tasks[0].n;$('pDate').value=p?p.date:today();$('pMin').value=p?p.min:'';
   $('pGood').value=p?p.good:'';$('pBad').value=p?p.bad:'';$('pTeach').value=p?p.teach:'';
+  draft.p=p&&p.photos?p.photos.slice():[];draft.removed=[];draft.added=[];drawPh('p');pickPh('p');
   $('pDel').style.display=p?'':'none';$('dPr').showModal();
 }
-$('pClose').onclick=function(){$('dPr').close();};
+$('vClose').onclick=function(){$('dView').close();};
+function dropDraft(){imgDel(draft.added);draft.added=[];}
+$('pClose').onclick=function(){dropDraft();$('dPr').close();};
 $('pSave').onclick=function(){
-  var o={id:editing||uid(),task:$('pTask').value,date:$('pDate').value||today(),min:+$('pMin').value||0,good:$('pGood').value.trim(),bad:$('pBad').value.trim(),teach:$('pTeach').value.trim()};
+  var o={id:editing||uid(),task:$('pTask').value,date:$('pDate').value||today(),min:+$('pMin').value||0,good:$('pGood').value.trim(),bad:$('pBad').value.trim(),teach:$('pTeach').value.trim(),photos:draft.p.slice()};imgDel(draft.removed);draft.added=[];
   if(editing)db.pr=db.pr.map(function(x){return x.id===editing?o:x;});else db.pr.push(o);
   save();$('dPr').close();go('practice');
 };
-$('pDel').onclick=function(){if(confirm('이 기록을 지울까요?')){db.pr=db.pr.filter(function(x){return x.id!==editing;});save();$('dPr').close();render();}};
+$('pDel').onclick=function(){if(confirm('이 기록을 지울까요?')){var gone=db.pr.filter(function(x){return x.id===editing;})[0];imgDel((gone&&gone.photos||[]).concat(draft.p));db.pr=db.pr.filter(function(x){return x.id!==editing;});save();$('dPr').close();render();}};
 
 /* 질문 */
 function openAsk(id){
@@ -335,15 +394,16 @@ function openIn(id){
   editing=id;var x=id?db.intern.filter(function(y){return y.id===id;})[0]:null;
   $('dInT').textContent=x?'일지 고치기':'인턴 일지';
   $('iDate').value=x?x.date:today();$('iHour').value=x?x.hour:'';$('iDid').value=x?x.did:'';$('iLearn').value=x?x.learn:'';$('iMiss').value=x?x.miss:'';$('iWord').value=x?x.word:'';$('iSay').value=x?x.say:'';
+  draft.i=x&&x.photos?x.photos.slice():[];draft.removed=[];draft.added=[];drawPh('i');pickPh('i');
   $('iDel').style.display=x?'':'none';$('dIn').showModal();
 }
-$('iClose').onclick=function(){$('dIn').close();};
+$('iClose').onclick=function(){dropDraft();$('dIn').close();};
 $('iSave').onclick=function(){
-  var o={id:editing||uid(),date:$('iDate').value||today(),hour:+$('iHour').value||0,did:$('iDid').value.trim(),learn:$('iLearn').value.trim(),miss:$('iMiss').value.trim(),word:$('iWord').value.trim(),say:$('iSay').value.trim()};
+  var o={id:editing||uid(),date:$('iDate').value||today(),hour:+$('iHour').value||0,did:$('iDid').value.trim(),learn:$('iLearn').value.trim(),miss:$('iMiss').value.trim(),word:$('iWord').value.trim(),say:$('iSay').value.trim(),photos:draft.i.slice()};imgDel(draft.removed);draft.added=[];
   if(editing)db.intern=db.intern.map(function(x){return x.id===editing?o:x;});else db.intern.push(o);
   save();$('dIn').close();go('intern');
 };
-$('iDel').onclick=function(){if(confirm('이 일지를 지울까요?')){db.intern=db.intern.filter(function(x){return x.id!==editing;});save();$('dIn').close();render();}};
+$('iDel').onclick=function(){if(confirm('이 일지를 지울까요?')){var gone=db.intern.filter(function(x){return x.id===editing;})[0];imgDel((gone&&gone.photos||[]).concat(draft.i));db.intern=db.intern.filter(function(x){return x.id!==editing;});save();$('dIn').close();render();}};
 
 /* 과제 목록 */
 function taskRow(t){
@@ -378,13 +438,15 @@ function copyReport(){
 
 /* 백업 */
 function backup(){
-  var a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});
+  imgAll().then(function(imgs){
+  var a=document.createElement('a'),blob=new Blob([JSON.stringify({db:db,imgs:imgs})],{type:'application/json'});
   a.href=URL.createObjectURL(blob);a.download='공부노트_백업_'+today()+'.json';document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  });
 }
 function restore(){
   var f=this.files[0];if(!f)return;var r=new FileReader();
-  r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!d.pr||!d.ask||!d.intern)throw 0;if(!confirm('지금 기록을 이 백업으로 바꿀까요?'))return;db=d;save();go('home');alert('복원했어요.');}catch(e){alert('백업 파일이 아니에요.');}};
+  r.onload=function(){try{var raw=JSON.parse(r.result),d=raw.db||raw,imgs=raw.imgs||{};if(!d||!d.pr||!d.ask||!d.intern)throw 0;if(!confirm('지금 기록을 이 백업으로 바꿀까요?'))return;db=d;save();Promise.all(Object.keys(imgs).map(function(k){return imgPut(k,imgs[k]);})).then(function(){go('home');alert('복원했어요.');});}catch(e){alert('백업 파일이 아니에요.');}};
   r.readAsText(f);this.value='';
 }
 render();
