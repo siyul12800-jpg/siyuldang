@@ -404,6 +404,17 @@ a.hm-t:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(46,38,80,.13
  .hm-ai{min-height:0}.hm-ai q{font-size:18px;margin-bottom:6px}
  .hm-contact{min-height:96px}
 }
+.hm-free{grid-template-columns:auto 1fr 1fr 1fr}
+.hm-f{gap:14px;padding:14px 16px}
+.hm-ic{flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center}
+.hm-ic-bal{background:var(--pale);grid-template-columns:1fr 1fr;gap:4px;padding:10px}.hm-ic-bal i{width:100%;aspect-ratio:1;border-radius:50%}
+.hm-ic-ai{background:var(--deep);color:var(--lav);font-weight:800;font-size:19px;font-family:"Gowun Batang",serif}
+.hm-ic-bk{background:var(--pale);padding:6px}.hm-ic-bk img{height:46px;width:auto;border-radius:2px 4px 4px 2px;box-shadow:0 4px 8px -3px rgba(46,38,80,.45)}
+.hm-f b{font-size:16.5px}.hm-f small{font-size:13.5px}
+.hm-spines{display:flex;align-items:flex-end;gap:5px;margin-bottom:auto;padding-bottom:12px}
+.hm-spines i{width:14px;border-radius:3px}.hm-spines i:nth-child(1){height:52px;background:#5B4FA8}.hm-spines i:nth-child(2){height:44px;background:#2E2650}.hm-spines i:nth-child(3){height:56px;background:#B5A8EE}.hm-spines i:nth-child(4){height:40px;background:#8E7CC3;transform:rotate(12deg);transform-origin:bottom left;margin-left:4px}
+@media(max-width:1100px){.hm-free{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:860px){.hm-free{grid-template-columns:1fr}.hm-f{flex-direction:row;align-items:center;padding:12px 14px}.hm-ic{width:50px;height:50px}.hm-f small{font-size:12.5px}}
 </style></head><body>
 
 <div class="app">
@@ -444,10 +455,11 @@ a.hm-t:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(46,38,80,.13
 <a class="hm-t hm-salon" href="#salon"><img src="images/hairmagician-logo.png" alt="" width="598" height="640"><span class="hm-ba" aria-hidden="true"><i>Before</i>→<i>After</i></span><b>헤어마법사 미용실</b><small>1인 예약제 · 시술 사례</small></a>
 <a class="hm-t hm-hair" href="#hair"><span class="hm-nums" aria-hidden="true"><i>15<em>년</em></i><i>5<em>년</em></i><i>석사</i></span><b>헤어공방</b><small>테크닉보다 원리 · 1:1 교육 · 출강</small></a>
 <a class="hm-t hm-bal" href="#balance"><span class="hm-dots" aria-hidden="true"><i style="background:#D8D8DA"></i><i style="background:#9A9AA2"></i><i style="background:#C6B4DE"></i><i style="background:#AECBDF"></i></span><b>5 Balance</b><small>타고난 결로 고르는 헤어</small></a>
-<a class="hm-t hm-lib" href="#library"><span class="hm-stack" aria-hidden="true"><img src="books/face-shape-cover.jpg" alt="" width="480" height="702"><img src="books/consult-method-cover.jpg" alt="" width="480" height="702"></span><b>시율당 서재</b><small>무료 전자책 · 전자교재</small></a>
+<a class="hm-t hm-lib" href="#library"><span class="hm-spines" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>시율당 서재</b><small>무료 전자책 · 전자교재</small></a>
 <div class="hm-free"><span class="hm-fl">무료로 먼저</span>
-<a class="hm-f" href="#library"><span class="hm-fan" aria-hidden="true"><img src="books/head-shape-cover.jpg" alt="" width="480" height="702"><img src="books/design-consult-cover.jpg" alt="" width="480" height="702"><img src="books/aroma-scalp-cover.jpg" alt="" width="480" height="702"></span><span class="hm-tx"><b>무료 전자책 14권</b><small>두상 · 얼굴형 · 상담 · 두피 아로마. 누르면 바로 열립니다.</small></span></a>
-<a class="hm-f" href="#balance"><span class="hm-diag" aria-hidden="true"><em>신금 · 보석의 결</em><span><i style="background:#D8D8DA"></i><i style="background:#9A9AA2"></i><i style="background:#C6B4DE"></i></span></span><span class="hm-tx"><b>무료 이미지 진단</b><small>생년월일시로 3분. 어울리는 헤어 방향을 바로 봅니다.</small></span></a>
+<a class="hm-f" href="#balance"><span class="hm-ic hm-ic-bal" aria-hidden="true"><i style="background:#D8D8DA"></i><i style="background:#9A9AA2"></i><i style="background:#C6B4DE"></i><i style="background:#AECBDF"></i></span><span class="hm-tx"><b>무료 이미지 진단</b><small>생년월일시로 3분, 어울리는 헤어 방향</small></span></a>
+<a class="hm-f" href="#ai"><span class="hm-ic hm-ic-ai" aria-hidden="true">AI</span><span class="hm-tx"><b>무료 체험판 키트</b><small>고객기록노트 · 매출계산기 · 예약 플래너</small></span></a>
+<a class="hm-f" href="#library"><span class="hm-ic hm-ic-bk" aria-hidden="true"><img src="books/head-shape-cover.jpg" alt="" width="480" height="702"></span><span class="hm-tx"><b>무료 전자책 14권</b><small>두상 · 얼굴형 · 상담 · 두피 아로마</small></span></a>
 </div>
 <a class="hm-t hm-ai" href="#ai"><q>AI를 배우기 전에, AI가 나를 배우게 하라.</q><span class="hm-tags" aria-hidden="true"><i>활용서</i><i>체험판 키트</i><i>예약 플래너</i></span><b>AI 실무공방</b><small>코딩 없이, 미용인이 직접 만드는 AI 도구</small></a>
 <a class="hm-t hm-contact" href="#contact"><b>교육 및 협업</b><small>1:1 교육 · 출강 · 프로젝트 협업</small><span class="hm-go">문의 ›</span></a>
