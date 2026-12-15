@@ -1,6 +1,19 @@
 {
   "안내": "선생님용: 자료를 추가하려면 파일을 study/materials/ 폴더에 넣고, 아래 items에 한 줄씩 적으세요. field는 헤어·메이크업·네일·피부·이용·공통 중 하나.",
   "items": [
-    {"group": "시작하기", "field": "공통", "title": "공부노트 쓰는 법", "note": "타이머 → 기록 → 일요일 밤 주간 보고 복사", "url": "materials/howto.html"}
+    {
+      "group": "시작하기",
+      "field": "공통",
+      "title": "공부노트 쓰는 법",
+      "note": "타이머 → 기록 → 일요일 밤 주간 보고 복사",
+      "url": "materials/howto.html"
+    },
+    {
+      "group": "커트",
+      "field": "헤어",
+      "title": "숏컷 특강 노트",
+      "note": "정의 · 두상 기준점 · 디자인 4가지 · 자르는 순서 8단계 · 시저 오버 콤 · 자주 하는 실수 · 확인 문제",
+      "url": "materials/shortcut-note.html"
+    }
   ]
 }
