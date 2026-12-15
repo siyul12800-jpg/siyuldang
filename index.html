@@ -232,6 +232,42 @@ a.d-who{text-decoration:none;color:inherit;position:relative}
 .ba i{font-style:normal;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;color:var(--sub)}
 .ba i:last-child{background:var(--main);color:#fff}.ba em{font-style:normal;color:var(--main);font-weight:700}
 @media(max-width:860px){.sl-head img{width:72px}.sl-story p{font-size:16px}.sl-c{padding:16px}.sl-c b{font-size:16px}}
+.mg{max-width:880px;word-break:keep-all}
+.mg-cover{padding:8px 0 34px;border-bottom:2px solid var(--deep);margin-bottom:10px}
+.mg-issue{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--main);margin-bottom:14px}
+.mg-cover h2{font-family:"Gowun Batang",serif;font-size:46px;line-height:1.25;margin:0 0 16px;color:var(--deep)}
+.mg-cover>p{font-size:18px;line-height:1.8;color:var(--text);max-width:600px}
+.mg-toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.mg-toc a{text-decoration:none;font-weight:700;font-size:15px;color:var(--deep);background:var(--pale);padding:9px 16px;border-radius:999px}
+.mg-toc i{font-style:normal;color:var(--main);margin-right:6px;font-family:"Gowun Batang",serif}
+.mg-ch{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:34px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.mg-no{font-family:"Gowun Batang",serif;font-size:48px;line-height:1;color:var(--lav)}
+.mg-body h3{font-family:"Gowun Batang",serif;font-size:28px;color:var(--deep);margin:0 0 12px}
+.mg-body p{font-size:17px;line-height:1.85;margin:0 0 10px;color:var(--text)}
+.mg-body>.btn{display:inline-block;margin-top:10px}
+.mg-demo{margin:16px 0 14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 30px -18px rgba(46,38,80,.35)}
+.mg-demo figcaption{font-size:12.5px;font-weight:700;color:var(--main);margin-bottom:12px}
+.dm-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.dm-row small{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px}.dm-row b{font-size:17px;color:var(--deep)}.dm-acc{color:#B8892D!important}
+.dm-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.dm-tags span{font-size:14px;background:var(--pale);color:var(--deep);padding:5px 11px;border-radius:999px}
+.dm-sw{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.dm-sw i{width:34px;height:34px;border-radius:8px}.dm-sw span{margin-left:8px;font-size:14.5px;color:var(--sub)}
+.mg-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.mg-list li{font-size:16px;padding-left:18px;position:relative}.mg-list li::before{content:"";position:absolute;left:0;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--lav)}
+.mg-gal{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;align-items:start}
+.mg-gal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px -22px rgba(46,38,80,.45)}
+.mg-gal img{display:block;width:100%;height:auto;aspect-ratio:4/4.3;object-fit:contain;object-position:center top;background:#fff}
+.mg-gal figcaption span{float:right;font-size:12.5px;color:var(--main);font-weight:600}
+.mg-gal figcaption{font-size:14px;font-weight:700;color:var(--deep);padding:10px 14px;border-top:1px solid var(--line)}
+.mg-cap{font-size:14px;color:var(--sub);margin:10px 0 22px}
+.mg-buy{max-width:620px}
+@media(max-width:860px){
+ .mg-cover h2{font-size:34px}.mg-cover>p{font-size:16.5px}
+ .mg-ch{grid-template-columns:1fr;gap:4px;padding:28px 0}.mg-no{font-size:36px}
+ .mg-body h3{font-size:24px}.mg-body p{font-size:16px}
+ .dm-row{grid-template-columns:1fr 1fr}.dm-row>div:first-child{grid-column:1/-1}
+ .mg-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-right:-16px;padding-right:16px;padding-bottom:6px}
+ .mg-gal figure{flex:0 0 86%;scroll-snap-align:start}
+}
 </style></head><body>
 
 <div class="app">
@@ -333,23 +369,68 @@ a.d-who{text-decoration:none;color:inherit;position:relative}
 </ul>
 </div></section>
 
-<section class="panel" id="balance" hidden><div class="page">
+<section class="panel" id="balance" hidden><div class="page mg">
 <a class="back" href="#home">← 처음으로</a>
-<h2>5 Balance</h2>
-<p class="lead">생년월일로 읽는 타고난 결을 헤어, 컬러, 아로마의 방향으로 바꿔 드립니다.</p>
-<div class="fb">
-<div class="fb-c"><em>무료 · 3분</em><h3>무료 이미지 진단</h3><p>생년월일시를 넣으면 나에게 어울리는 헤어 이미지의 방향이 바로 나옵니다.</p><a class="btn fill" href="https://hair-magician-5281ba.netlify.app/" target="_blank" rel="noopener" data-goatcounter-click="5b-무료진단">무료로 진단하기</a></div>
-<div class="fb-c pro"><em>정밀결과지 · 3,900원</em><h3>정밀결과지</h3><p>왜 그 헤어와 컬러가 어울리는지까지. 길이·분위기·컬러, 아로마 블렌딩 방향을 담아 시율당 당주가 직접 정리해 보내드립니다.</p>
+<header class="mg-cover">
+<span class="mg-issue">5 BALANCE · 시율당 이미지 상담</span>
+<h2>타고난 결로 고르는<br>나의 헤어</h2>
+<p>생년월일에 담긴 명리학을 헤어 길이, 분위기, 컬러, 아로마의 방향으로 바꿔 읽습니다. 유행보다 나에게 맞는 기준을 먼저 찾습니다.</p>
+<nav class="mg-toc" aria-label="5 Balance 목차"><a href="#mg1"><i>01</i>상담</a><a href="#mg2"><i>02</i>무료 진단</a><a href="#mg3"><i>03</i>정밀결과지</a></nav>
+</header>
+
+<article class="mg-ch" id="mg1">
+<div class="mg-no">01</div>
+<div class="mg-body">
+<h3>상담이 먼저입니다</h3>
+<p>결과지는 방향입니다. 실제 디자인은 얼굴형, 두상, 모질, 지금 길이를 직접 보고 완성합니다.</p>
+<p>헤어마법사에서 상담할 때 타고난 결을 함께 보고, 길이와 컬러를 정합니다.</p>
+<a class="btn fill" href="https://booking.naver.com/booking/13/bizes/1297070" target="_blank" rel="noopener" data-goatcounter-click="5b-상담예약">헤어마법사 상담 예약</a>
+</div>
+</article>
+
+<article class="mg-ch" id="mg2">
+<div class="mg-no">02</div>
+<div class="mg-body">
+<h3>무료 이미지 진단</h3>
+<p>생년월일시만 넣으면 3분 안에 이런 결과가 나옵니다.</p>
+<figure class="mg-demo" aria-label="무료 진단 결과 예시">
+<figcaption>결과 예시</figcaption>
+<div class="dm-row"><div><small>타고난 결</small><b>신금(辛) · 보석의 결</b></div><div><small>강한 기운</small><b>수(水)</b></div><div><small>채우면 좋은 기운</small><b class="dm-acc">화(火)</b></div></div>
+<div class="dm-tags"><span>#깔끔함</span><span>#정제된 인상</span><span>#예민한 감각</span></div>
+<div class="dm-sw"><i style="background:#D8D8DA"></i><i style="background:#9A9AA2"></i><i style="background:#C6B4DE"></i><i style="background:#AECBDF"></i><span>플래티넘애쉬 · 그레이 + 라벤더 포인트</span></div>
+</figure>
+<a class="btn fill" href="https://hair-magician-5281ba.netlify.app/" target="_blank" rel="noopener" data-goatcounter-click="5b-무료진단">무료로 진단하기</a>
+</div>
+</article>
+
+<article class="mg-ch" id="mg3">
+<div class="mg-no">03</div>
+<div class="mg-body">
+<h3>정밀결과지</h3>
+<p>무료 진단이 "어떤 이미지인지"라면, 정밀결과지는 "왜 그런지, 그래서 어떻게 할지"입니다. 14쪽 안팎으로 시율당 당주가 직접 정리해 보내드립니다.</p>
+<ul class="mg-list"><li>한눈에 보기 · 타고난 결과 필요한 기운</li><li>헤어 처방 · 컷 실루엣, 펌 질감, 앞머리 방향</li><li>컬러 처방 · 베스트 컬러, 명도·채도, 피해야 할 컬러</li><li>아로마 블렌딩 방향 · 메인 오일과 보조 오일</li><li>이미지 무드보드 · 다음 방문 관리 체크</li></ul>
+</div>
+</article>
+
+<div class="mg-gal" aria-label="정밀결과지 예시 페이지">
+<figure><a href="images/report/rp-1.jpg" target="_blank" rel="noopener"><img src="images/report/rp-1.jpg" alt="정밀결과지 예시: 한눈에 보기" width="807" height="874" loading="lazy"></a><figcaption>한눈에 보기<span>크게 보기</span></figcaption></figure>
+<figure><a href="images/report/rp-2.jpg" target="_blank" rel="noopener"><img src="images/report/rp-2.jpg" alt="정밀결과지 예시: 헤어 컬러 처방" width="807" height="690" loading="lazy"></a><figcaption>헤어 · 컬러 처방<span>크게 보기</span></figcaption></figure>
+<figure><a href="images/report/rp-3.jpg" target="_blank" rel="noopener"><img src="images/report/rp-3.jpg" alt="정밀결과지 예시: 아로마 블렌딩 해석" width="807" height="756" loading="lazy"></a><figcaption>아로마 블렌딩 방향<span>크게 보기</span></figcaption></figure>
+<figure><a href="images/report/rp-4.jpg" target="_blank" rel="noopener"><img src="images/report/rp-4.jpg" alt="정밀결과지 예시: 이미지 무드보드" width="807" height="1047" loading="lazy"></a><figcaption>이미지 무드보드<span>크게 보기</span></figcaption></figure>
+</div>
+<p class="mg-cap">옆으로 넘겨 보세요. 실제 정밀결과지의 일부입니다. 이름과 생년월일은 가렸습니다.</p>
+
+<div class="fb-c pro mg-buy"><em>정밀결과지 · 3,900원</em><h3>내 정밀결과지 받기</h3>
 <ol class="fb-step"><li><b>결제</b>아래 버튼으로 카카오페이 3,900원 결제</li><li><b>정보 보내기</b>카카오톡으로 이름 · 생년월일 · 태어난 시간 · 성별</li><li><b>받기</b>정밀결과지를 카카오톡으로 보내드립니다</li></ol>
 <div class="fb-btns"><a class="btn fill" href="https://qr.kakaopay.com/Ej8Q4q4bZ79e09205" target="_blank" rel="noopener" data-goatcounter-click="5b-결제-3900">카카오페이로 3,900원 결제</a><a class="btn line" href="https://open.kakao.com/o/scD6xo1i" target="_blank" rel="noopener" data-goatcounter-click="5b-정보보내기">카카오톡으로 정보 보내기</a></div>
 <div class="fb-qr"><img src="images/pay-3900-qr.png" alt="카카오페이 3,900원 결제 QR" width="120" height="120"><p>PC에서는 카카오페이가 바로 열리지 않습니다. 폰 카메라로 QR을 찍어 결제해 주세요.</p></div>
 </div>
-</div>
-<ul class="rows" style="margin-top:14px">
+
+<ul class="rows" style="margin-top:28px">
 <li><h3>오행 이미지 한눈에 가이드</h3><p>목, 화, 토, 금, 수. 다섯 가지 결의 이미지 방향.</p><a class="state" href="https://5balance-study.netlify.app/" target="_blank" rel="noopener" data-goatcounter-click="외부-5balance-study">가이드 보기</a></li>
 <li><h3>미용인 상담 교육</h3><p>오행을 상담 도구로 쓰는 방법. 2027년 1월 모집.</p><span class="state wait">준비 중</span></li>
 </ul>
-<p class="note">명리학은 전통적인 상징과 해석의 체계입니다. 성격 진단이나 의학적 진단이 아닙니다. 실제 헤어 디자인은 얼굴형 · 모질 · 현재 길이를 보고 매장 상담에서 완성합니다.</p>
+<p class="note">명리학은 전통적인 상징과 해석의 체계입니다. 성격 진단이나 의학적 진단이 아니며, 아로마는 향의 방향을 제안할 뿐 효능을 말하지 않습니다.</p>
 </div></section>
 
 <section class="panel" id="library" hidden><div class="page">
@@ -442,13 +523,14 @@ a.d-who{text-decoration:none;color:inherit;position:relative}
 (function(){
  var ids=['home','about','hair','ai','balance','library','ebooks','salon','contact'];
  function show(){
-  var id=(location.hash||'#home').slice(1); if(ids.indexOf(id)<0) id='home';
+  var id=(location.hash||'#home').slice(1), sub=null; if(/^mg[123]$/.test(id)){sub=id;id='balance';} if(ids.indexOf(id)<0) id='home';
   ids.forEach(function(x){document.getElementById(x).hidden=(x!==id)});
   var nav=(id==='ebooks')?'library':id;
   document.querySelectorAll('.menu a,.chips a').forEach(function(a){
    if(a.getAttribute('href')==='#'+nav) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
   var m=document.getElementById('main'); m.scrollTop=0; window.scrollTo(0,0);
+  if(sub){var t=document.getElementById(sub); if(t) setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'})},30);}
   var c=document.querySelector('.chips a[aria-current]'); if(c&&c.scrollIntoView) c.scrollIntoView({block:'nearest',inline:'center'});
  }
  window.addEventListener('hashchange',show); show();
