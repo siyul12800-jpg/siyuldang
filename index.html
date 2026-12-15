@@ -268,6 +268,22 @@ a.d-who{text-decoration:none;color:inherit;position:relative}
  .mg-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-right:-16px;padding-right:16px;padding-bottom:6px}
  .mg-gal figure{flex:0 0 86%;scroll-snap-align:start}
 }
+.cg-nav{display:flex;gap:8px;overflow-x:auto;margin:4px 0 6px;padding-bottom:4px}
+.cg-nav a{flex:none;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--deep);background:var(--pale);padding:8px 14px;border-radius:999px}
+.cg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px}
+.cg-i{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--deep);word-break:keep-all}
+.cg-cov{display:block;aspect-ratio:240/351;border-radius:4px 10px 10px 4px;overflow:hidden;background:#fff;box-shadow:0 14px 26px -14px rgba(46,38,80,.45),inset 3px 0 0 rgba(0,0,0,.06);transition:transform .18s,box-shadow .18s;margin-bottom:6px}
+.cg-cov img{display:block;width:100%;height:100%;object-fit:cover}
+.cg-i:hover .cg-cov{transform:translateY(-4px);box-shadow:0 20px 30px -14px rgba(46,38,80,.5)}
+.cg-tag{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--main);background:var(--pale);padding:3px 9px;border-radius:999px}
+.cg-tag.paid{background:var(--main);color:#fff}.cg-tag.soon{background:#fff;border:1px solid var(--lav)}
+.cg-i b{font-size:16px;line-height:1.4}.cg-i small{font-size:13.5px;color:var(--sub);line-height:1.5}
+.cg-txt{display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;font-family:"Gowun Batang",serif;font-size:20px;line-height:1.35;font-weight:700}
+.cg-txt i{font-style:normal;font-family:Pretendard,sans-serif;font-size:11.5px;letter-spacing:.06em;opacity:.8;margin-bottom:auto}
+.cg-txt.c1{background:linear-gradient(160deg,#5B4FA8,#2E2650)}.cg-txt.c2{background:linear-gradient(160deg,#B5A8EE,#5B4FA8)}
+.shelf-h{scroll-margin-top:20px}
+@media(max-width:1100px){.cg{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.shelf-h{scroll-margin-top:80px}.cg-i small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cg{grid-template-columns:1fr 1fr;gap:20px 14px}.cg-i b{font-size:15px}.cg-txt{font-size:17px;padding:12px}}
 </style></head><body>
 
 <div class="app">
@@ -436,54 +452,20 @@ a.d-who{text-decoration:none;color:inherit;position:relative}
 <section class="panel" id="library" hidden><div class="page">
 <a class="back" href="#home">← 처음으로</a>
 <h2>시율당 서재</h2>
-<p class="lead">읽기만 하는 책이 아니라, 따라 하면 결과물이 남는 시율당의 책과 교재입니다.</p>
-<h3 class="shelf-h">무료로 보기</h3><p class="shelf-d">누구나 바로 볼 수 있습니다.</p>
-<ul class="books">
-<li class="bk"><img class="cov" src="books/home-style-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 14권</em><h3>무료 전자책 방</h3><p>헤어 디자인, 상담, 두피·아로마까지. 시율당이 쓴 소책자를 모아 두었습니다.</p><div class="bb"><a class="btn fill" href="#ebooks">전자책 방 들어가기</a></div></div></li>
-</ul>
-<h3 class="shelf-h">전자교재</h3><p class="shelf-d">수업에서 쓰는 시율당 교재를 전자책으로 받습니다.</p>
-<ul class="books">
-<li class="bk"><span class="cov s4" aria-hidden="true"><i></i></span><div><em>전자교재</em><h3>기초펌 · 기초컷 · 모발과학</h3><p>수업에서 쓰는 시율당 기술 교재. 전자책으로 받아 폰·태블릿으로 봅니다.</p><div class="bb"><a class="btn fill" href="https://open.kakao.com/o/scD6xo1i" target="_blank" rel="noopener" data-goatcounter-click="문의-카톡">구매 문의</a></div></div></li>
-<li class="bk"><span class="cov s5" aria-hidden="true"><i></i></span><div><em>전자교재</em><h3>손님 말을 디자인으로 (상담편)</h3><p>헤어·네일·피부 공통 상담 교재. 2027년 1월 공개.</p><div class="bb"><a class="btn fill" href="https://open.kakao.com/o/scD6xo1i" target="_blank" rel="noopener" data-goatcounter-click="문의-카톡">출간 알림 신청</a></div></div></li>
-</ul>
-<p class="shelf-d" style="margin-top:22px">AI 활용서와 도구·과정은 <a href="#ai">AI 실무공방</a>에, 오행 이미지 가이드는 <a href="#balance">5 Balance</a>에 있습니다.</p>
-<p class="note">구매와 수강 신청은 카카오톡으로 받습니다. 안내와 결제 방법을 카카오톡으로 보내드립니다.</p>
-</div></section>
-
-<section class="panel" id="ebooks" hidden><div class="page">
-<a class="back" href="#library">← 시율당 서재</a>
-<h2>무료 전자책 방</h2>
-<p class="lead">시율당이 쓴 헤어 디자인 · 두피 · 아로마 소책자입니다. 누르면 바로 열리고, 폰에 저장해 두고 볼 수 있습니다.</p>
-<h3 class="shelf-h">손님이 읽는 책</h3><p class="shelf-d">미용실에 오시는 분이 읽기 좋은 책입니다.</p>
-<ul class="books">
-<li class="bk"><img class="cov" src="books/home-style-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 11쪽</em><h3>집에서도 그대로 되는 스타일</h3><p>미용실에서만 예쁜 머리가 아니라 집에서도 유지되는 스타일. 펌이 풀리는 이유와 집에서 말리는 3단계.</p><div class="bb"><a class="btn fill" href="books/home-style-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-home-style">무료로 보기</a></div></div></li>
-</ul>
-<h3 class="shelf-h">헤어 디자인 기준</h3><p class="shelf-d">두상, 얼굴형, 신체 비율로 어울리는 디자인을 찾는 기준입니다.</p>
-<ul class="books">
-<li class="bk"><img class="cov" src="books/easy-styling-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 16쪽</em><h3>손질이 쉬운 헤어 디자인</h3><p>미용실 스타일이 집에서도 유지되는 이유</p><div class="bb"><a class="btn fill" href="books/easy-styling-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-easy-styling">무료로 보기</a></div></div></li>
-<li class="bk"><img class="cov" src="books/head-shape-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 14쪽</em><h3>두상으로 보는 헤어 디자인</h3><p>측면과 후면 실루엣으로 완성하는 헤어 디자인 기준</p><div class="bb"><a class="btn fill" href="books/head-shape-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-head-shape">무료로 보기</a></div></div></li>
-<li class="bk"><img class="cov" src="books/face-shape-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 14쪽</em><h3>얼굴형으로 보는 헤어 디자인</h3><p>얼굴형 분석과 디자인 기준</p><div class="bb"><a class="btn fill" href="books/face-shape-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-face-shape">무료로 보기</a></div></div></li>
-<li class="bk"><img class="cov" src="books/body-ratio-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 15쪽</em><h3>신체 비율로 보는 헤어 디자인</h3><p>머리부터 발끝까지 이해하는 디자인 기준</p><div class="bb"><a class="btn fill" href="books/body-ratio-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-body-ratio">무료로 보기</a></div></div></li>
-<li class="bk"><img class="cov" src="books/volume-bangs-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 15쪽</em><h3>볼륨 위치와 앞머리로 완성하는 헤어 디자인</h3><p>얼굴형과 실루엣 균형의 기준</p><div class="bb"><a class="btn fill" href="books/volume-bangs-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-volume-bangs">무료로 보기</a></div></div></li>
-</ul>
-<h3 class="shelf-h">헤어 디자인 상담</h3><p class="shelf-d">고객을 이해하고 디자인을 정하는 상담 방법입니다.</p>
-<ul class="books">
-<li class="bk"><img class="cov" src="books/design-consult-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 22쪽</em><h3>디자인을 만드는 상담</h3><p>고객을 이해하는 순간 디자인이 시작됩니다.</p><div class="bb"><a class="btn fill" href="books/design-consult-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-design-consult">무료로 보기</a></div></div></li>
-<li class="bk"><img class="cov" src="books/consult-method-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 16쪽</em><h3>헤어 디자인 상담법</h3><p>고객의 얼굴과 두상을 읽는 미용 상담 기술</p><div class="bb"><a class="btn fill" href="books/consult-method-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-consult-method">무료로 보기</a></div></div></li>
-<li class="bk"><img class="cov" src="books/consult-cases-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 15쪽</em><h3>헤어 디자인 상담 사례집</h3><p>상담에서 시작되는 헤어 디자인의 실제</p><div class="bb"><a class="btn fill" href="books/consult-cases-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-consult-cases">무료로 보기</a></div></div></li>
-<li class="bk"><img class="cov" src="books/consulting-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 12쪽</em><h3>헤어 디자인 컨설팅</h3><p>헤어 상담을 통해 고객에게 맞는 디자인을 결정하는 방법</p><div class="bb"><a class="btn fill" href="books/consulting-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-consulting">무료로 보기</a></div></div></li>
-</ul>
-<h3 class="shelf-h">한 권으로 정리</h3><p class="shelf-d">상담부터 분석, 디자인, 손질까지 한 권에 담은 교육 교재입니다.</p>
-<ul class="books">
-<li class="bk"><img class="cov" src="books/design-textbook-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 34쪽</em><h3>헤어 디자인 교육 교재</h3><p>사람을 이해하는 헤어 디자인 이론</p><div class="bb"><a class="btn fill" href="books/design-textbook-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-design-textbook">무료로 보기</a></div></div></li>
-</ul>
-<h3 class="shelf-h">두피 · 아로마</h3><p class="shelf-d">두피 상담과 아로마 두피 케어, 집에서 하는 두피 홈케어입니다. 에센셜 오일은 꼭 희석해서 쓰세요.</p>
-<ul class="books">
-<li class="bk"><img class="cov" src="books/scalp-consult-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 15쪽</em><h3>시율샘 두피 상담 이야기</h3><p>미용실에서 시작되는 두피 이해</p><div class="bb"><a class="btn fill" href="books/scalp-consult-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-scalp-consult">무료로 보기</a></div></div></li>
-<li class="bk"><img class="cov" src="books/aroma-scalp-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 18쪽</em><h3>시율샘의 아로마 두피 이야기</h3><p>미용인을 위한 아로마 두피 케어 이론</p><div class="bb"><a class="btn fill" href="books/aroma-scalp-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-aroma-scalp">무료로 보기</a></div></div></li>
-<li class="bk"><img class="cov" src="books/scalp-recipe-cover.jpg" alt="" width="240" height="351"><div><em>무료 전자책 · 15쪽</em><h3>시율샘 두피 홈케어 레시피북</h3><p>각질제거제, 두피팩, 두피토너를 집에서 만드는 아로마 오일 활용편</p><div class="bb"><a class="btn fill" href="books/scalp-recipe-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-scalp-recipe">무료로 보기</a></div></div></li>
-</ul>
-<p class="note">교재 구매와 수업 문의는 <a href="#library">시율당 서재</a>에서 카카오톡으로 받습니다.</p>
+<p class="lead">시율당이 쓴 책과 교재입니다. 무료 전자책 14권은 누르면 바로 열리고, 폰에 저장해 두고 볼 수 있습니다.</p>
+<nav class="cg-nav" aria-label="서재 분류"><a href="#lib0">손님이 읽는 책</a><a href="#lib1">헤어 디자인 기준</a><a href="#lib2">헤어 디자인 상담</a><a href="#lib3">두피 · 아로마</a><a href="#libpaid">전자교재</a></nav>
+<h3 class="shelf-h" id="lib0">손님이 읽는 책</h3><p class="shelf-d">미용실에 오시는 분이 집에서도 머리를 편하게 하는 방법입니다.</p>
+<ul class="cg"><li><a class="cg-i" href="books/home-style-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-home-style"><span class="cg-cov"><img src="books/home-style-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 11쪽</span><b>집에서도 그대로 되는 스타일</b><small>미용실에서만 예쁜 머리가 아니라 집에서도 유지되는 스타일. 펌이 풀리는 이유와 집에서 말리는 3단계.</small></a></li><li><a class="cg-i" href="books/easy-styling-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-easy-styling"><span class="cg-cov"><img src="books/easy-styling-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 16쪽</span><b>손질이 쉬운 헤어 디자인</b><small>미용실 스타일이 집에서도 유지되는 이유</small></a></li></ul>
+<h3 class="shelf-h" id="lib1">헤어 디자인 기준</h3><p class="shelf-d">두상, 얼굴형, 신체 비율로 어울리는 디자인을 찾는 기준입니다.</p>
+<ul class="cg"><li><a class="cg-i" href="books/head-shape-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-head-shape"><span class="cg-cov"><img src="books/head-shape-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 14쪽</span><b>두상으로 보는 헤어 디자인</b><small>측면과 후면 실루엣으로 완성하는 헤어 디자인 기준</small></a></li><li><a class="cg-i" href="books/face-shape-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-face-shape"><span class="cg-cov"><img src="books/face-shape-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 14쪽</span><b>얼굴형으로 보는 헤어 디자인</b><small>얼굴형 분석과 디자인 기준</small></a></li><li><a class="cg-i" href="books/body-ratio-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-body-ratio"><span class="cg-cov"><img src="books/body-ratio-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 15쪽</span><b>신체 비율로 보는 헤어 디자인</b><small>머리부터 발끝까지 이해하는 디자인 기준</small></a></li><li><a class="cg-i" href="books/volume-bangs-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-volume-bangs"><span class="cg-cov"><img src="books/volume-bangs-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 15쪽</span><b>볼륨 위치와 앞머리로 완성하는 헤어 디자인</b><small>얼굴형과 실루엣 균형의 기준</small></a></li><li><a class="cg-i" href="books/design-textbook-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-design-textbook"><span class="cg-cov"><img src="books/design-textbook-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 34쪽</span><b>헤어 디자인 교육 교재</b><small>사람을 이해하는 헤어 디자인 이론</small></a></li></ul>
+<h3 class="shelf-h" id="lib2">헤어 디자인 상담</h3><p class="shelf-d">고객을 이해하고 디자인을 정하는 상담 방법입니다.</p>
+<ul class="cg"><li><a class="cg-i" href="books/design-consult-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-design-consult"><span class="cg-cov"><img src="books/design-consult-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 22쪽</span><b>디자인을 만드는 상담</b><small>고객을 이해하는 순간 디자인이 시작됩니다.</small></a></li><li><a class="cg-i" href="books/consult-method-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-consult-method"><span class="cg-cov"><img src="books/consult-method-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 16쪽</span><b>헤어 디자인 상담법</b><small>고객의 얼굴과 두상을 읽는 미용 상담 기술</small></a></li><li><a class="cg-i" href="books/consult-cases-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-consult-cases"><span class="cg-cov"><img src="books/consult-cases-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 15쪽</span><b>헤어 디자인 상담 사례집</b><small>상담에서 시작되는 헤어 디자인의 실제</small></a></li><li><a class="cg-i" href="books/consulting-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-consulting"><span class="cg-cov"><img src="books/consulting-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 12쪽</span><b>헤어 디자인 컨설팅</b><small>헤어 상담을 통해 고객에게 맞는 디자인을 결정하는 방법</small></a></li></ul>
+<h3 class="shelf-h" id="lib3">두피 · 아로마</h3><p class="shelf-d">두피 상담과 아로마 두피 케어, 집에서 하는 두피 홈케어입니다.</p>
+<ul class="cg"><li><a class="cg-i" href="books/scalp-consult-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-scalp-consult"><span class="cg-cov"><img src="books/scalp-consult-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 15쪽</span><b>시율샘 두피 상담 이야기</b><small>미용실에서 시작되는 두피 이해</small></a></li><li><a class="cg-i" href="books/aroma-scalp-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-aroma-scalp"><span class="cg-cov"><img src="books/aroma-scalp-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 18쪽</span><b>시율샘의 아로마 두피 이야기</b><small>미용인을 위한 아로마 두피 케어 이론</small></a></li><li><a class="cg-i" href="books/scalp-recipe-ebook.pdf" target="_blank" rel="noopener" data-goatcounter-click="전자책-scalp-recipe"><span class="cg-cov"><img src="books/scalp-recipe-cover.jpg" alt="" width="240" height="351" loading="lazy"></span><span class="cg-tag">무료 · 15쪽</span><b>시율샘 두피 홈케어 레시피북</b><small>각질제거제, 두피팩, 두피토너를 집에서 만드는 아로마 오일 활용편</small></a></li></ul>
+<h3 class="shelf-h" id="libpaid">전자교재</h3><p class="shelf-d">수업에서 쓰는 시율당 교재를 전자책으로 받습니다. 구매는 카카오톡으로 안내해 드립니다.</p>
+<ul class="cg"><li><a class="cg-i" href="https://open.kakao.com/o/scD6xo1i" target="_blank" rel="noopener" data-goatcounter-click="문의-카톡"><span class="cg-cov cg-txt c1"><i>시율당 교재</i>기초펌<br>기초컷<br>모발과학</span><span class="cg-tag paid">구매 문의</span><b>기초펌 · 기초컷 · 모발과학</b><small>수업에서 쓰는 시율당 기술 교재</small></a></li><li><a class="cg-i" href="https://open.kakao.com/o/scD6xo1i" target="_blank" rel="noopener" data-goatcounter-click="문의-카톡"><span class="cg-cov cg-txt c2"><i>시율당 교재</i>손님 말을<br>디자인으로</span><span class="cg-tag soon">2027년 1월</span><b>손님 말을 디자인으로 (상담편)</b><small>헤어·네일·피부 공통 상담 교재 · 출간 알림 신청</small></a></li></ul>
+<p class="shelf-d" style="margin-top:26px">AI 활용서와 도구·과정은 <a href="#ai">AI 실무공방</a>에, 오행 이미지 가이드는 <a href="#balance">5 Balance</a>에 있습니다.</p>
+<p class="note">에센셜 오일은 꼭 희석해서 쓰세요. 구매와 수강 신청은 카카오톡으로 받습니다.</p>
 </div></section>
 
 <section class="panel" id="salon" hidden><div class="page">
@@ -521,11 +503,11 @@ a.d-who{text-decoration:none;color:inherit;position:relative}
 
 <script>
 (function(){
- var ids=['home','about','hair','ai','balance','library','ebooks','salon','contact'];
+ var ids=['home','about','hair','ai','balance','library','salon','contact'];
  function show(){
-  var id=(location.hash||'#home').slice(1), sub=null; if(/^mg[123]$/.test(id)){sub=id;id='balance';} if(ids.indexOf(id)<0) id='home';
+  var id=(location.hash||'#home').slice(1), sub=null; if(/^mg[123]$/.test(id)){sub=id;id='balance';} if(id==='ebooks') id='library'; if(/^lib(\d+|paid)$/.test(id)){sub=id;id='library';} if(ids.indexOf(id)<0) id='home';
   ids.forEach(function(x){document.getElementById(x).hidden=(x!==id)});
-  var nav=(id==='ebooks')?'library':id;
+  var nav=id;
   document.querySelectorAll('.menu a,.chips a').forEach(function(a){
    if(a.getAttribute('href')==='#'+nav) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
