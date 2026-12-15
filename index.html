@@ -442,6 +442,27 @@ body.at-home .side-cta,body.at-home .topbar .r{display:none}
  .hm-spines{padding-bottom:6px!important}.hm-spines i:nth-child(1){height:34px}.hm-spines i:nth-child(2){height:28px}.hm-spines i:nth-child(3){height:38px}.hm-spines i:nth-child(4){height:26px}.hm-spines i{width:10px}
  .hm-t b{font-size:16px}.hm-t small{font-size:12px}
 }
+#home .hm-hero{text-align:center}
+#home .hm-brand{display:flex;flex-direction:column;align-items:center;gap:8px}
+#home .hm-logo{height:190px;width:auto;margin:0}
+#home .hm-han{font-family:"Gowun Batang",serif;font-size:19px;font-weight:700;color:var(--main);letter-spacing:.14em}
+#home .hm-han i{font-style:normal;color:var(--lav);margin:0 4px}
+#home .hm-hx h2{font-size:30px;white-space:nowrap;text-align:center;margin:0 0 6px}
+#home .hm-hx h2 br.m{display:none}
+#home .hm-sub{display:block;text-align:center;margin:0 0 12px;font-size:15px}
+#home .hm-hx p{text-align:center}
+@media(max-width:860px){
+ #home .hm-hero{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;row-gap:14px;align-items:center;padding:14px}
+ #home .hm-brand{grid-column:1;grid-row:1;gap:5px}
+ #home .hm-logo{height:96px!important}
+ #home .hm-han{font-size:12.5px;letter-spacing:.08em}
+ #home .hm-hx{display:block;grid-column:2;grid-row:1}
+ #home .hm-hx h2{font-size:clamp(16px,5vw,21px);white-space:normal;line-height:1.35;margin:0 0 6px}
+ #home .hm-hx h2 br.m{display:inline}
+ #home .hm-sub{font-size:12.5px!important;margin:0!important;letter-spacing:.04em}
+ #home .hm-hx p{display:none}
+ #home .hm-cta{grid-column:1/3;grid-row:2}
+}
 </style></head><body>
 
 <div class="app">
@@ -473,10 +494,11 @@ body.at-home .side-cta,body.at-home .topbar .r{display:none}
 <section class="panel" id="home" aria-label="처음 화면">
 <div class="hm">
 <div class="hm-hero">
-<img class="hm-logo" src="images/siyuldang-logo-mark.png" alt="시율당 詩燏堂 헤어공방" width="648" height="880">
-<div class="hm-hx"><h2>글과 빛이 머무는 <br>미용공방</h2><span class="hm-sub">미용 · 아로마 · 클래스</span>
+<div class="hm-brand"><img class="hm-logo" src="images/siyuldang-logo-mark.png" alt="시율당" width="648" height="725"><span class="hm-han">詩燏堂 <i>|</i> 헤어공방</span></div>
+<div class="hm-hx"><h2>글과 빛이 머무는 <br class="m">미용공방</h2><span class="hm-sub">미용 · 아로마 · 클래스</span>
 <p>빛나는 결을 찾고, 그 이야기를 글로 남깁니다. 헤어마법사 미용실과 시율당의 교육 · 교재 · AI 실무를 한곳에 모았습니다.</p>
-<div class="hm-cta"><a class="c1" href="https://booking.naver.com/booking/13/bizes/1297070" target="_blank" rel="noopener" data-goatcounter-click="예약-네이버">헤어마법사 예약</a><a class="c2" href="https://open.kakao.com/o/scD6xo1i" target="_blank" rel="noopener" data-goatcounter-click="문의-카톡">교육 문의</a></div></div>
+</div>
+<div class="hm-cta"><a class="c1" href="https://booking.naver.com/booking/13/bizes/1297070" target="_blank" rel="noopener" data-goatcounter-click="예약-네이버">헤어마법사 예약</a><a class="c2" href="https://open.kakao.com/o/scD6xo1i" target="_blank" rel="noopener" data-goatcounter-click="문의-카톡">교육 문의</a></div>
 </div>
 <a class="hm-t hm-who" href="#about"><span class="face" aria-hidden="true"></span><span class="hm-tx"><b>시율당 당주 정시율</b><small>미용 15년 · 강의 5년 · 순천 주암</small></span><span class="hm-go">소개 ›</span></a>
 <a class="hm-t hm-ai" href="#ai"><q>AI를 배우기 전에, AI가 나를 배우게 하라.</q><span class="hm-tags" aria-hidden="true"><i>무료 활용서</i><i>무료 체험판 키트</i><i>예약 플래너</i></span><b>AI 실무공방</b><small>코딩 없이, 미용인이 직접 만드는 AI 도구</small></a>
