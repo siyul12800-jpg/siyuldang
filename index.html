@@ -154,17 +154,17 @@ dl.profile dt{font-weight:700;color:var(--deep)}dl.profile dd{margin:0}
  .panel#home .bento{display:none}
  .dash{display:grid;gap:12px}
  .d-hero{aspect-ratio:1672/941;border-radius:18px;border:1px solid #B5A8EE;background:#fff url(images/siyuldang-logo.png) center/auto 86% no-repeat}
- .d-who{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
- .d-who .face{flex:none;width:52px;height:52px;border-radius:50%;background:url(images/profile.jpg) center 22%/cover}
- .d-who b{display:block;font-family:"Gowun Batang",serif;font-size:18px;color:var(--deep)}
- .d-who small{font-size:13px;color:var(--sub)}
+ .d-who{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--lav);border-radius:18px;padding:16px 16px}
+ .d-who .face{flex:none;width:64px;height:64px;border-radius:50%;background:url(images/profile.jpg) center 22%/cover;border:2px solid var(--pale)}
+ .d-who b{display:block;font-family:"Gowun Batang",serif;font-size:21px;font-weight:700;color:var(--deep);margin-bottom:2px}
+ .d-who small{font-size:13.5px;color:var(--sub)}
  .d-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
- .d-cta a{text-align:center;text-decoration:none;font-weight:700;font-size:15.5px;padding:14px 8px;border-radius:14px}
+ .d-cta a{display:flex;align-items:center;justify-content:center;min-height:60px;text-align:center;text-decoration:none;font-weight:700;font-size:17.5px;padding:12px 8px;border-radius:16px}
  .d-cta .c1{background:var(--deep);color:#fff}.d-cta .c2{background:var(--main);color:#fff}
- .d-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
- .dk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:1/1;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--deep);font-size:14px;font-weight:600;text-align:center;padding:6px}
- .dk svg{width:30px;height:30px;fill:none;stroke:var(--main);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
- .dk-ai{background:var(--deep)!important;color:#fff!important;border:0!important}.dk-ai svg{stroke:var(--lav)!important}
+ .d-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .dk{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:62px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--deep);font-size:15.5px;font-weight:700;padding:12px 14px;word-break:keep-all}
+ .dk svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--main);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ .dk-ai{grid-column:1/-1;min-height:68px;font-size:17px;background:var(--deep)!important;color:#fff!important;border:0!important}.dk-ai svg{stroke:var(--lav)!important;width:30px;height:30px}
  .d-note{display:block;text-decoration:none;background:var(--pale);border-radius:14px;padding:13px 16px;font-size:14.5px;color:var(--text)}
  .d-note b{color:var(--main);margin-right:4px}
  .back{display:inline-block;margin-bottom:16px;font-size:14px;padding:7px 14px}
@@ -248,7 +248,7 @@ a.d-who{text-decoration:none;color:inherit;position:relative}
  <div class="d-hero" role="img" aria-label="시율당 詩燏堂 헤어공방 로고"></div>
  <a class="d-who" href="#about"><span class="face" aria-hidden="true"></span><div><b>시율당 당주 정시율</b><small>미용 15년 · 강의 5년 · 순천 주암</small></div><span class="d-go" aria-hidden="true">소개 ›</span></a>
  <div class="d-cta"><a class="c1" href="https://booking.naver.com/booking/13/bizes/1297070" target="_blank" rel="noopener" data-goatcounter-click="예약-네이버">헤어마법사 예약</a><a class="c2" href="https://open.kakao.com/o/scD6xo1i" target="_blank" rel="noopener" data-goatcounter-click="문의-카톡">교육 문의</a></div>
- <div class="d-grid"><a class="dk dk-about" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>시율당 소개</span></a><a class="dk dk-salon" href="#salon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4a8 8 0 1 0 4 13.5A7 7 0 0 1 16 4z"/><path d="M17.5 8.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>헤어마법사</span></a><a class="dk dk-hair" href="#hair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg><span>헤어공방</span></a><a class="dk dk-ai" href="#ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg><span>AI 실무공방</span></a><a class="dk dk-balance" href="#balance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="2.5"/><circle cx="18.5" cy="10.5" r="2.5"/><circle cx="16" cy="18" r="2.5"/><circle cx="8" cy="18" r="2.5"/><circle cx="5.5" cy="10.5" r="2.5"/></svg><span>5 Balance</span></a><a class="dk dk-library" href="#library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM10 6h4v14h-4zM15.5 7.2l3.6-1 3.4 13.3-3.6 1z"/></svg><span>시율당 서재</span></a></div>
+ <div class="d-grid"><a class="dk dk-salon" href="#salon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4a8 8 0 1 0 4 13.5A7 7 0 0 1 16 4z"/><path d="M17.5 8.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>헤어마법사</span></a><a class="dk dk-hair" href="#hair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg><span>헤어공방</span></a><a class="dk dk-ai" href="#ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg><span>AI 실무공방</span></a><a class="dk dk-balance" href="#balance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="2.5"/><circle cx="18.5" cy="10.5" r="2.5"/><circle cx="16" cy="18" r="2.5"/><circle cx="8" cy="18" r="2.5"/><circle cx="5.5" cy="10.5" r="2.5"/></svg><span>5 Balance</span></a><a class="dk dk-library" href="#library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM10 6h4v14h-4zM15.5 7.2l3.6-1 3.4 13.3-3.6 1z"/></svg><span>시율당 서재</span></a></div>
  <a class="d-note" href="#ai"><b>2027년 1월</b> 1:1 AI 실습 교육과 전자교재가 열립니다</a>
 </div>
 <div class="bento">
