@@ -433,6 +433,8 @@ function copyReport(){
   if(bad.length)t+='\n고칠 점\n'+bad.join('\n')+'\n';
   if(open.length)t+='\n질문\n'+open.join('\n')+'\n';
   if(isIntern()){var iw=db.intern.filter(function(x){return x.date>=weekStart();});t+='\n인턴 '+iw.length+'일, '+iw.reduce(function(a,x){return a+(+x.hour||0);},0)+'시간\n';}
+  var clean=function(v){return String(v||'').replace(/[|;:\n]/g,' ').trim();};
+  t+='\n#SYD|1|'+clean(db.me.name)+'|'+clean(db.me.field)+'|'+clean(db.me.course)+'|'+weekStart()+'|'+today()+'|'+w.length+'|'+mins+'|'+Object.keys(by).map(function(k){return clean(k)+':'+by[k];}).join(';');
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('goReport').textContent='복사됐어요. 카톡에 붙여 넣으세요';},function(){prompt('길게 눌러 복사하세요',t);});
 }
 
