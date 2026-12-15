@@ -1,0 +1,417 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>단발 특강 노트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* 레이아웃: 재단 매트 위에 펼친 수업 노트 — 왼쪽 정렬, 그림판(살구 두상)은 늘 밝은 종이 */
+:root {
+  --bg: #f3f2f6; --surface: #ffffff; --ink: #24212b; --muted: #625d6e; --line: #dcd8e4;
+  --accent: #5a43ad; --accent-soft: #ebe6f8; --coral: #c8413c; --plate: #fbf9f6; --chip-bg: #fff0c2; --chip-fg: #6f5300;
+  --f-display: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #17151c; --surface: #211e28; --ink: #ece9f2; --muted: #a9a3b6; --line: #37323f;
+  --accent: #b3a2f2; --accent-soft: #2c2640; --coral: #f08a84; --plate: #f4f1ec; --chip-bg: #4a3c10; --chip-fg: #ffe08a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #17151c; --surface: #211e28; --ink: #ece9f2; --muted: #a9a3b6; --line: #37323f;
+  --accent: #b3a2f2; --accent-soft: #2c2640; --coral: #f08a84; --plate: #f4f1ec; --chip-bg: #4a3c10; --chip-fg: #ffe08a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.75; word-break: keep-all; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.3; margin: 0; }
+p { margin: 0; }
+.eyebrow { font-size: 12.5px; letter-spacing: .12em; font-weight: 600; color: var(--accent); text-transform: uppercase; }
+.chip { display: inline-block; font-size: 12px; font-weight: 600; background: var(--chip-bg); color: var(--chip-fg); padding: 1px 8px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; }
+.plate { background: var(--plate); border-radius: 10px; }
+
+/* hero */
+.hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 56px); padding-bottom: 48px;
+  background-color: var(--surface); background-image: radial-gradient(var(--line) 1px, transparent 1.2px); background-size: 18px 18px; border-bottom: 1px solid var(--line); }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(38px, 6.4vw, 68px); font-weight: 900; letter-spacing: -0.02em; margin: 14px 0 18px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lead { font-size: 18px; color: var(--muted); max-width: 30em; }
+.hero .plate { padding: 18px; border: 1px solid var(--line); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; padding: 0; list-style: none; }
+.toc a { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 14px; background: var(--surface); }
+.toc a:hover, .toc a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+section { padding-block: 64px; border-bottom: 1px solid var(--line); }
+.shead { display: grid; grid-template-columns: 180px 1fr; gap: 24px; margin-bottom: 28px; }
+.shead .no { font-family: var(--f-display); font-weight: 900; font-size: 15px; color: var(--accent); padding-top: 6px; }
+.shead h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; }
+.shead p { color: var(--muted); margin-top: 8px; max-width: 40em; }
+.body { margin-left: 204px; }
+
+/* 정의 · 길이 자 */
+.define { font-size: 21px; font-weight: 500; max-width: 34em; }
+.define b { color: var(--accent); }
+.ruler { margin-top: 30px; overflow-x: auto; }
+.ruler ol { display: grid; grid-template-columns: repeat(5, minmax(110px, 1fr)); list-style: none; padding: 0; margin: 0; min-width: 560px; border-top: 3px solid var(--ink); }
+.ruler li { position: relative; padding: 14px 10px 0 0; font-size: 14px; color: var(--muted); }
+.ruler li::before { content: ""; position: absolute; top: -3px; left: 0; width: 2px; height: 14px; background: var(--ink); }
+.ruler li b { display: block; font-family: var(--f-display); color: var(--ink); font-size: 16px; }
+.ruler li.on { color: var(--ink); }
+.ruler li.on::after { content: ""; position: absolute; top: -6px; left: 0; right: 0; height: 9px; background: var(--accent); opacity: .85; }
+.ruler li.on.edge::after { background: var(--coral); opacity: .7; }
+.note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+/* 두상 지도 */
+.map { display: grid; grid-template-columns: 320px 1fr; gap: 32px; align-items: center; }
+.map .plate { padding: 10px; }
+.pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.pts li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.pts li:last-child { border-bottom: 1px solid var(--line); }
+.pts b { font-family: var(--f-display); font-weight: 800; color: var(--coral); }
+.pts li.ep b { color: var(--accent); }
+
+/* 디자인 */
+.designs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.dcard { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.dcard .plate { align-self: start; padding: 4px; }
+.dcard h3 { font-size: 21px; font-weight: 800; margin: 4px 0 8px; }
+.dcard dl { margin: 12px 0 0; font-size: 14.5px; }
+.dcard dt { font-weight: 600; color: var(--accent); margin-top: 6px; }
+.dcard dd { margin: 0; color: var(--muted); }
+
+/* 순서 */
+.stepper { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; }
+.slist { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; align-content: start; }
+.sbtn { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; font: inherit; font-size: 15px; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+.sbtn .sn { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 13px; border: 1.5px solid var(--line); color: var(--muted); }
+.sbtn:hover { background: var(--accent-soft); }
+.sbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sbtn[aria-current="step"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+.sbtn[aria-current="step"] .sn { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.spanel { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.splate { padding: 6px; align-self: start; }
+.stext h3 { font-size: 24px; font-weight: 800; margin: 6px 0 12px; }
+.stext ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.snav { display: flex; gap: 10px; margin-top: 14px; }
+.snav button { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.snav button:hover, .snav button:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+/* 도구 */
+.tool { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 30px; align-items: center; }
+.tool .plate { padding: 10px; }
+.tool ol { padding-left: 1.2em; margin: 12px 0 0; display: grid; gap: 6px; }
+
+/* 실수 표 */
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+thead th { font-size: 13px; letter-spacing: .06em; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--ink); }
+tbody th { font-family: var(--f-display); font-weight: 800; color: var(--coral); white-space: nowrap; }
+
+/* 말 · 손질 */
+.talk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.talk > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.talk h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+.say { font-size: 19px; font-weight: 500; color: var(--accent); }
+.talk ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+
+/* 퀴즈 */
+.q { border-top: 1px solid var(--line); padding: 14px 0; }
+.q:last-child { border-bottom: 1px solid var(--line); }
+.q summary { cursor: pointer; list-style: none; display: flex; gap: 14px; font-weight: 500; }
+.q summary::-webkit-details-marker { display: none; }
+.q summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.qn { flex: none; font-family: var(--f-display); font-weight: 900; color: var(--accent); }
+.q p { margin: 10px 0 0 40px; padding: 10px 14px; background: var(--accent-soft); border-radius: 8px; }
+.q summary::after { content: "답 보기"; margin-left: auto; flex: none; font-size: 13px; color: var(--muted); }
+.q[open] summary::after { content: "접기"; }
+
+footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; }
+footer b { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .hero .wrap, .map, .tool, .stepper, .spanel, .talk, .designs { grid-template-columns: minmax(0, 1fr); }
+  .shead { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .body { margin-left: 0; }
+  .hero .plate { max-width: 340px; }
+  .slist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map .plate, .spanel .splate { max-width: 320px; }
+}
+@media (max-width: 460px) { .dcard { grid-template-columns: minmax(0, 1fr); } .dcard .plate { max-width: 220px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* 이 노트에만 */
+.designs.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dcard .plate svg { max-width: 170px; margin: 0 auto; }
+.dcard .len { display: inline-block; font-size: 12px; font-weight: 700; color: var(--surface); background: var(--accent); border-radius: 4px; padding: 0 7px; margin-right: 6px; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.trio figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.trio .plate { padding: 4px; }
+.trio .plate svg { max-width: 200px; margin: 0 auto; }
+.trio figcaption { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+.trio figcaption b { display: block; font-family: var(--f-display); font-size: 17px; color: var(--ink); }
+.trio figure.good { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.two .tablewrap table { min-width: 0; }
+h3.sub { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+.ruler ol.four { grid-template-columns: repeat(4, minmax(120px, 1fr)); min-width: 520px; }
+.define a, .note a { color: var(--accent); }
+@media (min-width: 861px) { #len .map, #line .map { grid-template-columns: 300px minmax(0,1fr); } }
+@media (max-width: 860px) { .trio, .two, .designs.six { grid-template-columns: minmax(0, 1fr); } .trio .plate svg { max-width: 220px; } }
+#len .pts li { grid-template-columns: 92px 1fr; }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">시율당 詩燏堂 헤어공방 · 단발 특강</p>
+      <h1>단발은<br><em>선</em>이 다 보입니다</h1>
+      <p class="lead">단발 · 보브는 외곽선과 뒤통수의 둥근 모양이 전부라고 할 만큼 선이 잘 보이는 커트입니다. 길이 기준, 기본 세 가지, 외곽선, 요즘 단발 여섯 가지, 자르는 순서까지 한 장에 모았습니다.</p>
+      <ul class="toc">
+        <li><a href="#len">길이</a></li><li><a href="#base">기본 세 가지</a></li><li><a href="#line">외곽선</a></li>
+        <li><a href="#trend">요즘 단발</a></li><li><a href="#steps">자르는 순서</a></li><li><a href="#check">상담 · 확인</a></li><li><a href="#mistake">자주 하는 실수</a></li><li><a href="#quiz">확인 문제</a></li>
+      </ul>
+    </div>
+    <div class="plate"><svg role="img" aria-label="커튼뱅 단발 앞모습: 가운데가 짧고 관자놀이 쪽으로 길어지는 앞머리" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340"><path d="M 24 340 C 34 272 98 254 128 246 L 172 246 C 202 254 266 272 276 340 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><path d="M 150 46 C 108 46 82 72 80 120 C 78 170 80 205 84 228 C 100 234 118 236 130 232 L 170 232 C 182 236 200 234 216 228 C 220 205 222 170 220 120 C 218 72 192 46 150 46 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.6"/><path d="M 130 196 L 130 250 C 140 258 160 258 170 250 L 170 196 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><ellipse cx="150" cy="140" rx="52" ry="68" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2"/><path d="M 150 52 C 116 52 96 74 92 114 C 90 160 94 200 96 228 C 102 224 108 214 110 202 C 106 176 104 150 104 134 C 114 116 132 104 150 100 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 150 52 C 184 52 204 74 208 114 C 210 160 206 200 204 228 C 198 224 192 214 190 202 C 194 176 196 150 196 134 C 186 116 168 104 150 100 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 150 66 C 130 74 112 96 102 136 C 116 116 132 106 150 102 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2"/><path d="M 150 66 C 170 74 188 96 198 136 C 184 116 168 106 150 102 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2"/><line x1="40" y1="124" x2="80" y2="124" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="5 4"/><line x1="220" y1="124" x2="260" y2="124" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="5 4"/><text x="264" y="116" font-size="19" font-weight="800" fill="#D9443F" text-anchor="end" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">앞머리</text></svg></div>
+  </div>
+</header>
+
+<main>
+<section id="len"><div class="wrap">
+  <div class="shead"><span class="no">01 · 길이</span><div><h2>단발 · 보브란</h2><p>보브는 형태 이름이 아니라 길이를 구분하는 말입니다. 대개 턱선 근처 길이를 말합니다.</p></div></div>
+  <div class="body map">
+    <div class="plate"><svg role="img" aria-label="단발 길이 기준: 입술, 턱선, 턱선 아래, 어깨" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 340" width="350" height="340"><path d="M 24 340 C 34 272 98 254 128 246 L 172 246 C 202 254 266 272 276 340 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><path d="M 150 46 C 104 46 80 74 80 122 C 80 170 82 200 84 226 L 216 226 C 218 200 220 170 220 122 C 220 74 196 46 150 46 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.6"/><path d="M 130 196 L 130 250 C 140 258 160 258 170 250 L 170 196 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><ellipse cx="150" cy="140" rx="52" ry="68" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2"/><path d="M 150 52 C 116 52 96 74 92 114 C 90 160 92 200 94 226 L 110 226 C 106 180 106 130 150 94 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 150 52 C 184 52 204 74 208 114 C 210 160 208 200 206 226 L 190 226 C 194 180 194 130 150 94 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><line x1="30" y1="186" x2="262" y2="186" stroke="#4A4A50" stroke-width="2.4" stroke-dasharray="6 4"/><text x="266" y="191" font-size="14" font-weight="800" fill="#4A4A50" text-anchor="start" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">입술</text><line x1="30" y1="208" x2="262" y2="208" stroke="#D9443F" stroke-width="2.4" stroke-dasharray="6 4"/><text x="266" y="213" font-size="14" font-weight="800" fill="#D9443F" text-anchor="start" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">턱선</text><line x1="30" y1="236" x2="262" y2="236" stroke="#5a43ad" stroke-width="2.4" stroke-dasharray="6 4"/><text x="266" y="241" font-size="14" font-weight="800" fill="#5a43ad" text-anchor="start" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">턱선 아래</text><line x1="30" y1="270" x2="262" y2="270" stroke="#4A4A50" stroke-width="2.4" stroke-dasharray="6 4"/><text x="266" y="275" font-size="14" font-weight="800" fill="#4A4A50" text-anchor="start" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">어깨</text></svg></div>
+    <div>
+      <p class="define">원랭스로 자르면 <b>원랭스 보브</b>, 그래쥬에이션으로 자르면 <b>그래쥬에이션 보브</b>라고 부릅니다. 길이는 말로 정하지 않고 <b>손으로 짚어</b> 정합니다.</p>
+      <ul class="pts band" style="margin-top:18px">
+        <li><b>턱선 위</b><span>입술 ~ 턱 사이. 짧고 경쾌함. 숏컷과의 경계</span></li>
+        <li><b>턱선</b><span>가장 많이 하는 보브 길이</span></li>
+        <li><b>턱선 아래</b><span>목을 반쯤 가림. 처음 단발하는 분이 편해함</span></li>
+        <li><b>어깨</b><span>롱 보브 · 중단발로 이어짐</span></li>
+      </ul>
+      <p class="note">길이 이름과 경계는 교재마다 다릅니다. 수업에서는 시율당 당주 기준으로 맞춥니다.<span class="chip">시율샘 확인</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="base"><div class="wrap">
+  <div class="shead"><span class="no">02 · 기본 세 가지</span><div><h2>무게를 어디에 두나</h2><p>샵에서는 세 번째, 그래쥬에이션 + 겉 레이어 조금을 가장 많이 씁니다.</p></div></div>
+  <div class="trio">
+    <figure><div class="plate"><svg role="img" aria-label="원랭스 보브 옆모습: 끝이 한 선, 무게가 아래" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc45227"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 222 L 128 222 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 222 L 128 222 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><line x1="118" y1="222" x2="286" y2="222" stroke="#D9443F" stroke-width="3.2" stroke-dasharray="7 4"/></svg></div><figcaption><b>원랭스 보브 · 0°</b>외곽선이 한 선, 무게가 아래. 단정한 머리, 숱이 적거나 가는 머리에 잘 맞습니다.</figcaption></figure>
+    <figure><div class="plate"><svg role="img" aria-label="그래쥬에이션 보브 옆모습: 네이프가 짧고 B.P 근처에 무게선" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc28002"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 224 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 224 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><path d="M 214 166 C 240 158 262 146 278 134" fill="none" stroke="#D9443F" stroke-width="3.4" stroke-dasharray="7 4"/><path d="M 236 190 l 14 -8" stroke="#6E5D52" stroke-width="2" stroke-linecap="round"/><path d="M 248 176 l 14 -8" stroke="#6E5D52" stroke-width="2" stroke-linecap="round"/><path d="M 258 160 l 14 -8" stroke="#6E5D52" stroke-width="2" stroke-linecap="round"/></svg></div><figcaption><b>그래쥬에이션 보브 · 1~89°</b>네이프가 짧고 B.P 근처에 무게선. 뒤통수를 둥글게, 볼륨을 원하는 머리에 맞습니다.</figcaption></figure>
+    <figure class="good"><div class="plate"><svg role="img" aria-label="그래쥬에이션과 겉 레이어 조금: 무게선은 남기고 겉만 가볍게" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc27481"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 224 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 224 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><g clip-path="url(#bc27481)"><path d="M 0 0 L 300 0 L 300 120 C 230 110 170 104 110 96 L 0 96 Z" fill="#C9B8A8"/></g><path d="M 214 166 C 240 158 262 146 278 134" fill="none" stroke="#D9443F" stroke-width="3.4" stroke-dasharray="7 4"/><path d="M 176 40 C 182 70 180 96 174 116" fill="none" stroke="#6E5D52" stroke-width="2"/><path d="M 206 40 C 212 70 210 96 204 116" fill="none" stroke="#6E5D52" stroke-width="2"/><path d="M 236 40 C 242 70 240 96 234 116" fill="none" stroke="#6E5D52" stroke-width="2"/></svg></div><figcaption><b>그래쥬에이션 + 겉 레이어</b>둥글면서 가볍게. 레이어는 무게선을 지우지 않을 만큼 조금만 넣습니다.</figcaption></figure>
+  </div>
+  <p class="note">무게선을 B.P 근처에 두면 뒤통수가 둥글게 차 보이고, 너무 낮으면 무겁게, 너무 높으면 뒤가 들려 보입니다. 뒤통수가 납작한 손님은 무게선을 조금 높게 둡니다(『현장에서 쓰는 헤어컷』 5 · 6장).</p>
+</div></section>
+
+<section id="line"><div class="wrap">
+  <div class="shead"><span class="no">03 · 외곽선</span><div><h2>옆에서 본 선 세 가지</h2><p>모발 끝이 만드는 선이 외곽선입니다. 손님은 "앞이 길게", "뒤가 길게"로 말합니다.</p></div></div>
+  <div class="trio">
+    <figure><div class="plate"><svg role="img" aria-label="컨케이브: 앞이 길고 뒤가 짧음" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc69584"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 240 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 240 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><line x1="124" y1="240" x2="252" y2="196" stroke="#D9443F" stroke-width="3.2" stroke-dasharray="7 4"/><text x="150" y="314" font-size="18" font-weight="800" fill="#D9443F" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">앞이 김</text></svg></div><figcaption><b>컨케이브</b>앞이 길고 뒤가 짧음. 얼굴선이 갸름해 보입니다.</figcaption></figure>
+    <figure><div class="plate"><svg role="img" aria-label="수평: 앞뒤 길이가 같음" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc81301"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 222 L 128 222 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 222 L 128 222 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><line x1="118" y1="222" x2="286" y2="222" stroke="#D9443F" stroke-width="3.2" stroke-dasharray="7 4"/><text x="150" y="314" font-size="18" font-weight="800" fill="#D9443F" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">수평</text></svg></div><figcaption><b>수평</b>앞뒤 길이가 같음. 단정하고 차분합니다.</figcaption></figure>
+    <figure><div class="plate"><svg role="img" aria-label="컨벡스: 뒤가 길고 앞이 짧음" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc86266"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 240 L 128 206 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 240 L 128 206 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><line x1="124" y1="206" x2="276" y2="240" stroke="#D9443F" stroke-width="3.2" stroke-dasharray="7 4"/><text x="150" y="314" font-size="18" font-weight="800" fill="#D9443F" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">뒤가 김</text></svg></div><figcaption><b>컨벡스</b>뒤가 길고 앞이 짧음. 목선이 가려집니다.</figcaption></figure>
+  </div>
+  <p class="note">외곽선은 형태 이름(원랭스 · 그래쥬에이션)과 따로 봅니다. 정한 뒤에는 거울로 손님에게 옆모습을 보여 주며 확인합니다.</p>
+</div></section>
+
+<section id="trend"><div class="wrap">
+  <div class="shead"><span class="no">04 · 요즘 단발</span><div><h2>요즘 단발 여섯 가지</h2><p>손님이 사진과 이름으로 말하는 요즘 단발을 이 노트의 말(길이 · 베이스 · 외곽선)로 풀었습니다.<span class="chip">시율샘 확인</span></p></div></div>
+  <div class="designs six">
+<article class="dcard">
+  <div class="plate"><svg role="img" aria-label="가볍게 층 낸 보브 앞모습: 턱선 길이, 끝에만 가벼운 층" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340"><path d="M 24 340 C 34 272 98 254 128 246 L 172 246 C 202 254 266 272 276 340 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><path d="M 150 46 C 108 46 82 72 80 120 C 78 170 80 205 84 232 C 100 240 118 242 130 238 L 170 238 C 182 242 200 240 216 232 C 220 205 222 170 220 120 C 218 72 192 46 150 46 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.6"/><path d="M 130 196 L 130 250 C 140 258 160 258 170 250 L 170 196 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><ellipse cx="150" cy="140" rx="52" ry="68" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2"/><path d="M 150 52 C 116 52 96 74 92 114 C 90 160 94 200 98 232 C 104 226 110 214 112 200 C 108 160 112 118 150 94 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 150 52 C 184 52 204 74 208 114 C 210 160 206 200 202 232 C 196 226 190 214 188 200 C 192 160 188 118 150 94 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 88 196 C 90 210 92 222 96 232" fill="none" stroke="#6E5D52" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><path d="M 212 196 C 210 210 208 222 204 232" fill="none" stroke="#6E5D52" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><path d="M 102 204 C 100 214 100 224 102 232" fill="none" stroke="#6E5D52" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><path d="M 198 204 C 200 214 200 224 198 232" fill="none" stroke="#6E5D52" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><line x1="40" y1="202" x2="80" y2="202" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="5 4"/><line x1="220" y1="202" x2="260" y2="202" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="5 4"/><text x="264" y="194" font-size="19" font-weight="800" fill="#D9443F" text-anchor="end" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">층 시작</text></svg></div>
+  <div class="dbody">
+    <p class="eyebrow"><span class="len">턱선</span>무겁지 않게</p>
+    <h3>가볍게 층 낸 보브</h3>
+    <p>턱선 보브에 겉 레이어를 조금 넣어 끝이 움직이게 합니다.</p>
+    <dl><dt>구조</dt><dd>그래쥬에이션 베이스 + 겉 레이어 조금</dd><dt>잘 맞는 분</dt><dd>단발은 원하지만 무거워 보이는 건 싫은 분</dd><dt>조심할 것</dt><dd>레이어를 많이 넣으면 무게선이 지워져 뒤가 꺼져 보입니다.</dd></dl>
+  </div>
+</article>
+<article class="dcard">
+  <div class="plate"><svg role="img" aria-label="레이어드 롱 보브 앞모습: 어깨에 살짝 닿는 길이, 턱 아래부터 가벼운 층" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340"><path d="M 24 340 C 34 272 98 254 128 246 L 172 246 C 202 254 266 272 276 340 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><path d="M 150 44 C 106 44 80 74 78 124 C 76 180 74 230 76 262 C 98 268 120 268 132 264 L 168 264 C 180 268 202 268 224 262 C 226 230 224 180 222 124 C 220 74 194 44 150 44 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.6"/><path d="M 130 196 L 130 250 C 140 258 160 258 170 250 L 170 196 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><ellipse cx="150" cy="140" rx="52" ry="68" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2"/><path d="M 150 50 C 114 50 94 74 90 116 C 86 170 86 220 90 262 C 98 252 106 240 108 226 C 106 190 106 130 150 94 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 150 50 C 186 50 206 74 210 116 C 214 170 214 220 210 262 C 202 252 194 240 192 226 C 194 190 194 130 150 94 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 84 220 C 84 236 86 250 90 262" fill="none" stroke="#6E5D52" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><path d="M 216 220 C 216 236 214 250 210 262" fill="none" stroke="#6E5D52" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><path d="M 98 226 C 98 238 100 250 104 258" fill="none" stroke="#6E5D52" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><path d="M 202 226 C 202 238 200 250 196 258" fill="none" stroke="#6E5D52" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><line x1="40" y1="222" x2="80" y2="222" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="5 4"/><line x1="220" y1="222" x2="260" y2="222" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="5 4"/><text x="264" y="214" font-size="19" font-weight="800" fill="#D9443F" text-anchor="end" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">층 시작</text></svg></div>
+  <div class="dbody">
+    <p class="eyebrow"><span class="len">어깨</span>길이를 조금 남기고</p>
+    <h3>레이어드 롱 보브</h3>
+    <p>어깨에 살짝 닿는 길이에 가벼운 층으로 움직임을 줍니다.</p>
+    <dl><dt>구조</dt><dd>원랭스 베이스 + 겉단 층 (<a href="layer-note.html#steps" style="color:var(--accent)">레이어 특강 노트 05</a>)</dd><dt>잘 맞는 분</dt><dd>처음 단발을 하는 분, 묶을 길이를 남기고 싶은 분</dd><dt>조심할 것</dt><dd>어깨에 닿는 길이는 끝이 밖으로 뻗치기 쉽습니다. 손질 습관을 먼저 묻습니다.</dd></dl>
+  </div>
+</article>
+<article class="dcard">
+  <div class="plate"><svg role="img" aria-label="커튼뱅 단발 앞모습: 가운데가 짧고 관자놀이 쪽으로 길어지는 앞머리" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340"><path d="M 24 340 C 34 272 98 254 128 246 L 172 246 C 202 254 266 272 276 340 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><path d="M 150 46 C 108 46 82 72 80 120 C 78 170 80 205 84 228 C 100 234 118 236 130 232 L 170 232 C 182 236 200 234 216 228 C 220 205 222 170 220 120 C 218 72 192 46 150 46 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.6"/><path d="M 130 196 L 130 250 C 140 258 160 258 170 250 L 170 196 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><ellipse cx="150" cy="140" rx="52" ry="68" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2"/><path d="M 150 52 C 116 52 96 74 92 114 C 90 160 94 200 96 228 C 102 224 108 214 110 202 C 106 176 104 150 104 134 C 114 116 132 104 150 100 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 150 52 C 184 52 204 74 208 114 C 210 160 206 200 204 228 C 198 224 192 214 190 202 C 194 176 196 150 196 134 C 186 116 168 104 150 100 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 150 66 C 130 74 112 96 102 136 C 116 116 132 106 150 102 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2"/><path d="M 150 66 C 170 74 188 96 198 136 C 184 116 168 106 150 102 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2"/><line x1="40" y1="124" x2="80" y2="124" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="5 4"/><line x1="220" y1="124" x2="260" y2="124" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="5 4"/><text x="264" y="116" font-size="19" font-weight="800" fill="#D9443F" text-anchor="end" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">앞머리</text></svg></div>
+  <div class="dbody">
+    <p class="eyebrow"><span class="len">턱선</span>앞머리로 인상</p>
+    <h3>커튼뱅 단발</h3>
+    <p>가운데가 짧고 관자놀이 쪽으로 길어지는 앞머리를 단발과 함께 냅니다.</p>
+    <dl><dt>구조</dt><dd>보브 + 앞머리는 가운데를 짧게, 옆으로 갈수록 길게 이어지게</dd><dt>잘 맞는 분</dt><dd>앞머리는 원하지만 이마를 다 덮기는 싫은 분</dd><dt>조심할 것</dt><dd>앞머리는 마른 상태 · 텐션 없이 · 조금 길게 자르고 말린 뒤 맞춥니다(7장).</dd></dl>
+  </div>
+</article>
+<article class="dcard">
+  <div class="plate"><svg role="img" aria-label="슬릭 보브 앞모습: 옆 가르마, 윤기 있게 붙은 겉면, 턱선에서 한 선으로 끝남" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340"><path d="M 24 340 C 34 272 98 254 128 246 L 172 246 C 202 254 266 272 276 340 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><path d="M 150 46 C 104 46 80 74 80 122 C 80 170 82 200 84 220 L 216 220 C 218 200 220 170 220 122 C 220 74 196 46 150 46 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.6"/><path d="M 130 196 L 130 250 C 140 258 160 258 170 250 L 170 196 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><ellipse cx="150" cy="140" rx="52" ry="68" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2"/><path d="M 128 50 C 104 54 94 76 92 116 C 90 160 92 196 94 220 L 108 220 C 106 180 106 130 128 92 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 172 50 C 196 54 206 76 208 116 C 210 160 208 196 206 220 L 192 220 C 194 180 194 130 172 92 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 128 50 C 160 46 200 62 208 116 C 212 160 210 196 210 220 L 196 220 C 196 170 192 120 168 96 C 152 82 136 84 120 98 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2"/><path d="M 172 64 C 192 76 200 100 202 130" fill="none" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/><path d="M 100 80 C 96 100 96 120 97 140" fill="none" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/><line x1="70" y1="220" x2="230" y2="220" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="6 4"/></svg></div>
+  <div class="dbody">
+    <p class="eyebrow"><span class="len">턱선</span>윤기와 선</p>
+    <h3>슬릭 보브</h3>
+    <p>겉면을 매끈하게 붙이고 끝을 한 선으로 반듯하게 떨어뜨립니다.</p>
+    <dl><dt>구조</dt><dd>원랭스 보브 · 수평 외곽선. 윤기는 드라이와 손질로 만듭니다.</dd><dt>잘 맞는 분</dt><dd>직모, 단정한 인상을 원하는 분</dd><dt>조심할 것</dt><dd>선이 그대로 보여 좌우 차이가 가장 잘 드러납니다. 고개를 바르게 하고 맞춥니다.</dd></dl>
+  </div>
+</article>
+<article class="dcard">
+  <div class="plate"><svg role="img" aria-label="프렌치 보브 앞모습: 입술에서 턱 사이 짧은 길이, 눈썹 근처 앞머리, 흩어진 끝" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340"><path d="M 24 340 C 34 272 98 254 128 246 L 172 246 C 202 254 266 272 276 340 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><path d="M 150 46 C 108 46 82 72 80 120 C 78 160 82 186 88 204 L 92 214 L 102 204 L 108 214 L 120 206 L 180 206 L 192 214 L 198 204 L 208 214 L 212 204 C 218 186 222 160 220 120 C 218 72 192 46 150 46 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.6"/><path d="M 130 196 L 130 250 C 140 258 160 258 170 250 L 170 196 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><ellipse cx="150" cy="140" rx="52" ry="68" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2"/><path d="M 150 52 C 116 52 96 74 92 114 C 90 150 94 180 100 204 L 106 196 L 112 206 C 108 170 108 130 112 112 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 150 52 C 184 52 204 74 208 114 C 210 150 206 180 200 204 L 194 196 L 188 206 C 192 170 192 130 188 112 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 150 54 C 118 54 100 72 98 108 L 106 104 L 112 110 L 122 104 L 130 110 L 140 104 L 150 110 L 160 104 L 170 110 L 178 104 L 188 110 L 194 104 L 202 108 C 200 72 182 54 150 54 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2"/><path d="M 90 170 C 92 184 96 196 100 204" fill="none" stroke="#6E5D52" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><path d="M 210 170 C 208 184 204 196 200 204" fill="none" stroke="#6E5D52" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><line x1="40" y1="108" x2="80" y2="108" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="5 4"/><line x1="220" y1="108" x2="260" y2="108" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="5 4"/><text x="264" y="100" font-size="19" font-weight="800" fill="#D9443F" text-anchor="end" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">앞머리</text></svg></div>
+  <div class="dbody">
+    <p class="eyebrow"><span class="len">턱선 위</span>짧고 가볍게</p>
+    <h3>프렌치 보브</h3>
+    <p>입술에서 턱 사이의 짧은 길이에 앞머리를 더하고, 끝을 흩어지게 둡니다.</p>
+    <dl><dt>구조</dt><dd>짧은 그래쥬에이션 · 원랭스 + 앞머리 + 끝 질감 정리(8장)</dd><dt>잘 맞는 분</dt><dd>짧은 머리에 도전하고 싶은 분, 웨이브를 살리고 싶은 분</dd><dt>조심할 것</dt><dd>숏컷과의 경계 길이입니다. 거울로 옆모습까지 보며 길이를 정합니다.</dd></dl>
+  </div>
+</article>
+<article class="dcard">
+  <div class="plate"><svg role="img" aria-label="일자 라인 보브 앞모습: 가운데 가르마, 끝이 턱선에서 한 선으로 반듯함" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340"><path d="M 24 340 C 34 272 98 254 128 246 L 172 246 C 202 254 266 272 276 340 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><path d="M 150 46 C 104 46 80 74 80 122 C 80 170 82 200 84 226 L 216 226 C 218 200 220 170 220 122 C 220 74 196 46 150 46 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.6"/><path d="M 130 196 L 130 250 C 140 258 160 258 170 250 L 170 196 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><ellipse cx="150" cy="140" rx="52" ry="68" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2"/><path d="M 150 52 C 116 52 96 74 92 114 C 90 160 92 200 94 226 L 110 226 C 106 180 106 130 150 94 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 150 52 C 184 52 204 74 208 114 C 210 160 208 200 206 226 L 190 226 C 194 180 194 130 150 94 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><line x1="70" y1="226" x2="230" y2="226" stroke="#D9443F" stroke-width="2.6" stroke-dasharray="6 4"/></svg></div>
+  <div class="dbody">
+    <p class="eyebrow"><span class="len">턱선</span>깔끔한 한 선</p>
+    <h3>일자 라인 보브</h3>
+    <p>층 없이 끝을 턱선에서 반듯한 한 선으로 자릅니다.</p>
+    <dl><dt>구조</dt><dd>원랭스 보브 · 0° · 수평 외곽선</dd><dt>잘 맞는 분</dt><dd>숱이 적거나 가는 분, 끝이 비어 보이는 게 싫은 분</dd><dt>조심할 것</dt><dd>숱이 많으면 아래가 부풀어 삼각형처럼 보입니다. 안쪽 숱을 함께 봅니다.</dd></dl>
+  </div>
+</article></div>
+  <p class="note">스타일 이름은 잡지 · SNS에서 부르는 이름이라 미용실마다 뜻이 조금씩 다릅니다. 이름을 들으면 사진을 받아 길이와 외곽선을 손으로 짚어 다시 확인합니다. 구조 풀이는 이 노트의 해석입니다.<br>스타일 고른 참고: 보그 코리아 · 엘르 코리아 2026년 단발 트렌드 기사.</p>
+</div></section>
+
+<section id="steps"><div class="wrap">
+  <div class="shead"><span class="no">05 · 자르는 순서</span><div><h2>단발, 여덟 단계</h2><p>원랭스 보브와 그래쥬에이션 보브를 같은 순서로 자릅니다. 다른 곳은 5단계의 각도뿐입니다. 단계를 누르면 그림과 설명이 바뀝니다.</p></div></div>
+  <div class="stepper">
+    <ol class="slist" aria-label="자르는 순서"><li><button type="button" class="sbtn" data-i="0" id="sbtn0"><span class="sn">1</span><span>상담</span></button></li><li><button type="button" class="sbtn" data-i="1" id="sbtn1"><span class="sn">2</span><span>네이프 모류</span></button></li><li><button type="button" class="sbtn" data-i="2" id="sbtn2"><span class="sn">3</span><span>블로킹</span></button></li><li><button type="button" class="sbtn" data-i="3" id="sbtn3"><span class="sn">4</span><span>가이드 · 파팅</span></button></li><li><button type="button" class="sbtn" data-i="4" id="sbtn4"><span class="sn">5</span><span>0° 또는 각도</span></button></li><li><button type="button" class="sbtn" data-i="5" id="sbtn5"><span class="sn">6</span><span>옆으로 외곽선</span></button></li><li><button type="button" class="sbtn" data-i="6" id="sbtn6"><span class="sn">7</span><span>겉 레이어 조금</span></button></li><li><button type="button" class="sbtn" data-i="7" id="sbtn7"><span class="sn">8</span><span>좌우 · 뒤통수 확인</span></button></li></ol>
+    <div>
+<div class="spanel" id="sp0">
+  <div class="plate splate"><svg role="img" aria-label="상담: 길이를 손으로 짚고 외곽선, 목덜미, 손질을 확인" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc8442"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 222 L 128 222 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 222 L 128 222 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><line x1="96" y1="222" x2="200" y2="222" stroke="#D9443F" stroke-width="3" stroke-dasharray="6 4"/><circle cx="92" cy="222" r="9" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><text x="150" y="314" font-size="15" font-weight="800" fill="#D9443F" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">길이 · 외곽선 · 목덜미 · 손질</text></svg></div>
+  <div class="stext">
+    <p class="eyebrow">1단계 · 상담</p>
+    <h3>길이 · 외곽선 · 목덜미 · 손질</h3>
+    <ul><li>길이는 턱선 위 / 턱선 / 턱선 아래 중 <b>손으로 짚어</b> 정합니다.</li><li>외곽선은 앞이 길게 · 수평 · 뒤가 길게 중에서 고릅니다.</li><li>목덜미를 짧게 붙일지, 가릴지 묻습니다.</li><li>안으로 말리길 원하는지, 그냥 떨어지길 원하는지 묻습니다.</li></ul>
+  </div>
+</div>
+<div class="spanel" id="sp1" hidden>
+  <div class="plate splate"><svg role="img" aria-label="네이프 모류를 먼저 봄" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc33851"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 222 L 128 222 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 222 L 128 222 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><path d="M 240 204 m -10 0 a 10 10 0 1 0 20 0 a 6 6 0 1 0 -12 0 a 3 3 0 1 0 6 0" fill="none" stroke="#fff" stroke-width="2.6"/><text x="150" y="314" font-size="15" font-weight="800" fill="#D9443F" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">네이프 회오리 보기</text></svg></div>
+  <div class="stext">
+    <p class="eyebrow">2단계 · 네이프 모류</p>
+    <h3>목덜미부터 봅니다</h3>
+    <ul><li>목덜미 모발이 옆으로 돌거나 위로 솟는지 봅니다.</li><li>회오리가 있으면 그 자리는 <b>너무 짧게 자르지 않습니다.</b> 짧은 단발에서 끝이 뻗치는 가장 흔한 까닭입니다.</li></ul>
+  </div>
+</div>
+<div class="spanel" id="sp2" hidden>
+  <div class="plate splate"><svg role="img" aria-label="위에서 본 4등분 블로킹, 정중선을 정확히" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><ellipse cx="150" cy="150" rx="105" ry="125" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2"/><line x1="150" y1="25" x2="150" y2="275" stroke="#5a43ad" stroke-width="3"/><path d="M 46 140 Q 150 120 254 140" fill="none" stroke="#5a43ad" stroke-width="3"/><text x="105" y="90" font-size="22" font-weight="800" fill="#5a43ad" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">①</text><text x="195" y="90" font-size="22" font-weight="800" fill="#5a43ad" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">②</text><text x="105" y="210" font-size="22" font-weight="800" fill="#5a43ad" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">③</text><text x="195" y="210" font-size="22" font-weight="800" fill="#5a43ad" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">④</text><text x="150" y="20" font-size="13" font-weight="700" fill="#4A4A50" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">얼굴 쪽</text><text x="150" y="296" font-size="15" font-weight="800" fill="#D9443F" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">정중선은 정확히</text></svg></div>
+  <div class="stext">
+    <p class="eyebrow">3단계 · 블로킹</p>
+    <h3>4등분, 정중선은 정확히</h3>
+    <ul><li>정중선과 측중선으로 4등분합니다.</li><li>단발은 좌우 차이가 바로 보입니다. <b>정중선은 정확히</b> 나눕니다.</li></ul>
+  </div>
+</div>
+<div class="spanel" id="sp3" hidden>
+  <div class="plate splate"><svg role="img" aria-label="네이프 가이드를 잡고 외곽선 방향으로 파팅" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc57219"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 222 L 128 222 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 274 170 272 200 270 222 L 128 222 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><g clip-path="url(#bc57219)"><line x1="150" y1="206" x2="290" y2="206" stroke="#fff" stroke-width="1.8" opacity=".9"/><line x1="150" y1="186" x2="290" y2="186" stroke="#fff" stroke-width="1.8" opacity=".9"/><line x1="150" y1="166" x2="290" y2="166" stroke="#fff" stroke-width="1.8" opacity=".9"/></g><line x1="214" y1="222" x2="286" y2="222" stroke="#D9443F" stroke-width="3.4"/><text x="150" y="314" font-size="15" font-weight="800" fill="#D9443F" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">네이프 가이드 · 파팅 방향</text></svg></div>
+  <div class="stext">
+    <p class="eyebrow">4단계 · 가이드 · 파팅</p>
+    <h3>네이프에서 첫 길이를 정합니다</h3>
+    <ul><li>네이프 가이드를 잡습니다. 이 길이가 단발 전체의 기준입니다.</li><li>원하는 외곽선 방향으로 파팅합니다. 수평이면 수평 파팅, 앞이 길면 앞으로 내려가는 사선 파팅.</li><li>네이프를 자를 때 고개를 살짝 숙이게 하되 <b>같은 자세로 끝까지</b> 갑니다.</li></ul>
+  </div>
+</div>
+<div class="spanel" id="sp4" hidden>
+  <div class="plate splate"><svg role="img" aria-label="원랭스는 0도, 그래쥬에이션은 각도를 주어 무게선을 만듦" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc84320"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 224 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 224 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><line x1="250" y1="196" x2="292" y2="150" stroke="#5a43ad" stroke-width="3"/><path d="M 250 196 L 292 196" stroke="#4A4A50" stroke-width="1.4" stroke-dasharray="3 3"/><text x="286" y="186" font-size="16" font-weight="800" fill="#5a43ad" text-anchor="end" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">45°</text><path d="M 214 166 C 240 158 262 146 278 134" fill="none" stroke="#D9443F" stroke-width="3.4" stroke-dasharray="7 4"/><text x="150" y="314" font-size="15" font-weight="800" fill="#D9443F" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">원랭스 0° · 그래쥬에이션 각도</text></svg></div>
+  <div class="stext">
+    <p class="eyebrow">5단계 · 0° 또는 각도</p>
+    <h3>원랭스는 0°, 그래쥬에이션은 각도</h3>
+    <ul><li>원랭스 보브는 <b>0°</b>로 내려 한 선에 자릅니다.</li><li>그래쥬에이션 보브는 각도를 주어 아래에서 위로 쌓아 <b>무게선을 B.P 근처</b>에 만듭니다.</li><li>섹션을 끝낼 때마다 옆모습 실루엣을 봅니다.</li></ul>
+  </div>
+</div>
+<div class="spanel" id="sp5" hidden>
+  <div class="plate splate"><svg role="img" aria-label="뒤에서 옆으로 이어 오며 외곽선을 맞춤" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc56982"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 224 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 224 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><line x1="124" y1="224" x2="252" y2="196" stroke="#D9443F" stroke-width="3.2" stroke-dasharray="7 4"/><line x1="232" y1="206" x2="150" y2="222" stroke="#5a43ad" stroke-width="2.6" stroke-linecap="round"/><path d="M 157.2 216.6 L 150 222 L 158.7 224.3" fill="none" stroke="#5a43ad" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="314" font-size="15" font-weight="800" fill="#D9443F" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">옆으로 이어 외곽선 맞추기</text></svg></div>
+  <div class="stext">
+    <p class="eyebrow">6단계 · 옆으로 외곽선</p>
+    <h3>뒤에서 옆으로 이어 옵니다</h3>
+    <ul><li>뒤 길이를 가이드로 옆으로 이어 오며 정한 외곽선에 맞춥니다.</li><li>귀 뒤에서 선이 꺾이지 않게 봅니다.</li></ul>
+  </div>
+</div>
+<div class="spanel" id="sp6" hidden>
+  <div class="plate splate"><svg role="img" aria-label="필요하면 겉에 레이어를 조금 더함" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" width="300" height="322"><defs><clipPath id="bc27481"><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 224 C 124 180 114 130 100 97 Z"/></clipPath></defs><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6" stroke-linecap="round"/><path d="M 100 97 C 92 38 140 16 182 18 C 244 20 278 68 274 126 C 278 160 268 166 250 196 L 128 224 C 124 180 114 130 100 97 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.8" stroke-linejoin="round"/><g clip-path="url(#bc27481)"><path d="M 0 0 L 300 0 L 300 120 C 230 110 170 104 110 96 L 0 96 Z" fill="#C9B8A8"/></g><path d="M 214 166 C 240 158 262 146 278 134" fill="none" stroke="#D9443F" stroke-width="3.4" stroke-dasharray="7 4"/><path d="M 176 40 C 182 70 180 96 174 116" fill="none" stroke="#6E5D52" stroke-width="2"/><path d="M 206 40 C 212 70 210 96 204 116" fill="none" stroke="#6E5D52" stroke-width="2"/><path d="M 236 40 C 242 70 240 96 234 116" fill="none" stroke="#6E5D52" stroke-width="2"/><text x="150" y="314" font-size="15" font-weight="800" fill="#D9443F" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">겉 레이어는 조금만</text></svg></div>
+  <div class="stext">
+    <p class="eyebrow">7단계 · 겉 레이어 조금</p>
+    <h3>필요할 때만, 조금만</h3>
+    <ul><li>가볍게 원하면 겉에 레이어를 <b>무게선을 지우지 않을 만큼</b>만 더합니다.</li><li>숱이 많아 무게선이 너무 두꺼우면 질감 정리(8장)와 함께 봅니다.</li></ul>
+  </div>
+</div>
+<div class="spanel" id="sp7" hidden>
+  <div class="plate splate"><svg role="img" aria-label="거울 앞에서 고개를 바르게 하고 좌우 외곽선 높이를 확인" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340"><path d="M 24 340 C 34 272 98 254 128 246 L 172 246 C 202 254 266 272 276 340 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><path d="M 150 46 C 104 46 80 74 80 122 C 80 170 82 200 84 226 L 216 226 C 218 200 220 170 220 122 C 220 74 196 46 150 46 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="1.6"/><path d="M 130 196 L 130 250 C 140 258 160 258 170 250 L 170 196 Z" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2"/><ellipse cx="150" cy="140" rx="52" ry="68" fill="#F2E6DA" stroke="#4A4A50" stroke-width="2.2"/><path d="M 150 52 C 116 52 96 74 92 114 C 90 160 92 200 94 226 L 110 226 C 106 180 106 130 150 94 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><path d="M 150 52 C 184 52 204 74 208 114 C 210 160 208 200 206 226 L 190 226 C 194 180 194 130 150 94 Z" fill="#8C7A6E" stroke="#6E5D52" stroke-width="2.2" stroke-linejoin="round"/><line x1="40" y1="226" x2="260" y2="226" stroke="#D9443F" stroke-width="2.6"/><line x1="70" y1="190" x2="70" y2="222" stroke="#5a43ad" stroke-width="2.6" stroke-linecap="round"/><path d="M 66.1 213.9 L 70 222 L 73.9 213.9" fill="none" stroke="#5a43ad" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="230" y1="190" x2="230" y2="222" stroke="#5a43ad" stroke-width="2.6" stroke-linecap="round"/><path d="M 226.1 213.9 L 230 222 L 233.9 213.9" fill="none" stroke="#5a43ad" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="326" font-size="17" font-weight="800" fill="#D9443F" text-anchor="middle" font-family="Gothic A1,Malgun Gothic,sans-serif" paint-order="stroke" stroke="#fbf9f6" stroke-width="3">고개 바르게 · 좌우 높이</text></svg></div>
+  <div class="stext">
+    <p class="eyebrow">8단계 · 좌우 · 뒤통수 확인</p>
+    <h3>고개를 바르게 하고 봅니다</h3>
+    <ul><li>거울 앞에서 손님 <b>고개를 바르게</b> 하고 좌우 외곽선 높이를 봅니다.</li><li>뒤통수 둥근 모양과 무게선 위치, 목덜미 뻗침을 봅니다.</li><li>시간 목표: 상담부터 마무리 드라이까지 <b>30분 안팎</b>(배우는 사람 기준).</li></ul>
+  </div>
+</div>
+      <div class="snav"><button type="button" id="prev">← 이전 단계</button><button type="button" id="next">다음 단계 →</button></div>
+      <p class="note">그림의 각도와 섹션 수는 이해를 돕기 위한 예시입니다. 순서는 『현장에서 쓰는 헤어컷』 7장 7-2와 같습니다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="check"><div class="wrap">
+  <div class="shead"><span class="no">06 · 상담 · 확인</span><div><h2>자르기 전 넷, 자른 뒤 셋</h2><p>단발은 상담에서 정한 네 가지가 그대로 결과가 됩니다.</p></div></div>
+  <div class="talk">
+    <div><h3>상담에서 꼭 확인할 것</h3><ul>
+      <li><b>길이</b> — 턱선 위 / 턱선 / 턱선 아래 (손으로 짚기)</li>
+      <li><b>외곽선</b> — 앞이 길게 · 수평 · 뒤가 길게</li>
+      <li><b>목덜미</b> — 짧게 붙일지, 가릴지</li>
+      <li><b>손질</b> — 안으로 말리길 원하는지, 그냥 떨어지길 원하는지</li>
+    </ul></div>
+    <div><h3>자른 뒤 확인할 곳</h3><ul>
+      <li><b>좌우 외곽선 높이</b> — 고개를 바르게 하고 거울로</li>
+      <li><b>뒤통수 둥근 모양</b> · 무게선 위치</li>
+      <li><b>목덜미 뻗침</b></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="mistake"><div class="wrap">
+  <div class="shead"><span class="no">07 · 자주 하는 실수</span><div><h2>이렇게 보이면 여기를 봅니다</h2><p>단발은 좌우 차이가 가장 잘 보이는 커트입니다. 고칠 때는 덜 자르는 쪽으로 고칩니다.</p></div></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>이렇게 보이면</th><th>까닭</th><th>고치는 법</th></tr></thead>
+    <tbody><tr><th>좌우 길이가 다름</th><td>손님 고개가 돌아가 있었음</td><td>좌우를 자를 때마다 고개를 바르게 돌려놓고 거울로 봅니다.</td></tr><tr><th>뒤가 꺼져 보임</th><td>겉 레이어를 많이 넣어 무게선이 지워짐</td><td>레이어는 조금만. 다음 커트에서 무게선부터 다시 만듭니다.</td></tr><tr><th>뒤가 무겁거나 들려 보임</th><td>무게선이 너무 낮거나 너무 높음</td><td>무게선을 B.P 근처에 둡니다. 납작한 뒤통수는 조금 높게.</td></tr><tr><th>목덜미가 뻗침</th><td>네이프 회오리 자리를 짧게 자름</td><td>그 자리는 길이를 남겨 무게로 눌러 줍니다.</td></tr><tr><th>"생각보다 짧아요"</th><td>앞모습으로만 길이를 정함</td><td>길이를 짚을 때 거울로 옆모습까지 함께 봅니다.</td></tr></tbody>
+  </table></div>
+</div></section>
+
+<section id="talk"><div class="wrap">
+  <div class="shead"><span class="no">08 · 손님과</span><div><h2>옆모습까지 보여 주고 정합니다</h2><p>단발을 처음 하는 손님은 "생각보다 짧다"고 느끼기 쉽습니다.</p></div></div>
+  <div class="talk">
+    <div><h3>자르기 전에 하는 말</h3><p class="say">"이 길이면 옆에서 보면 여기까지 와요."</p><p class="note">턱선을 손으로 짚고, 손거울로 옆모습을 함께 보여 줍니다.<span class="chip">시율샘 확인</span></p></div>
+    <div><h3>집에서 손질하는 법</h3><ul>
+      <li>안으로 말리길 원하면 끝을 안쪽으로 감아 말립니다.</li>
+      <li>목덜미는 위에서 아래로 눌러 말려 뻗침을 줄입니다.</li>
+      <li>다음 방문 시기를 미리 정해 둡니다. 단발은 자라면 외곽선이 빨리 무너집니다.<span class="chip">시율샘 확인</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <div class="shead"><span class="no">09 · 확인 문제</span><div><h2>스스로 확인해 보세요</h2><p>먼저 답을 말해 보고, 눌러서 맞춰 봅니다.</p></div></div>
+  <div class="body"><details class="q"><summary><span class="qn">Q1</span>"보브"는 형태 이름인가요, 길이 이름인가요?</summary><p>길이 이름입니다. 대개 턱선 근처 길이를 말하고, 원랭스로 자르면 원랭스 보브, 그래쥬에이션으로 자르면 그래쥬에이션 보브라고 부릅니다.</p></details><details class="q"><summary><span class="qn">Q2</span>앞이 길고 뒤가 짧은 외곽선을 무엇이라고 하나요?</summary><p>컨케이브입니다. 뒤가 길고 앞이 짧으면 컨벡스입니다.</p></details><details class="q"><summary><span class="qn">Q3</span>그래쥬에이션 보브에서 무게선은 어디에 두나요? 너무 낮거나 높으면 어떻게 보이나요?</summary><p>B.P 근처에 둡니다. 너무 낮으면 무겁게, 너무 높으면 뒤가 들려 보입니다.</p></details><details class="q"><summary><span class="qn">Q4</span>단발에서 겉 레이어를 너무 많이 넣으면 뒤가 어떻게 보이나요?</summary><p>무게선이 지워져 뒤가 꺼져 보입니다.</p></details><details class="q"><summary><span class="qn">Q5</span>상담에서 꼭 확인할 네 가지는 무엇인가요?</summary><p>길이, 외곽선, 목덜미, 손질입니다.</p></details><details class="q"><summary><span class="qn">Q6</span>목덜미에 회오리가 있는 손님은 어떻게 자르나요?</summary><p>그 자리는 너무 짧게 자르지 않고 길이를 남겨 무게로 눌러 줍니다.</p></details></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>단발 특강 노트</b> — 시율당 당주 정시율(시율샘) · 시율당 詩燏堂 헤어공방 · @siyul_hair</p>
+  <p>테스트판 2026-12-15 · 노란 「시율샘 확인」 표시는 당주 기준으로 채울 곳입니다. 용어와 순서는 『현장에서 쓰는 헤어컷』 2 · 4 · 5 · 6 · 7장과 같습니다.</p>
+</div></footer>
+
+<script>
+(function () {
+  var n = 8, cur = 0;
+  function show(i) {
+    cur = (i + n) % n;
+    for (var k = 0; k < n; k++) {
+      document.getElementById("sp" + k).hidden = k !== cur;
+      var b = document.getElementById("sbtn" + k);
+      if (k === cur) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    }
+  }
+  document.querySelectorAll(".sbtn").forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
+  document.getElementById("prev").addEventListener("click", function () { show(cur - 1); });
+  document.getElementById("next").addEventListener("click", function () { show(cur + 1); });
+  show(0);
+})();
+</script>
+
+<script data-goatcounter="https://siyuldang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+</body></html>
