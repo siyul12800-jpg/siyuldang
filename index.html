@@ -214,6 +214,24 @@ a.d-who{text-decoration:none;color:inherit;position:relative}
 .btn.line{background:#fff;color:var(--main);border:1.5px solid var(--lav)}
 .fb-qr{display:flex;gap:14px;align-items:center;margin-top:8px}.fb-qr img{border-radius:10px;background:#fff;padding:4px}.fb-qr p{font-size:14px}
 @media(max-width:860px){.fb{grid-template-columns:1fr}.fb-qr{display:none}.fb-btns .btn{flex:1 1 100%;text-align:center}}
+.sl-head{display:flex;align-items:center;gap:20px;margin-bottom:28px}
+.sl-head img{flex:none;width:96px;height:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px}
+.sl-head h2{margin:0 0 4px}.sl-head p{color:var(--sub);font-size:15.5px;word-break:keep-all}
+.sl-story{max-width:640px;word-break:keep-all;margin-bottom:30px}
+.sl-story h3{font-family:"Gowun Batang",serif;font-size:21px;color:var(--deep);margin:26px 0 10px;padding-left:12px;border-left:3px solid var(--lav)}
+.sl-story h3:first-child{margin-top:0}
+.sl-story p{font-size:17px;line-height:1.85;color:var(--text);margin:0 0 10px}
+.sl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px}
+.sl-c{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--deep);word-break:keep-all;transition:transform .15s,border-color .15s}
+.sl-c:hover{transform:translateY(-2px);border-color:var(--lav)}
+.sl-c svg{width:28px;height:28px;fill:none;stroke:var(--main);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.sl-c b{font-size:17.5px}.sl-c small{font-size:14px;color:var(--sub)}
+.sl-book{background:var(--deep);border:0;color:#fff}.sl-book svg{stroke:var(--lav)}.sl-book small{color:#CFC7F2}
+.sl-port{background:linear-gradient(135deg,#F1ECFC,#E3DAFB);border-color:var(--lav)}
+.ba{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.ba i{font-style:normal;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;color:var(--sub)}
+.ba i:last-child{background:var(--main);color:#fff}.ba em{font-style:normal;color:var(--main);font-weight:700}
+@media(max-width:860px){.sl-head img{width:72px}.sl-story p{font-size:16px}.sl-c{padding:16px}.sl-c b{font-size:16px}}
 </style></head><body>
 
 <div class="app">
@@ -389,16 +407,23 @@ a.d-who{text-decoration:none;color:inherit;position:relative}
 
 <section class="panel" id="salon" hidden><div class="page">
 <a class="back" href="#home">← 처음으로</a>
-<div class="salon">
-<img src="images/hairmagician-logo.png" alt="헤어마법사 시율샘작업실 로고" width="598" height="640">
-<div>
-<h2>헤어마법사 미용실</h2>
-<p class="lead" style="margin-bottom:14px">헤어마법사라는 이름은 제가 지은 게 아닙니다. 예전 미용실에서 손님들이 "머리하고 나면 치유받은 것 같다", "집에서 손질이 편하다"고 하셨고, 손님들과의 단톡방 이름이 어느새 헤어마법사가 됐습니다. 좋아하는 보라색 달을 찾다 마녀가 어울려 로고가 됐습니다.</p>
-<p class="lead" style="margin-bottom:14px">2024년 8월, 순천 주암에 혼자 운영하는 미용실로 문을 열었습니다. 상담부터 시술까지 한 사람이 끝까지 봅니다.</p>
-<p>전남광주 순천시 주암면 동주로 2052-4 1층</p>
-<p style="color:var(--sub)">예약은 네이버 예약, 시술 문의는 네이버 톡톡으로 받습니다.</p>
-<div class="btns"><a class="btn fill" href="https://booking.naver.com/booking/13/bizes/1297070" target="_blank" rel="noopener" data-goatcounter-click="예약-네이버">네이버로 예약하기</a><a class="btn line" href="https://naver.me/GntwUkFv" target="_blank" rel="noopener" data-goatcounter-click="지도-네이버">지도·길찾기</a><a class="btn line" href="https://talk.naver.com/profile/w5vu30" target="_blank" rel="noopener" data-goatcounter-click="문의-톡톡">네이버 톡톡 문의</a><a class="btn line" href="https://portfolio-4e63d0.netlify.app/" target="_blank" rel="noopener" data-goatcounter-click="외부-portfolio-4e63d0">시술 사례 보기</a></div>
-</div></div>
+<div class="sl-head"><img src="images/hairmagician-logo.png" alt="헤어마법사 시율샘작업실 로고" width="598" height="640"><div><h2>헤어마법사 미용실</h2><p>순천 주암 · 1인 예약제 미용실 · 2024년 8월 개업</p></div></div>
+<div class="sl-story">
+<h3>이름은 손님들이 지어 주셨습니다</h3>
+<p>예전 미용실에서 손님들이 말씀하셨습니다.</p>
+<p>"머리하고 나면 치유받은 것 같아요."<br>"집에서 손질이 편해요."</p>
+<p>그렇게 손님들과의 단톡방 이름이 어느새 헤어마법사가 됐습니다. 좋아하는 보라색 달을 찾다 마녀가 어울려 로고가 됐습니다.</p>
+<h3>한 사람이 끝까지 봅니다</h3>
+<p>2024년 8월, 순천 주암에 혼자 운영하는 미용실로 문을 열었습니다.</p>
+<p>상담부터 시술까지, 처음 만난 사람이 마지막까지 봅니다.</p>
+</div>
+<div class="sl-grid">
+<a class="sl-c sl-book" href="https://booking.naver.com/booking/13/bizes/1297070" target="_blank" rel="noopener" data-goatcounter-click="예약-네이버"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><b>네이버로 예약하기</b><small>원하는 날짜와 시간 바로 선택</small></a>
+<a class="sl-c sl-port" href="https://portfolio-4e63d0.netlify.app/" target="_blank" rel="noopener" data-goatcounter-click="외부-portfolio-4e63d0"><span class="ba" aria-hidden="true"><i>Before</i><em>→</em><i>After</i></span><b>시술 사례 포트폴리오</b><small>고민에서 결과까지, 실제 손님 사례</small></a>
+<a class="sl-c" href="https://naver.me/GntwUkFv" target="_blank" rel="noopener" data-goatcounter-click="지도-네이버"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><b>지도 · 길찾기</b><small>주암면 동주로 <span style="white-space:nowrap">2052-4,</span> 1층</small></a>
+<a class="sl-c" href="https://talk.naver.com/profile/w5vu30" target="_blank" rel="noopener" data-goatcounter-click="문의-톡톡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/></svg><b>네이버 톡톡 문의</b><small>시술·가격 문의</small></a>
+</div>
+<p class="note">전남광주 순천시 주암면 동주로 <span style="white-space:nowrap">2052-4</span> 1층. 예약은 네이버 예약, 시술 문의는 네이버 톡톡으로 받습니다.</p>
 </div></section>
 
 <section class="panel" id="contact" hidden><div class="page">
