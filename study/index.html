@@ -289,7 +289,7 @@ function libView(){
   if(!keys.length)return h+'<div class="empty">아직 올라온 자료가 없어요.</div>';
   return h+keys.map(function(g){return '<h2 style="font-size:17px">'+esc(g)+'</h2>'+groups[g].map(function(x){
     var img=/\.(png|jpe?g|webp|gif)$/i.test(x.url||'');
-    return '<div class="card"><div class="item"><div class="top"><b>'+esc(x.title)+'</b><span class="badge">'+esc(x.field||'공통')+'</span></div>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'</div>'+(img?'<img src="'+esc(x.url)+'" alt="'+esc(x.title)+'" style="width:100%;border-radius:12px;margin-top:10px;border:1px solid var(--line)" loading="lazy">':'')+'<div class="row"><a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;font-weight:600;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--deep);color:#fff">'+(img?'크게 보기':'열기')+'</a></div></div>';}).join('');}).join('');
+    return '<div class="card"><div class="item"><div class="top"><b>'+esc(x.title)+'</b><span class="badge">'+esc(x.field||'공통')+'</span></div>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'</div>'+(img?'<img src="'+esc(x.url)+'" alt="'+esc(x.title)+'" style="width:100%;border-radius:12px;margin-top:10px;border:1px solid var(--line)" loading="lazy">':'')+'<div class="row"><a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;font-weight:600;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--deep);color:#fff" data-goatcounter-click="열기-'+esc(x.url)+'">'+(img?'크게 보기':'열기')+'</a></div></div>';}).join('');}).join('');
 }
 function moreView(){
   var h='<h2>내 정보</h2><div class="card"><div>'+esc(db.me.name||'(이름 없음)')+' · '+db.me.field+' · '+COURSES[db.me.course]+'</div><div class="row"><button class="small" id="reset">분야·과정 다시 고르기</button></div></div>';
@@ -452,5 +452,6 @@ function restore(){
 render();
 })();
 </script>
+<script data-goatcounter="https://siyuldang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
