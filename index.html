@@ -200,6 +200,20 @@ img.cov{object-fit:cover}
 a.d-who{text-decoration:none;color:inherit;position:relative}
 .d-go{margin-left:auto;font-size:13px;font-weight:700;color:var(--main);background:var(--pale);padding:4px 10px;border-radius:999px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.tile,.menu a{transition:none}a.tile:hover{transform:none}}
+.fb{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
+.fb-c{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;word-break:keep-all}
+.fb-c em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--main)}
+.fb-c h3{font-size:22px}.fb-c p{font-size:16px;color:var(--sub)}
+.fb-c>.btn{align-self:flex-start;margin-top:auto}
+.fb-c.pro{background:var(--pale);border-color:var(--lav)}
+.fb-step{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:8px;counter-reset:s}
+.fb-step li{counter-increment:s;position:relative;padding-left:34px;font-size:15.5px;color:var(--deep);word-break:keep-all}
+.fb-step li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--main);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.fb-step b{margin-right:6px}
+.fb-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btn.line{background:#fff;color:var(--main);border:1.5px solid var(--lav)}
+.fb-qr{display:flex;gap:14px;align-items:center;margin-top:8px}.fb-qr img{border-radius:10px;background:#fff;padding:4px}.fb-qr p{font-size:14px}
+@media(max-width:860px){.fb{grid-template-columns:1fr}.fb-qr{display:none}.fb-btns .btn{flex:1 1 100%;text-align:center}}
 </style></head><body>
 
 <div class="app">
@@ -304,12 +318,20 @@ a.d-who{text-decoration:none;color:inherit;position:relative}
 <section class="panel" id="balance" hidden><div class="page">
 <a class="back" href="#home">← 처음으로</a>
 <h2>5 Balance</h2>
-<p class="lead">타고난 결을 헤어, 컬러, 아로마의 방향으로 읽는 시율당의 상담 방식입니다.</p>
-<ul class="rows">
+<p class="lead">생년월일로 읽는 타고난 결을 헤어, 컬러, 아로마의 방향으로 바꿔 드립니다.</p>
+<div class="fb">
+<div class="fb-c"><em>무료 · 3분</em><h3>무료 이미지 진단</h3><p>생년월일시를 넣으면 나에게 어울리는 헤어 이미지의 방향이 바로 나옵니다.</p><a class="btn fill" href="https://hair-magician-5281ba.netlify.app/" target="_blank" rel="noopener" data-goatcounter-click="5b-무료진단">무료로 진단하기</a></div>
+<div class="fb-c pro"><em>정밀결과지 · 3,900원</em><h3>정밀결과지</h3><p>왜 그 헤어와 컬러가 어울리는지까지. 길이·분위기·컬러, 아로마 블렌딩 방향을 담아 시율당 당주가 직접 정리해 보내드립니다.</p>
+<ol class="fb-step"><li><b>결제</b>아래 버튼으로 카카오페이 3,900원 결제</li><li><b>정보 보내기</b>카카오톡으로 이름 · 생년월일 · 태어난 시간 · 성별</li><li><b>받기</b>정밀결과지를 카카오톡으로 보내드립니다</li></ol>
+<div class="fb-btns"><a class="btn fill" href="https://qr.kakaopay.com/Ej8Q4q4bZ79e09205" target="_blank" rel="noopener" data-goatcounter-click="5b-결제-3900">카카오페이로 3,900원 결제</a><a class="btn line" href="https://open.kakao.com/o/scD6xo1i" target="_blank" rel="noopener" data-goatcounter-click="5b-정보보내기">카카오톡으로 정보 보내기</a></div>
+<div class="fb-qr"><img src="images/pay-3900-qr.png" alt="카카오페이 3,900원 결제 QR" width="120" height="120"><p>PC에서는 카카오페이가 바로 열리지 않습니다. 폰 카메라로 QR을 찍어 결제해 주세요.</p></div>
+</div>
+</div>
+<ul class="rows" style="margin-top:14px">
 <li><h3>오행 이미지 한눈에 가이드</h3><p>목, 화, 토, 금, 수. 다섯 가지 결의 이미지 방향.</p><a class="state" href="https://5balance-study.netlify.app/" target="_blank" rel="noopener" data-goatcounter-click="외부-5balance-study">가이드 보기</a></li>
-<li><h3>미용인 상담 교육</h3><p>오행을 상담 도구로 쓰는 방법.</p><span class="state wait">준비 중</span></li>
+<li><h3>미용인 상담 교육</h3><p>오행을 상담 도구로 쓰는 방법. 2027년 1월 모집.</p><span class="state wait">준비 중</span></li>
 </ul>
-<p class="note">오행은 전통적인 상징과 해석의 체계로 소개합니다. 성격 진단이나 의학적 진단이 아닙니다.</p>
+<p class="note">명리학은 전통적인 상징과 해석의 체계입니다. 성격 진단이나 의학적 진단이 아닙니다. 실제 헤어 디자인은 얼굴형 · 모질 · 현재 길이를 보고 매장 상담에서 완성합니다.</p>
 </div></section>
 
 <section class="panel" id="library" hidden><div class="page">
