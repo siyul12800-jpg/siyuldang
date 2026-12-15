@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고객기록노트 · 시율당</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#2E2650;--main:#5B4FA8;--lav:#B5A8EE;--soft:#EEEBFC;--bg:#FBF8F1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:560px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:24px;margin:4px 0 2px}h2{font-size:20px;margin:0 0 8px}h3{font-size:18px;margin:22px 0 8px}
+p{margin:0 0 10px}
+.card{background:#fff;border:1px solid var(--lav);border-radius:14px;padding:14px;margin-top:10px}
+button,.filebtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:inherit;font-size:17px;font-weight:700;line-height:1.4;cursor:pointer;padding:8px 12px;margin-top:10px}
+button.line,.filebtn{background:#fff;color:var(--ink);border-color:var(--lav)}
+button.item{display:block;text-align:left;background:#fff;color:var(--ink);border-color:var(--lav);font-weight:400}
+label{display:block;font-weight:700;margin-top:12px}
+input,textarea{width:100%;min-width:0;border:1px solid var(--lav);border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:10px;min-height:48px}
+textarea{min-height:76px}
+dialog{width:min(560px,calc(100% - 20px));border:1px solid var(--lav);border-radius:16px;padding:18px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(46,38,80,.45)}
+.sub{font-size:16px}
+.warn{background:var(--soft);border-radius:12px;padding:12px;margin-top:10px;font-size:16px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+pre{white-space:pre-wrap;font:inherit;margin:6px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>고객기록노트</h1>
+<p class="sub">기록은 이 기기에만 저장됩니다. 일주일에 한 번 백업하세요.</p>
+
+<section id="list">
+  <button type="button" id="addC">＋ 손님 추가</button>
+  <label for="q">손님 찾기</label>
+  <input id="q" type="search" placeholder="이름이나 뒤 4자리">
+  <div id="items"></div>
+  <h3>백업</h3>
+  <button type="button" class="line" id="backup">백업 파일 저장</button>
+  <label class="filebtn" for="restore">백업 파일 불러오기</label>
+  <input id="restore" type="file" accept=".json,application/json" hidden>
+</section>
+
+<section id="detail" hidden>
+  <button type="button" class="line" id="back">← 손님 목록</button>
+  <div class="card" id="info"></div>
+  <button type="button" id="addV">＋ 방문 기록</button>
+  <h3>방문 기록</h3>
+  <div id="visits"></div>
+  <div class="row"><button type="button" class="line" id="editC">손님 정보 고치기</button><button type="button" class="line" id="delC">손님 지우기</button></div>
+</section>
+</main>
+
+<dialog id="dc">
+  <form id="fc">
+    <h2 id="tc">손님 추가</h2>
+    <label for="cname">이름 또는 별칭</label><input id="cname" required maxlength="30">
+    <label for="ctel">전화번호 뒤 4자리 (안 적어도 됨)</label><input id="ctel" inputmode="numeric" maxlength="4" pattern="[0-9]{4}">
+    <label for="cwarn">주의 메모 (손님이 말한 그대로)</label><textarea id="cwarn" placeholder="예: 염색약에 가려운 적 있다고 하심"></textarea>
+    <button type="submit">저장</button><button type="button" class="line" data-close>닫기</button>
+  </form>
+</dialog>
+
+<dialog id="dv">
+  <form id="fv">
+    <h2 id="tv">방문 기록</h2>
+    <label for="vdate">날짜</label><input id="vdate" type="date" required>
+    <label for="vmenu">시술</label><input id="vmenu" required maxlength="60">
+    <label for="vprice">결제 금액 (원, 안 적어도 됨)</label><input id="vprice" type="number" inputmode="numeric" min="0" step="1">
+    <label for="vprod">쓴 제품 · 배합</label><textarea id="vprod"></textarea>
+    <label for="vmemo">결과 메모</label><textarea id="vmemo"></textarea>
+    <label for="vnext">다음에 바꿀 점</label><textarea id="vnext"></textarea>
+    <button type="submit">저장</button><button type="button" class="line" data-close>닫기</button>
+  </form>
+</dialog>
+
+<script>
+var KEY='siyuldang_customer_v1';
+var $=function(id){return document.getElementById(id)};
+var data={customers:[]},cur=null,editC=null,editV=null,broken=false;
+
+function str(v){return typeof v==='string'?v:''}
+function clean(o){
+  if(!o||!Array.isArray(o.customers))throw 0;
+  return {customers:o.customers.map(function(c){
+    if(!c||!str(c.id)||!str(c.name)||!Array.isArray(c.visits))throw 0;
+    return {id:c.id,name:c.name,tel:str(c.tel).slice(-4),warn:str(c.warn),visits:c.visits.map(function(v){
+      if(!v||!str(v.id)||!/^\d{4}-\d{2}-\d{2}$/.test(v.date))throw 0;
+      var p=Number(v.price);
+      return {id:v.id,date:v.date,menu:str(v.menu),price:p>0?p:0,prod:str(v.prod),memo:str(v.memo),next:str(v.next)};
+    })};
+  })};
+}
+try{var raw=localStorage.getItem(KEY);if(raw)data=clean(JSON.parse(raw))}catch(e){broken=true}
+
+function save(){
+  if(broken){alert('저장된 기록을 읽지 못해 덮어쓰지 않았어요. 백업 파일을 불러와 주세요.');return false}
+  try{localStorage.setItem(KEY,JSON.stringify(data));return true}
+  catch(e){alert('저장하지 못했어요. 백업 파일을 저장해 두세요.');return false}
+}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function won(n){return n.toLocaleString('ko-KR')+'원'}
+function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function sorted(c){return c.visits.slice().sort(function(a,b){return b.date.localeCompare(a.date)})}
+function find(){return data.customers.filter(function(c){return c.id===cur})[0]}
+
+function render(){
+  var c=find();
+  $('list').hidden=!!c;$('detail').hidden=!c;
+  if(!c){
+    var q=$('q').value.trim(),box=$('items');box.textContent='';
+    var rows=data.customers.filter(function(x){return !q||x.name.indexOf(q)>-1||x.tel.indexOf(q)>-1});
+    rows.sort(function(a,b){return a.name.localeCompare(b.name,'ko')});
+    rows.forEach(function(x){
+      var v=sorted(x),b=el('button',undefined,'item');b.type='button';
+      b.appendChild(el('b',x.name+(x.tel?' ('+x.tel+')':'')));
+      b.appendChild(el('div',v.length?'마지막 '+v[0].date+' · '+v.length+'번 방문':'방문 기록 없음','sub'));
+      b.onclick=function(){cur=x.id;render();scrollTo(0,0)};
+      box.appendChild(b);
+    });
+    if(!rows.length)box.appendChild(el('p',data.customers.length?'찾는 손님이 없어요.':'아직 손님이 없어요. 가짜 이름으로 먼저 해 보세요.','warn'));
+    return;
+  }
+  var vs=sorted(c),info=$('info');info.textContent='';
+  info.appendChild(el('h2',c.name+(c.tel?' ('+c.tel+')':'')));
+  if(vs.length){
+    info.appendChild(el('p','첫 방문 '+vs[vs.length-1].date+' · 마지막 '+vs[0].date));
+    info.appendChild(el('p','방문 '+vs.length+'번 · 총 결제 '+won(vs.reduce(function(s,v){return s+v.price},0))));
+  }else info.appendChild(el('p','방문 기록 없음'));
+  if(c.warn)info.appendChild(el('div','주의: '+c.warn,'warn'));
+  var box=$('visits');box.textContent='';
+  vs.forEach(function(v){
+    var d=el('div',undefined,'card');
+    d.appendChild(el('b',v.date+' · '+v.menu+(v.price?' · '+won(v.price):'')));
+    if(v.prod)d.appendChild(el('pre','제품·배합: '+v.prod));
+    if(v.memo)d.appendChild(el('pre','결과: '+v.memo));
+    if(v.next)d.appendChild(el('pre','다음에: '+v.next));
+    var r=el('div',undefined,'row'),e=el('button','고치기','line'),x=el('button','지우기','line');e.type=x.type='button';
+    e.onclick=function(){openV(v)};
+    x.onclick=function(){if(confirm(v.date+' '+v.menu+' 기록을 지울까요?')){var k=c.visits;c.visits=k.filter(function(y){return y.id!==v.id});if(!save())c.visits=k;render()}};
+    r.appendChild(e);r.appendChild(x);d.appendChild(r);box.appendChild(d);
+  });
+}
+function openC(c){
+  editC=c?c.id:null;$('tc').textContent=c?'손님 정보 고치기':'손님 추가';
+  $('cname').value=c?c.name:'';$('ctel').value=c?c.tel:'';$('cwarn').value=c?c.warn:'';
+  $('dc').showModal();
+}
+function openV(v){
+  editV=v?v.id:null;$('tv').textContent=v?'방문 기록 고치기':'방문 기록';
+  $('vdate').value=v?v.date:today();$('vmenu').value=v?v.menu:'';$('vprice').value=v&&v.price?v.price:'';
+  $('vprod').value=v?v.prod:'';$('vmemo').value=v?v.memo:'';$('vnext').value=v?v.next:'';
+  $('dv').showModal();
+}
+$('fc').onsubmit=function(e){
+  e.preventDefault();
+  var name=$('cname').value.trim(),tel=$('ctel').value.trim();
+  if(!name){alert('이름이나 별칭을 적어 주세요.');return}
+  if(data.customers.some(function(c){return c.id!==editC&&c.name===name&&c.tel===tel})&&!confirm('같은 이름의 손님이 있어요. 그래도 저장할까요?'))return;
+  var before=JSON.stringify(data),c;
+  if(editC){c=data.customers.filter(function(x){return x.id===editC})[0]}
+  else{c={id:id(),visits:[]};data.customers.push(c)}
+  c.name=name;c.tel=tel;c.warn=$('cwarn').value.trim();
+  if(!save()){data=JSON.parse(before);return}
+  cur=c.id;$('dc').close();render();
+};
+$('fv').onsubmit=function(e){
+  e.preventDefault();
+  if(!$('vmenu').value.trim()){alert('시술을 적어 주세요.');return}
+  var c=find(),before=JSON.stringify(data),v;
+  if(editV){v=c.visits.filter(function(x){return x.id===editV})[0]}
+  else{v={id:id()};c.visits.push(v)}
+  v.date=$('vdate').value;v.menu=$('vmenu').value.trim();v.price=Number($('vprice').value)||0;
+  v.prod=$('vprod').value.trim();v.memo=$('vmemo').value.trim();v.next=$('vnext').value.trim();
+  if(!save()){data=JSON.parse(before);return}
+  $('dv').close();render();
+};
+document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+$('addC').onclick=function(){openC(null)};
+$('editC').onclick=function(){openC(find())};
+$('addV').onclick=function(){openV(null)};
+$('back').onclick=function(){cur=null;render()};
+$('q').oninput=render;
+$('delC').onclick=function(){
+  var c=find();
+  if(!confirm(c.name+' 손님과 방문 기록을 모두 지울까요? 되돌릴 수 없어요.'))return;
+  var k=data.customers;data.customers=k.filter(function(x){return x.id!==c.id});
+  if(!save()){data.customers=k;return}
+  cur=null;render();
+};
+$('backup').onclick=function(){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  a.download='고객기록_백업_'+today()+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+};
+$('restore').onchange=function(){
+  var f=this.files[0],input=this;if(!f)return;
+  f.text().then(function(t){
+    var next=clean(JSON.parse(t));
+    if(!confirm('지금 기록을 지우고 백업(손님 '+next.customers.length+'명)으로 바꿀까요?'))return;
+    var old=data,was=broken;data=next;broken=false;
+    if(!save()){data=old;broken=was;return}
+    cur=null;render();alert('불러왔어요.');
+  }).catch(function(){alert('이 앱의 백업 파일이 아니에요.')}).then(function(){input.value=''});
+};
+render();
+if(broken)alert('저장된 기록을 읽지 못했어요. 지우지 않았으니 백업 파일을 불러와 주세요.');
+</script>
+</body>
+</html>
