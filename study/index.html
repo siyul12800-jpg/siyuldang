@@ -298,7 +298,7 @@ function moreView(){
   }
   h+='<h2>과제 목록</h2><div class="card"><div class="note">'+db.tasks.map(function(t){return esc(t.n)+(t.m?'('+t.m+'분)':'');}).join(' · ')+'</div><div class="row"><button class="small" id="editTasks2">고치기</button></div></div>';
   h+='<h2>백업 · 복원</h2><div class="card"><p class="note" style="margin-top:0">기록과 사진은 이 폰 브라우저에만 저장돼요. 백업 파일에 사진도 같이 들어가요. 인터넷 기록을 지우거나 폰을 바꾸면 사라지니 한 달에 한 번 백업하세요.</p><div class="row"><button class="small" id="bk">백업 파일 저장</button><button class="small" id="rs">백업에서 복원</button></div><input id="rsFile" type="file" accept=".json,application/json" hidden></div>';
-  h+='<p class="note" style="text-align:center;margin-top:24px">시율당 詩燏堂 헤어공방 · 미용 공부노트</p>';
+  h+='<p class="note" style="text-align:center;margin-top:24px">시율당 詩燏堂 미용공방 · 미용 공부노트</p>';
   return h;
 }
 
