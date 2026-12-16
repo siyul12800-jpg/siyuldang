@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>시율당 미용 공부노트</title>
 <meta name="description" content="미용 학생·인턴을 위한 연습 기록, 궁금증 노트, 인턴 일지">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5F52A4">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="공부노트">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +78,11 @@ dialog::backdrop{background:rgba(29,25,40,.45)}
 .cmp figcaption{font-size:13px;color:var(--mute);text-align:center}
 #dView{background:#000;padding:10px;border-radius:16px;margin:auto;max-width:96vw}
 #dView img{max-width:100%;max-height:80vh;display:block;margin:auto}
+#inst{margin:10px 12px 0;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--lav);font-size:14px;line-height:1.55;color:var(--ink)}
+#inst b{color:var(--deep)}
+#inst .ir{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#inst .ir button,#inst .ir a{min-height:0;padding:8px 12px;border-radius:10px;font-size:14px;border:1px solid var(--main);background:#fff;color:var(--main);text-decoration:none;cursor:pointer}
+#inst .ir .go{background:var(--main);color:#fff}
 </style>
 </head>
 <body>
@@ -78,6 +90,7 @@ dialog::backdrop{background:rgba(29,25,40,.45)}
   <h1 id="hTitle">시율당 미용 공부노트</h1>
   <div class="sub" id="hSub">연습은 기록해야 실력이 보여요</div>
 </header>
+<div id="inst" class="hidden"></div>
 <main id="view"></main>
 
 <nav class="nav" id="nav">
@@ -452,6 +465,35 @@ function restore(){
   r.readAsText(f);this.value='';
 }
 render();
+})();
+</script>
+<script>
+/* 앱으로 깔기 안내 — 깔린 앱에서는 안 보임. 학생 기록은 건드리지 않음 */
+(function(){
+  if('serviceWorker' in navigator) window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+  var box=document.getElementById('inst'), ua=navigator.userAgent||'', HIDE='sydInstallHide';
+  var installed=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(installed) return;
+  var kakao=/KAKAOTALK/i.test(ua), inapp=kakao||/Instagram|NAVER|FBAN|FBAV|Line\//i.test(ua);
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var deferred=null;
+  function show(html){ box.innerHTML=html; box.classList.remove('hidden');
+    var c=document.getElementById('instClose'); if(c) c.onclick=function(){ try{localStorage.setItem(HIDE,'1');}catch(e){} box.classList.add('hidden'); };
+    var g=document.getElementById('instGo'); if(g) g.onclick=function(){ if(!deferred) return; deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; box.classList.add('hidden'); }); };
+  }
+  if(inapp){
+    var ext=kakao?'<a class="go" href="kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)+'">'+(ios?'사파리로 열기':'크롬으로 열기')+'</a>':'';
+    show('<b>지금은 '+(kakao?'카톡':'앱')+' 안에서 열렸어요.</b><br>여기서 적으면 기록이 사라질 수 있어요. '+(ios?'사파리':'크롬')+'으로 열어서 앱으로 깔고 써 주세요.'
+      +(kakao?'':'<br>오른쪽 위 메뉴 → "다른 브라우저로 열기"')+'<div class="ir">'+ext+'</div>');
+    return; // 카톡 안에서는 닫기 버튼 없이 늘 보이게
+  }
+  try{ if(localStorage.getItem(HIDE)==='1') return; }catch(e){}
+  var close='<button id="instClose">닫기</button>';
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e;
+    show('<b>공부노트를 앱으로 깔아 두세요.</b><br>홈 화면 아이콘으로 열면 기록이 한곳에 모여요.<div class="ir"><button class="go" id="instGo">앱으로 깔기</button>'+close+'</div>'); });
+  window.addEventListener('appinstalled',function(){ box.classList.add('hidden'); });
+  if(ios) show('<b>공부노트를 앱으로 깔아 두세요.</b><br>사파리 아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b>.<br>깐 다음에는 홈 화면 아이콘으로만 열어 주세요. 사파리에서 적은 기록은 앱으로 넘어가지 않아요.<div class="ir">'+close+'</div>');
+  else setTimeout(function(){ if(!deferred && box.classList.contains('hidden')) show('<b>공부노트를 앱으로 깔아 두세요.</b><br>브라우저 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>).<div class="ir">'+close+'</div>'); },2500);
 })();
 </script>
 <script data-goatcounter="https://siyuldang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

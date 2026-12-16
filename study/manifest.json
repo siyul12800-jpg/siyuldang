@@ -1,0 +1,15 @@
+{
+  "name": "시율당 미용 공부노트",
+  "short_name": "공부노트",
+  "description": "미용 학생·인턴을 위한 연습 기록, 궁금증 노트, 인턴 일지",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDF7FF",
+  "theme_color": "#5F52A4",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
