@@ -227,7 +227,7 @@ function renderWelcome(){
 }
 
 /* 화면 */
-function go(t){tab=t;[].forEach.call($('nav').children,function(b){b.classList.toggle('on',b.dataset.tab===t);});render();window.scrollTo(0,0);}
+function go(t){tab=t;try{sessionStorage.setItem('sydTab',t);}catch(e){}[].forEach.call($('nav').children,function(b){b.classList.toggle('on',b.dataset.tab===t);});render();window.scrollTo(0,0);}
 $('nav').onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.tab);};
 
 function hm(m){return m<60?m+'분':(Math.round(m/60*10)/10)+'시간';}
@@ -464,7 +464,9 @@ function restore(){
   r.onload=function(){try{var raw=JSON.parse(r.result),d=raw.db||raw,imgs=raw.imgs||{};if(!d||!d.pr||!d.ask||!d.intern)throw 0;if(!confirm('지금 기록을 이 백업으로 바꿀까요?'))return;db=d;save();Promise.all(Object.keys(imgs).map(function(k){return imgPut(k,imgs[k]);})).then(function(){go('home');alert('복원했어요.');});}catch(e){alert('백업 파일이 아니에요.');}};
   r.readAsText(f);this.value='';
 }
-render();
+/* 새로고침(아래로 당기기)해도 보던 화면 그대로. 창을 닫으면 잊고 홈부터 */
+var lastTab=null;try{lastTab=sessionStorage.getItem('sydTab');}catch(e){}
+if(lastTab&&lastTab!=='home'&&[].some.call($('nav').children,function(b){return b.dataset.tab===lastTab;}))go(lastTab);else render();
 })();
 </script>
 <script>

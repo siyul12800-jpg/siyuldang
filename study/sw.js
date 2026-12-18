@@ -1,6 +1,6 @@
 /* 시율당 미용 공부노트 — 앱으로 깔리게 하고, 인터넷이 약해도 열리게 한다.
    새 버전은 인터넷이 되면 먼저 받아 온다(화면 파일). 학생 기록은 건드리지 않는다. */
-const CACHE = 'syd-study-v1';
+const CACHE = 'syd-study-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
