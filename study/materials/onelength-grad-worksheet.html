@@ -1,0 +1,90 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원랭스 · 그래쥬에이션 실습지 — 입시반</title>
+<style>
+:root { --ink:#24212b; --muted:#625d6e; --line:#cfcad8; --accent:#5a43ad; --soft:#ebe6f8; --chip-bg:#fff0c2; --chip-fg:#6f5300; }
+* { box-sizing:border-box; }
+body { margin:0; background:#eceaf1; color:var(--ink); font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:13.5px; line-height:1.55; word-break:keep-all; }
+.bar { max-width:210mm; margin:16px auto 0; display:flex; gap:10px; align-items:center; justify-content:space-between; padding:0 8px; }
+.bar a { color:var(--accent); }
+.bar button { font:inherit; padding:8px 16px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+.page { width:210mm; min-height:297mm; margin:16px auto; background:#fff; padding:14mm 14mm 12mm; box-shadow:0 1px 6px rgba(0,0,0,.12); display:flex; flex-direction:column; }
+h1 { font-family:"Gothic A1","Malgun Gothic",sans-serif; font-size:24px; font-weight:900; margin:0; }
+h1 em { font-style:normal; color:var(--accent); }
+h2 { font-family:"Gothic A1","Malgun Gothic",sans-serif; font-size:16px; font-weight:800; margin:14px 0 6px; color:var(--accent); }
+.eb { font-size:11px; letter-spacing:.1em; color:var(--accent); font-weight:600; }
+.who { display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:8px; margin-top:10px; }
+.who div { border-bottom:1px solid var(--ink); padding:4px 2px; color:var(--muted); font-size:12px; }
+.task { margin:6px 0 0; padding-left:1.2em; } .task li { margin:2px 0; }
+.heads { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:6px; }
+.heads figure { margin:0; border:1px solid var(--line); border-radius:8px; padding:6px; }
+.heads figcaption { text-align:center; font-size:12px; font-weight:700; margin-top:4px; }
+.lines { border-top:1px solid var(--line); }
+.lines div { border-bottom:1px solid var(--line); height:26px; }
+.q { margin:6px 0 0; } .q b { color:var(--accent); }
+table { width:100%; border-collapse:collapse; margin-top:4px; }
+th,td { border:1px solid var(--line); padding:4px 7px; vertical-align:top; text-align:left; }
+th { background:var(--soft); font-size:12px; }
+td.n { width:26px; text-align:center; font-weight:800; color:var(--accent); }
+td span { display:block; color:var(--muted); font-size:11.5px; }
+td.ck { width:92px; white-space:nowrap; text-align:center; letter-spacing:.1em; color:var(--muted); }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.box { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+ul.cb { list-style:none; padding:0; margin:0; } ul.cb li::before { content:"□ "; color:var(--accent); font-weight:700; } ul.cb li { margin:3px 0; }
+.chip { display:inline-block; font-size:10.5px; font-weight:600; background:var(--chip-bg); color:var(--chip-fg); padding:0 6px; border-radius:4px; margin-left:4px; vertical-align:1px; }
+.foot { margin-top:auto; padding-top:8px; font-size:10.5px; color:var(--muted); border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; }
+.tall { height:70px; flex:none; }
+@media print { body { background:#fff; } .bar { display:none; } .page { margin:0; box-shadow:none; width:auto; min-height:auto; height:297mm; page-break-after:always; } @page { size:A4; margin:0; } }
+@media screen and (max-width:820px) { .page { width:auto; min-height:0; margin:10px; padding:16px; } .heads,.two,.who { grid-template-columns:1fr; } .heads figure { max-width:300px; } }
+.pick { margin:6px 0 0; } .pick span { display:inline-block; margin-right:14px; } .pick span::before { content:"□ "; color:var(--accent); font-weight:700; }
+table.mini td { height:24px; }
+</style></head><body>
+<div class="bar"><a href="onelength-grad-note.html">← 원랭스 · 그래쥬에이션 노트</a><button onclick="window.print()">인쇄하기 (A4 2쪽)</button></div>
+
+<div class="page">
+  <p class="eb">시율당 詩燏堂 미용공방 · 입시반 커트 · 실습지 1/2</p>
+  <h1>원랭스 · 그래쥬에이션 실습지 · <em>그려 보고 자르기</em></h1>
+  <div class="who"><div>이름</div><div>날짜</div><div>마네킹 · 연습 회차</div></div>
+
+  <h2>1. 오늘 자를 형태</h2>
+  <p class="pick">형태: <span>원랭스 (0°)</span><span>그래쥬에이션 (약 45°)</span>　길이: <span>턱선 위</span><span>턱선</span><span>턱선 아래</span><span>어깨</span></p>
+
+  <h2>2. 도해도 그리기</h2>
+  <ol class="task"><li>네이프에 <b>가이드 칸</b>을 빨강으로 칠하고, <b>수평 파팅선</b> 세 개를 긋습니다.</li><li>칸마다 번호(G, ①②③)를 쓰고, <b>각도 숫자</b>와 빗는 방향 화살표를 그립니다.</li><li>옆모습에는 원랭스 <b>외곽선</b>을 빨간 선으로, 그래쥬에이션 <b>무게선</b>을 점선으로 그립니다.</li></ol>
+  <div class="heads">
+    <figure><svg role="img" aria-label="빈 뒷모습 두상: 원랭스 도해도 그리기" viewBox="0 0 300 304" width="300" height="304" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block"><path d="M 104 262 L 102 298 L 198 298 L 196 262 Z" fill="#FBF7F2" stroke="#4A4A50" stroke-width="2"/><path d="M 150 26 C 222 26 262 78 262 150 C 262 206 246 246 222 270 L 78 270 C 54 246 38 206 38 150 C 38 78 78 26 150 26 Z" fill="#FBF7F2" stroke="#4A4A50" stroke-width="2.2"/><line x1="150" y1="30" x2="150" y2="268" stroke="#c9c3d6" stroke-width="1.2" stroke-dasharray="4 4"/></svg><figcaption>원랭스 도해도</figcaption></figure>
+    <figure><svg role="img" aria-label="빈 뒷모습 두상: 그래쥬에이션 도해도 그리기" viewBox="0 0 300 304" width="300" height="304" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block"><path d="M 104 262 L 102 298 L 198 298 L 196 262 Z" fill="#FBF7F2" stroke="#4A4A50" stroke-width="2"/><path d="M 150 26 C 222 26 262 78 262 150 C 262 206 246 246 222 270 L 78 270 C 54 246 38 206 38 150 C 38 78 78 26 150 26 Z" fill="#FBF7F2" stroke="#4A4A50" stroke-width="2.2"/><line x1="150" y1="30" x2="150" y2="268" stroke="#c9c3d6" stroke-width="1.2" stroke-dasharray="4 4"/></svg><figcaption>그래쥬에이션 도해도</figcaption></figure>
+    <figure><svg role="img" aria-label="옆모습 빈 두상" viewBox="60 10 230 330" width="230" height="330" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block"><path d="M 150 285 C 190 284 250 290 290 310 L 290 340 L 120 340 L 120 300 C 130 292 140 287 150 285 Z" fill="#FBF7F2" stroke="#4A4A50" stroke-width="2"/><path d="M 98 100 C 96 50 140 28 180 30 C 228 32 262 70 258 120 C 256 150 246 172 232 186 C 226 194 224 204 225 214 L 225 285 L 150 285 L 150 246 C 132 244 116 240 106 232 C 100 226 102 218 97 214 C 92 211 94 205 90 202 C 87 199 91 194 88 191 C 84 188 86 184 84 180 C 76 176 72 170 79 163 C 84 158 86 150 86 140 C 86 125 92 112 98 100 Z" fill="#FBF7F2" stroke="#4A4A50" stroke-width="2.2" stroke-linejoin="round"/><path d="M 99 138 q 6 -4 12 0" fill="none" stroke="#4A4A50" stroke-width="1.6"/><ellipse cx="190" cy="150" rx="10" ry="17" fill="#FBF7F2" stroke="#4A4A50" stroke-width="2"/></svg><figcaption>옆모습 · 외곽선과 무게선</figcaption></figure>
+  </div>
+
+  <h2>3. 말로 설명해 보기</h2>
+  <p class="q"><b>Q.</b> 두 도해도에서 다른 곳은 어디인가요? 그 하나가 결과를 어떻게 바꾸나요?</p>
+  <div class="lines"><div></div><div></div><div></div></div>
+  <p class="q"><b>Q.</b> 무게선을 그 높이에 그린 까닭은? (B.P · 너무 낮으면 · 너무 높으면)</p>
+  <div class="lines"><div></div><div></div></div>
+  <div class="foot"><span>입시반 실습지 · 시율당 당주 정시율(시율샘) · @siyul_hair</span><span>테스트판 2026-12-18</span></div>
+</div>
+
+<div class="page">
+  <p class="eb">시율당 詩燏堂 미용공방 · 입시반 커트 · 실습지 2/2</p>
+  <h1>원랭스 · 그래쥬에이션 실습지 · <em>자르고 돌아보기</em></h1>
+
+  <h2>4. 일곱 단계 기록</h2>
+  <table><thead><tr><th></th><th>단계</th><th>오늘</th><th>어려웠던 점 · 선생님이 짚어 준 것</th></tr></thead><tbody><tr><td class="n">1</td><td><b>네이프 모류 보기</b><span>회오리 자리는 짧게 자르지 않기</span></td><td class="ck">○ △ ✕</td><td></td></tr><tr><td class="n">2</td><td><b>블로킹</b><span>4등분 · 정중선은 정확히</span></td><td class="ck">○ △ ✕</td><td></td></tr><tr><td class="n">3</td><td><b>네이프 가이드</b><span>맨 아래에서 첫 길이</span></td><td class="ck">○ △ ✕</td><td></td></tr><tr><td class="n">4</td><td><b>수평 파팅</b><span>한 칸씩 얇게, 아래에서 위로</span></td><td class="ck">○ △ ✕</td><td></td></tr><tr><td class="n">5</td><td><b>각도</b><span>원랭스 0° · 그래쥬에이션 약 45°</span></td><td class="ck">○ △ ✕</td><td></td></tr><tr><td class="n">6</td><td><b>옆으로 이어 외곽선</b><span>뒤에서 옆으로 길이 맞추기</span></td><td class="ck">○ △ ✕</td><td></td></tr><tr><td class="n">7</td><td><b>확인</b><span>좌우 높이 · 뒤통수 · 목덜미</span></td><td class="ck">○ △ ✕</td><td></td></tr></tbody></table>
+  <p style="font-size:11.5px;color:var(--muted);margin:4px 0 0">○ 혼자 했다 · △ 도움 받았다 · ✕ 못 했다. 원랭스와 그래쥬에이션은 5단계 각도만 다릅니다.</p>
+
+  <div class="two" style="margin-top:12px">
+    <div class="box"><h2 style="margin-top:0">5. 자르면서 체크</h2><ul class="cb"><li>마네킹(손님) 고개를 같은 자세로 끝까지 두었다</li><li>가이드를 맨 아래 네이프에서 잡았다</li><li>젖은 머리를 세게 당기지 않았다</li><li>섹션마다 각도를 같게 유지했다</li></ul></div>
+    <div class="box"><h2 style="margin-top:0">6. 다 자른 뒤 확인</h2><ul class="cb"><li>좌우 외곽선 높이가 같다 (고개 바르게)</li><li>원랭스: 끝이 한 선이고 층이 없다</li><li>그래쥬에이션: 무게선이 1쪽에 그린 높이에 있다</li><li>뒤통수가 둥글게 보이고 뒤가 들리지 않는다</li></ul></div>
+  </div>
+
+  <h2>7. 사진 남기기</h2>
+  <p style="margin:0">옆 · 뒤 두 장을 찍어 공부노트 「사진」에 올립니다. 마네킹만 찍습니다.</p>
+
+  <h2>8. 다음에 고칠 것 한 가지</h2>
+  <div class="lines"><div></div><div></div></div>
+
+  <h2>선생님 한마디</h2>
+  <div class="box tall"></div>
+  <div class="foot"><span>입시반 실습지 · 시율당 당주 정시율(시율샘) · @siyul_hair</span><span>용어는 『현장에서 쓰는 헤어컷』 · 『헤어커트 기초』와 같습니다</span></div>
+</div>
+</body></html>
