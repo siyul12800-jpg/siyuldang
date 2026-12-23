@@ -1,3 +1,65 @@
 [build]
   publish = "."
   command = ""
+
+# 예전 무료 전자책 주소를 새 책으로 이어 준다 (2026-12-23)
+[[redirects]]
+  from = "/books/aroma-scalp-ebook.pdf"
+  to = "/#library"
+  status = 302
+
+[[redirects]]
+  from = "/books/body-ratio-ebook.pdf"
+  to = "/books/design-consult-ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/books/consult-cases-ebook.pdf"
+  to = "/books/design-consult-ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/books/consult-method-ebook.pdf"
+  to = "/books/design-consult-ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/books/consulting-ebook.pdf"
+  to = "/books/design-consult-ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/books/design-textbook-ebook.pdf"
+  to = "/books/design-consult-ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/books/easy-styling-ebook.pdf"
+  to = "/books/home-style-ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/books/face-shape-ebook.pdf"
+  to = "/books/design-consult-ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/books/head-shape-ebook.pdf"
+  to = "/books/design-consult-ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/books/scalp-consult-ebook.pdf"
+  to = "/books/design-consult-ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/books/scalp-recipe-ebook.pdf"
+  to = "/#library"
+  status = 302
+
+[[redirects]]
+  from = "/books/volume-bangs-ebook.pdf"
+  to = "/books/design-consult-ebook.pdf"
+  status = 302
+
