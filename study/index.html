@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>시율당 미용 공부노트</title>
-<meta name="description" content="미용 학생·인턴을 위한 연습 기록, 궁금증 노트, 인턴 일지">
+<meta name="description" content="미용사 자격증·입시 준비를 위한 연습 기록, 궁금증 노트">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5F52A4">
 <link rel="icon" href="icon-192.png">
@@ -119,7 +119,7 @@ button.lk{display:block;width:100%;min-height:46px;border:0;background:none;colo
   <button data-tab="home" class="on"><b>오늘</b>홈</button>
   <button data-tab="practice"><b>연습</b>기록</button>
   <button data-tab="ask"><b>질문</b>노트</button>
-  <button data-tab="intern" id="navIntern"><b>인턴</b>일지</button>
+  <button data-tab="intern" id="navIntern"><b>과제</b>현황</button>
   <button data-tab="lib"><b>자료</b>교재</button>
   <button data-tab="more"><b>더보기</b>설정</button>
 </nav>
@@ -216,7 +216,8 @@ button.lk{display:block;width:100%;min-height:46px;border:0;background:none;colo
 (function(){
 'use strict';
 var KEY='siyuldang_study_v1';
-var COURSES={cert:'자격증',exam:'입시',study:'연구반',intern:'인턴 · 현장'},SETD={cert:1,exam:1};
+var COURSES={cert:'자격증',exam:'입시',study:'연구반',intern:'인턴 · 현장'},PICK=['cert','exam'],SETD={cert:1,exam:1};
+/* PICK: 새로 고를 수 있는 과정(12/25). 연구반 · 인턴은 이미 쓰던 학생의 기록을 여는 데만 쓰니 지우지 않는다 */
 /* 자격증 설명: 시간 · 배점은 큐넷 2027년 실기시험 공개문제. 이용사는 공개문제에 과제별 배점이 없다 */
 var CERT={
  '헤어':{n:'미용사(일반)',t:'2시간 25분',l:[['두피 스케일링 · 백샴푸','25분',20],['커트','30분 · 4가지 중 1가지',20],['블로우 · 롤세팅','30분',20],['펌 와인딩','35분 · 재커트 15분 따로',20],['컬러링','25분 · 주황 초록 보라 중 1가지',20]]},
@@ -283,7 +284,7 @@ function certList(f){var c=CERT[f];return '<h2>시험은 이렇게 봐요</h2><p
 var last=null;
 function renderWelcome(){
   $('nav').classList.add('hidden');$('hTitle').textContent='시율당 미용 공부노트';$('hSub').textContent='연습은 기록해야 실력이 보여요';
-  var o=last||{},v=$('view'),w={two:false,name:o.name||'',course:o.course||'',field:o.course==='cert'?o.field:'',date:db.exam.date||'',unk:false,mine:o.course==='intern'?db.tasks.map(function(t){return{n:t.n,m:t.m};}):[]};
+  var o=last||{},v=$('view'),w={two:false,name:o.name||'',course:PICK.indexOf(o.course)<0?'':o.course,field:o.course==='cert'?o.field:'',date:db.exam.date||'',unk:false,mine:o.course==='intern'?db.tasks.map(function(t){return{n:t.n,m:t.m};}):[]};
   function btns(k,l){return '<div class="gc">'+l.map(function(x){return '<button type="button" data-k="'+k+'" data-v="'+x[0]+'"'+(w[k]===x[0]?' class="on"':'')+'>'+x[1]+'</button>';}).join('')+'</div>';}
   function hold(){if($('wName'))w.name=$('wName').value;if($('wDate')){w.date=$('wDate').value;if(w.date)w.unk=false;}}
   function draw(msg){
@@ -291,7 +292,7 @@ function renderWelcome(){
     if(w.two)h+=certList(w.field)+'<button class="main" data-go="1" style="width:100%">이 과정으로 시작하기</button><button class="lk" data-back="1">다시 고르기</button>';
     else{
       h+='<h2>처음 오셨네요</h2><p class="note">나중에 더보기에서 바꿀 수 있어요.</p><label for="wName">이름 (별명도 돼요)</label><input id="wName" maxlength="12" value="'+esc(w.name)+'">';
-      h+='<label>무엇을 준비하나요</label>'+btns('course',Object.keys(COURSES).map(function(k){return[k,COURSES[k]];}));
+      h+='<label>무엇을 준비하나요</label>'+btns('course',PICK.map(function(k){return[k,COURSES[k]];}));
       if(c==='cert')h+='<label>시험 종목</label>'+btns('field',Object.keys(CERT).map(function(k){return[k,CERT[k].n];}));
       if(SET[c])h+=setList(c);
       if(c==='cert'||c==='exam')h+='<label for="wDate">시험일</label><input id="wDate" type="date" value="'+esc(w.date)+'"><button type="button" class="lk'+(w.unk?' on':'')+'" data-unk="1">'+(w.unk?'✓ ':'')+'아직 몰라요</button>';
