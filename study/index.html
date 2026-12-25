@@ -101,7 +101,7 @@ button.lk{display:block;width:100%;min-height:46px;border:0;background:none;colo
 .ps{width:44px;height:44px;min-height:0;border-radius:50%;border:2px dashed #C9BFEF;background:none;padding:0;flex:none;display:flex;align-items:center;justify-content:center}.ps.f{border:0;transform:rotate(-8deg)}.ps svg{width:42px;height:42px}.ps:disabled{opacity:.45;cursor:default}
 .pk{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;border:0;border-top:1px solid #EEE8F7;border-radius:0;background:none;text-align:left;padding:4px 2px}.pk svg{width:34px;height:34px;flex:none}.pk b{flex:1;font-weight:600}.pk.on{background:var(--soft)}.pk.on b{color:var(--main)}
 /* 네 과정 (12/23) */
-.gc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.lg{font-weight:700;color:var(--main);margin-top:18px}.li{display:flex;align-items:center;gap:8px;min-height:48px;border-top:1px solid #EEE8F7;padding:5px 0}.li:first-child,.lg+.li{border-top:0}.li>span:first-child{flex:1;min-width:0}.li small{display:block}.li>b{color:var(--main);white-space:nowrap}button.lk.on{font-weight:700}
+.gc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.gc.g3{grid-template-columns:repeat(3,1fr)}.lg{font-weight:700;color:var(--main);margin-top:18px}.li{display:flex;align-items:center;gap:8px;min-height:48px;border-top:1px solid #EEE8F7;padding:5px 0}.li:first-child,.lg+.li{border-top:0}.li>span:first-child{flex:1;min-width:0}.li small{display:block}.li>b{color:var(--main);white-space:nowrap}button.lk.on{font-weight:700}
 #a4{display:none}
 @page{size:A4;margin:12mm}
 @media print{body{background:#fff;padding:0}body>*{display:none!important}#a4{display:block!important}#a4 h1{font-size:26px;color:var(--deep)}#a4 .who{display:flex;gap:18px;margin:14px 0 4px;font-size:15px}#a4 .who span{flex:1;border-bottom:1.5px solid var(--deep);padding-bottom:4px}#a4 .r{margin-top:12px;break-inside:avoid}#a4.many .r{margin-top:5px}#a4.many .f svg{max-height:12mm}#a4 .f{display:grid;grid-template-columns:repeat(10,1fr)}#a4 .f svg{width:84%;height:auto;max-height:15mm}#a4 .ft{text-align:center;font-size:13px;color:var(--mute);margin-top:16px}}
@@ -216,8 +216,8 @@ button.lk{display:block;width:100%;min-height:46px;border:0;background:none;colo
 (function(){
 'use strict';
 var KEY='siyuldang_study_v1';
-var COURSES={cert:'자격증',exam:'입시',study:'연구반',intern:'인턴 · 현장'},PICK=['cert','exam'],SETD={cert:1,exam:1};
-/* PICK: 새로 고를 수 있는 과정(12/25). 연구반 · 인턴은 이미 쓰던 학생의 기록을 여는 데만 쓰니 지우지 않는다 */
+var COURSES={cert:'자격증',exam:'입시',study:'디렉터',intern:'인턴 · 현장'},PICK=['cert','exam','study'],SETD={cert:1,exam:1};
+/* PICK: 새로 고를 수 있는 과정(12/25). 저장 이름 study는 예전 연구반이고 지금은 디렉터 반이다. 인턴은 이미 쓰던 학생의 기록을 여는 데만 쓰니 지우지 않는다 */
 /* 자격증 설명: 시간 · 배점은 큐넷 2027년 실기시험 공개문제. 이용사는 공개문제에 과제별 배점이 없다 */
 var CERT={
  '헤어':{n:'미용사(일반)',t:'2시간 25분',l:[['두피 스케일링 · 백샴푸','25분',20],['커트','30분 · 4가지 중 1가지',20],['블로우 · 롤세팅','30분',20],['펌 와인딩','35분 · 재커트 15분 따로',20],['컬러링','25분 · 주황 초록 보라 중 1가지',20]]},
@@ -226,7 +226,7 @@ var CERT={
  '피부':{n:'피부',t:'2시간 15분',l:[['얼굴 관리','85분 · 관리계획표부터 마무리까지',60],['팔 · 다리 관리, 제모','35분',25],['림프 관리','15분',15]]},
  '네일':{n:'네일',t:'2시간 30분',l:[['매니큐어','페디큐어와 합쳐 60분',20],['페디큐어','매니큐어와 합쳐 60분',20],['젤 매니큐어','35분 · 2가지 중 1가지',20],['인조네일','40분 · 4가지 중 1가지',30],['인조네일 제거','15분',10]]}
 };
-/* 입시 · 연구반 과제: [저장 이름, 화면 이름, 설명, 목표 분]. 입시는 입시반 강의계획서 기준. 기초 커트 다섯 번째는 당주님이 정하면 넣는다.
+/* 입시 · 디렉터 과제: [저장 이름, 화면 이름, 설명, 목표 분]. 입시는 입시반 강의계획서 기준. 기초 커트 다섯 번째는 당주님이 정하면 넣는다.
    이름을 바꾸면 플래너 student.js의 ST_TASKS도 같이 바꾼다 */
 var SET={
  exam:[['커트 3과제',[['단발 레이어드','단발 레이어드','25분 → 20분',20],['보브 단발','보브 단발','25분 → 20분',20],['숏컷','숏컷','25분 → 20분',20]]],['펌 말기 3과제',[['펌 1과제','펌 1과제','40분 → 35분',35],['펌 2과제','펌 2과제','40분 → 35분',35],['펌 3과제','펌 3과제','40분 → 35분',35]]]],
@@ -285,7 +285,7 @@ var last=null;
 function renderWelcome(){
   $('nav').classList.add('hidden');$('hTitle').textContent='시율당 미용 공부노트';$('hSub').textContent='연습은 기록해야 실력이 보여요';
   var o=last||{},v=$('view'),w={two:false,name:o.name||'',course:PICK.indexOf(o.course)<0?'':o.course,field:o.course==='cert'?o.field:'',date:db.exam.date||'',unk:false,mine:o.course==='intern'?db.tasks.map(function(t){return{n:t.n,m:t.m};}):[]};
-  function btns(k,l){return '<div class="gc">'+l.map(function(x){return '<button type="button" data-k="'+k+'" data-v="'+x[0]+'"'+(w[k]===x[0]?' class="on"':'')+'>'+x[1]+'</button>';}).join('')+'</div>';}
+  function btns(k,l){return '<div class="gc'+(l.length===3?' g3':'')+'">'+l.map(function(x){return '<button type="button" data-k="'+k+'" data-v="'+x[0]+'"'+(w[k]===x[0]?' class="on"':'')+'>'+x[1]+'</button>';}).join('')+'</div>';}
   function hold(){if($('wName'))w.name=$('wName').value;if($('wDate')){w.date=$('wDate').value;if(w.date)w.unk=false;}}
   function draw(msg){
     var h='<div class="welcome">',c=w.course;
